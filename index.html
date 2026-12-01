@@ -808,7 +808,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Mon, 30 Nov 2026, 4:10 PM ET</span>
+        <span>Generated Mon, 30 Nov 2026, 10:11 PM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: All Critical Infrastructure</span>
       </div>
@@ -838,14 +838,14 @@
   body.dark .tl-marker{background:#0f172a;}
   </style>
   <div class="threat-level" style="--tl-c:#eab308;--tl-bg:#fefce8;--tl-bd:#fde68a;--tl-bgd:rgba(234,179,8,.12);" title="Composite 0&ndash;10 threat level, weighted to operators across all critical-infrastructure sectors. Bands: Critical 9.0+, High 7.0&ndash;8.9, Medium 4.0&ndash;6.9, Low under 4.0. A confirmed single-sector OT-disruptive incident rates upper Medium; High and Critical are reserved for confirmed OT impact across multiple environments or sectors, or hands-on-OT nation-state activity that is currently live. Unexploited advisories and IT/edge exposure do not aggregate upward.">
-    <div class="tl-score"><span class="tl-num">6.2</span><span class="tl-den">/ 10</span></div>
+    <div class="tl-score"><span class="tl-num">6.1</span><span class="tl-den">/ 10</span></div>
     <div class="tl-main">
       <div class="tl-top">
         <span class="tl-label">Overall Threat Level</span>
         <span class="tl-band">Medium</span>
       </div>
-      <div class="tl-meter"><span class="tl-marker" style="left:62.0%;"></span></div>
-      <div class="tl-why"><b>Why 6.2 (Medium):</b> Several confirmed but separate attacks on industrial controls hold the level in upper Medium; no single campaign is disrupting several sectors at once.<br><b>Top threat:</b> Refrigeration-control tampering, from the European supermarket wave to a Slovenian meat plant, with three Danfoss flaws now in CISA KEV.<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium controls, now contained, restored from backups and restarting in phases.<br><b>Also watching:</b> tanker attacks (no OT impact confirmed); Swiss AI-agent breaches; Osaki restart; PHP2Shell; Dragos-tracked ransomware rise.<br><b>What would raise it:</b> Confirmed control of a ship&rsquo;s engines or navigation, or one campaign disrupting OT at several power, water or gas operators.</div>
+      <div class="tl-meter"><span class="tl-marker" style="left:61.0%;"></span></div>
+      <div class="tl-why"><b>Why 6.1 (Medium):</b> Several confirmed but separate attacks on industrial controls keep the level in upper Medium; no single campaign is disrupting several sectors at once.<br><b>Top threat:</b> Refrigeration-control tampering, from the European supermarket wave to a Slovenian meat plant, with three Danfoss flaws in CISA KEV.<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium controls, now contained and restored from backups, with a phased restart due.<br><b>Also watching:</b> tanker attacks (no OT impact confirmed); Swiss AI-agent breaches; Iran-linked Volant Manticore espionage; PHP2Shell.<br><b>What would raise it:</b> Confirmed control of a ship&rsquo;s engines or navigation, or one campaign disrupting OT at several power, water or gas operators.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -1331,6 +1331,37 @@
       </div>
 
 
+      <div class="card" id="story-volant-manticore" data-published="2026-11-24">
+        <div class="card-header">
+          <span class="severity sev-medium">Medium</span>
+          <span class="category">Research &mdash; Check Point Research, &ldquo;Volant Manticore: Flying Under the Radar&rdquo; (24 Nov 2026); Iran-nexus espionage cluster; no CVE</span>
+        </div>
+        <h3>Check Point exposes Volant Manticore, an Iran-linked espionage group that hit a Cypriot airline, telecoms and infrastructure before turning to Saudi targets</h3>
+        <p>Check Point Research on 24&nbsp;November described a previously undocumented Iran-nexus group it calls Volant Manticore, active since at least September 2025. A fake job applicant&rsquo;s CV delivered a backdoor, KuboShell, to a Cyprus-based airline in July 2026; KuboShell takes commands over the IPFS file network through the Pinata pinning service, which blends into ordinary web traffic. The group then deploys a framework called Homa, a rewrite of MuddyWater&rsquo;s older MuddyC2Go client, plus off-the-shelf remote-management tools such as NetLock RMM and MeshCentral, and runs credential-harvesting pages. Targets included Cypriot telecoms, aviation and critical-infrastructure organizations, shifting to Saudi healthcare from September 2026. Check Point assesses with medium confidence that the operators are former MuddyWater members. Espionage footholds in infrastructure operators are often the first step toward later disruption (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-info"><span class="d"></span>Vendor threat research &mdash; <b>Confirmed vs claimed:</b> the intrusions, tooling and targeting come from Check Point&rsquo;s own investigation; the Iran-nexus link is a high-confidence vendor assessment and the MuddyWater/MOIS lineage a medium-confidence one; no OT compromise or operational disruption is reported</span>
+            <span class="ops-tag kev-off">No CVE &mdash; social-engineering and tool-abuse tradecraft; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; detection and access hygiene</span>
+            <span class="ops-cc"><b>Action:</b> Airlines, telecoms and infrastructure operators: alert on unapproved remote-management tools (NetLock RMM, MeshCentral and similar) on any host, and block them outright on systems that can reach OT; block IPFS gateways and Pinata at the proxy where there is no business need; warn HR and recruiting staff about CVs sent as archives or links; and load Check Point&rsquo;s indicators into your monitoring.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Indicator sweep and unapproved-RMM hunt &mdash; 14 days; IPFS/RMM blocking policy at the IT/OT boundary &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="volant-manticore" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="volant-manticore">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Check Point Research (24 Nov 2026); Industrial Cyber (26 Nov 2026); Viakoo/Security Boulevard daily OT digest (30 Nov 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Published 24 Nov 2026; activity September 2025 &ndash; November 2026</span>
+        </div>
+        <a href="https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+
       <div class="card" id="story-gt13-checkpoint-mgmt" data-published="2026-11-24">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1503,35 +1534,6 @@
   <div class="section">
     <div class="section-title">Regulation &amp; Policy</div>
     <div class="card-grid">
-      <div class="card" id="story-nist-800-82r4" data-published="2026-09-21">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Guidance &mdash; NIST SP&nbsp;800-82 Rev.&nbsp;4 draft (released 21 Sep 2026); public comments close 30 Nov 2026; no CVE</span>
-        </div>
-        <h3>Comments close today, 30 November, on NIST&rsquo;s draft rewrite of its OT security guide, which adds water, food, rail, maritime and building-automation coverage</h3>
-        <p>NIST&rsquo;s draft Revision&nbsp;4 of SP&nbsp;800-82, the US government&rsquo;s main guide to operational technology security, is open for public comment until 30&nbsp;November 2026. The draft reorganises the guide around Cybersecurity Framework 2.0, with risk management now led by the Govern function, and adds sector material for building automation, water and wastewater, food and agriculture, freight rail, maritime vessels, and industrial IoT connected to cloud services. It also expands guidance on asset management, network monitoring and detection, protecting system-management functions, and applying zero-trust principles. Many regulators, insurers and auditors use 800-82 as a reference, so its final wording can shape what operators are asked to show; the comment window is the chance for practitioners to flag guidance that would not work on a plant floor.</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Open consultation &mdash; <b>Confirmed vs claimed:</b> the draft, its contents and the 30&nbsp;November deadline are from NIST&rsquo;s own publication page; the final text is not yet set</span>
-            <span class="ops-tag kev-off">No CVE &mdash; guidance item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; standards and governance planning</span>
-            <span class="ops-cc"><b>Action:</b> Have your OT security lead skim the sections for your sector and the new asset-management and monitoring guidance, and send comments using NIST&rsquo;s comment template by the end of today, 30&nbsp;November, where the draft does not fit how your plant actually runs.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Review and submit comments &mdash; by end of 30 Nov 2026; gap check against the final text &mdash; 90 days after publication</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="nist-800-82r4" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="nist-800-82r4">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>NIST CSRC, SP&nbsp;800-82 Rev.&nbsp;4 initial public draft (21 Sep 2026); SecurityWeek (24 Sep 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Forward-looking: public comments close today, 30 Nov 2026</span>
-        </div>
-        <a href="https://csrc.nist.gov/pubs/sp/800/82/r4/ipd" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
       <div class="card" id="story-cra-en40000-standards" data-published="2026-11-23">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
@@ -1567,7 +1569,7 @@
 <!-- FOOTER -->  <div class="footer">
     <p class="byline">Curated by <span>Mike Holcomb, OT/ICS Cybersecurity</span> &mdash; in partnership with UtilSec.</p>
     <p><strong>How to read the indicators.</strong> Exploitation and CISA&nbsp;KEV tags reflect status at generation time &mdash; &ldquo;No confirmed exploitation reported / Not in CISA KEV&rdquo; means none was reported as of this edition, not that risk is absent. Suggested SLAs are starting points (Critical &asymp; 7 days, High &asymp; 30 days) to adapt to your own risk tolerance. Owner and status notes you enter are saved only in your local browser and are not transmitted anywhere.</p>
-<p><strong>Methodology.</strong> This edition (generated Mon, 30 Nov 2026, 10:12 AM ET) re-checked CISA ICS advisories (ICSA-26-323-02 and ICSA-26-328-01 to -03) and the KEV catalog (24, 25 and 27&nbsp;November additions), vendor PSIRT coverage (Danfoss, Siemens, Schneider, ABB, Palo Alto Networks, Juniper, CERT@VDE, Elecbrakes), Microsoft&rsquo;s Azure Service Health notice, Norway&rsquo;s NSM, Check Point Research, Dragos, Claroty, Nozomi, Forescout, GreyNoise, Securin, ThreatDown, VulnCheck and IMCA, the UK NCSC, Switzerland&rsquo;s BACS, CSIRT Italia, BSI and CEN-CENELEC, Peninsula Energy&rsquo;s ASX notices, and The Hacker News, BleepingComputer, The Record, CyberScoop, Cybersecurity Dive, Industrial Cyber, SecurityWeek, SC Media, The Register, Cyber Security News, BreachNews, Reuters, The Telegraph, Maritime Executive, TechCrunch and The Next Web, plus SEC filings for market news and the Viakoo/Security Boulevard daily OT digest (29&nbsp;November) as a lead. New this edition: Dragos&rsquo;s Q3 2026 industrial ransomware analysis joins Threat Intelligence &amp; Research, and the tanker card adds the 29&nbsp;November industry alert and the IMCA boarding findings. Dropped to stay within the 18-story cap: Securin&rsquo;s water supply-chain index (its exposure figure remains in Trends). Leads not carried: the UK DWP and US Air Force Cloud One intrusions (government IT, no OT impact), Equinor&rsquo;s 17&nbsp;November IT incident (no production impact; its Azure-related exposure is covered in Critical Advisories), Juniper Session Smart Conductor CVE-2026-103406 (network orchestration, covered in Trends), the Nozomi&ndash;POSCO DX partnership (no security finding), and probing of end-of-life Copeland XWEB EVO controllers (opportunistic scanning, no confirmed exploitation). The Wall Street Journal, Financial Times and Bloomberg were used as leads only, because of their paywalls; their reporting is cited through accessible outlets. Wired was not used this edition. Every card is within 30 days of its source date or carries a forward-looking date (NIST SP&nbsp;800-82r4 comments close today, 30&nbsp;November; CRA full application 11&nbsp;December 2027). The Overall Threat Level was recomputed from this edition&rsquo;s cards at 6.3 (Medium): the refrigeration tampering spans supermarkets and a food processor, and Peninsula&rsquo;s control-system attack is confirmed but contained; these remain unrelated single-sector events, the tanker boardings found no confirmed loss of ship control, Dragos saw no ransomware reach a control system last quarter, the AI-agent, Azure, Booba and Osaki intrusions report no confirmed control-system manipulation, and advisory, KEV and edge exposure does not aggregate upward. Not a replacement for CISA ICS-CERT subscriptions or vendor PSIRT feeds &mdash; for time-critical advisories, subscribe directly.</p>
+<p><strong>Methodology.</strong> This edition (generated Mon, 30 Nov 2026, 10:11 PM ET) re-checked CISA ICS advisories (ICSA-26-323-02 and ICSA-26-328-01 to -03) and the KEV catalog (24, 25 and 27&nbsp;November additions), vendor PSIRT coverage (Danfoss, Siemens, Schneider, ABB, Palo Alto Networks, Juniper, CERT@VDE, Elecbrakes), Microsoft&rsquo;s Azure Service Health notice, Norway&rsquo;s NSM, Check Point Research, Dragos, Claroty, Nozomi, Forescout, GreyNoise, Securin, ThreatDown, VulnCheck and IMCA, the UK NCSC, Switzerland&rsquo;s BACS, CSIRT Italia, BSI and CEN-CENELEC, Peninsula Energy&rsquo;s ASX notices, and The Hacker News, BleepingComputer, The Record, CyberScoop, Cybersecurity Dive, Industrial Cyber, SecurityWeek, SC Media, The Register, Cyber Security News, Reuters, Maritime Executive, gCaptain, TechCrunch and The Next Web, plus the Viakoo/Security Boulevard daily OT digest (30&nbsp;November) as a lead. New this edition: Check Point&rsquo;s Volant Manticore research joins Threat Intelligence &amp; Research. Dropped: the NIST SP&nbsp;800-82r4 draft card, because its comment window closes tonight. Leads not carried: the UK DWP and US Air Force cloud intrusions (government IT, no OT impact), the 13&nbsp;November FAA ground stop (officials report no sign of a cyberattack; a software update is being examined), Anthropic&rsquo;s Critical Infrastructure Defense Program (a partner announcement, no security finding), and probing of end-of-life Copeland XWEB EVO controllers (opportunistic scanning, no confirmed exploitation). The Wall Street Journal and Bloomberg were used as leads only, because of their paywalls; their reporting is cited through accessible outlets. Wired was not used this edition. Every card is within 30 days of its source date or carries a forward-looking date (CRA full application 11&nbsp;December 2027). The Overall Threat Level was recomputed from this edition&rsquo;s cards at 6.1 (Medium), down from 6.2: Peninsula&rsquo;s uranium-control incident is contained and restoring, the refrigeration tampering and the other confirmed incidents remain separate single-sector events, the tanker boardings found no confirmed loss of ship control, and advisory, KEV and edge exposure does not aggregate upward. Not a replacement for CISA ICS-CERT subscriptions or vendor PSIRT feeds &mdash; for time-critical advisories, subscribe directly.</p>
   </div>
 
 </div>
