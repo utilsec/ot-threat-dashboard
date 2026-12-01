@@ -808,7 +808,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Tue, 1 Dec 2026, 4:15 AM ET</span>
+        <span>Generated Tue, 1 Dec 2026, 10:12 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: All Critical Infrastructure</span>
       </div>
@@ -845,7 +845,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:60.0%;"></span></div>
-      <div class="tl-why"><b>Why 6.0 (Medium):</b> Several confirmed but separate attacks on control systems hold the level in upper Medium; none is spreading across sectors right now.<br><b>Top threat:</b> Refrigeration-control tampering in Europe, from supermarkets in 11+ countries to a Slovenian meat plant, with three Danfoss flaws in CISA KEV.<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium controls; contained and restored from backups, restart under way.<br><b>Also watching:</b> tanker boardings (no OT impact confirmed); Swiss AI-agent breaches; Rejetto flaw behind Check Point hacks now in KEV; JERA data access.<br><b>What would raise it:</b> Confirmed control of a ship&rsquo;s engines or navigation, or one campaign disrupting OT at several power, water or gas operators.</div>
+      <div class="tl-why"><b>Why 6.0 (Medium):</b> Confirmed but separate attacks on control systems hold the level in upper Medium; none is spreading across sectors right now.<br><b>Top threat:</b> Iran-linked CyberAv3ngers rewriting logic on internet-exposed PLCs at US water and UK energy sites (Unit 42, 30 Nov).<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium controls; contained, restart under way.<br><b>Also watching:</b> refrigeration tampering in 11+ countries; tanker boardings; Swiss AI-agent breaches; Danfoss and Rejetto flaws in KEV.<br><b>What would raise it:</b> Confirmed live logic tampering at several water or energy operators at once, or control of a ship&rsquo;s engines or navigation.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -888,31 +888,31 @@
   <div class="hero">
 
     <!-- TOP STORY -->
-    <div class="top-story" id="story-peninsula-energy-lance" data-published="2026-11-30">
+    <div class="top-story" id="story-cyberav3ngers-unit42" data-published="2026-11-30">
         <span class="top-story-pill">Top Story</span>
-        <h2>Peninsula Energy says the cyberattack on its Wyoming uranium controls is contained and plans a phased restart within days</h2>
-        <p>Peninsula Energy told the ASX on 30&nbsp;November (Australian time) that the cyberattack found on 20&nbsp;November at its Lance in-situ uranium project in Wyoming is contained, and that plant and wellfield operating software has been restored from backups. The company says the intruders reached the operating-system software of the plant and wellfield control systems but not the local logic controllers, that controller programming was unchanged, and that it has found no data theft, injuries or equipment damage. Extraction and the ion-exchange circuit are to restart in phases within three to five days, with full output over four to six weeks, and 2027 production guidance is unchanged. The attacker and entry route are still undisclosed. For OT defenders it is a rare public case of a control-system intrusion forcing a full shutdown, and of tested backups shortening recovery.</p>
+        <h2>Unit 42 and Siemens: Iran-linked CyberAv3ngers now rewrite PLC logic at exposed US water and UK energy sites</h2>
+        <p>Palo Alto Networks&rsquo; Unit&nbsp;42, working with Siemens ProductCERT, published research on 30&nbsp;November tracing the Iran-linked group CyberAv3ngers (also called Storm-0784; Unit&nbsp;42 tracks it as TGR-STA-1128) across more than 65 attack-infrastructure hosts in a campaign running from early 2025 to August 2026. The group has moved on from the 2023 defacements of exposed controller screens to a multi-vendor campaign against internet-reachable PLCs and HMIs at water, wastewater and energy organizations in the US and UK, using ordinary engineering software rather than malware or new flaws. Citing CISA advisory AA26-097A, the report says attackers copied and rewrote control and safety logic, weakened alarms and caused loss of view. Unit&nbsp;42 calls it deliberate, long-term pre-positioning. The UK energy targets are unnamed and physical damage is not established. Any controller reachable from the internet should be treated as a target now.</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT-disruptive incident, now contained &mdash; <b>Confirmed vs claimed:</b> the control-system impact, shutdown and suspension come from Peninsula&rsquo;s 23 and 25&nbsp;November ASX notices; containment, restore from backups, untouched logic controllers, no data theft and the 3&ndash;5 day restart plan come from its 30&nbsp;November ASX update as reported by GSM Global News, and are the company&rsquo;s own findings, not independently verified; the case was reported to US federal law enforcement; attacker, motive and entry route are undisclosed and no group has claimed it</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Nation-state OT tampering documented; new infrastructure mapped &mdash; <b>Confirmed vs claimed:</b> Unit&nbsp;42 telemetry shows a coordinated scan of 16 organizations on 24&nbsp;November 2025 and CIP protocol transactions against US state-government and academic OT networks in March 2026; the logic and alarm tampering rests on CISA&rsquo;s AA26-097A reporting, which Unit&nbsp;42 cites rather than independently verifies; the Iran link rests on the 2023 US government IRGC attribution; Siemens says it found no unknown vulnerabilities or increased attack levels in its products; the UK energy targets are unnamed and whether any site lost control is not established</span>
+            <span class="ops-tag kev-off">No CVE &mdash; the group abuses internet exposure and standard engineering access, not a product flaw</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; incident response and operating-network resilience</span>
-            <span class="ops-cc"><b>Action:</b> Mining, uranium and energy operators: confirm the operating network (wellfield SCADA, plant controls, historians, engineering workstations) is separated from corporate IT and that remote vendor access into it is logged and MFA-protected. Check you hold offline, tested backups of HMI and SCADA servers, controller logic and engineering projects, and time a full restore. Rehearse a safe-state shutdown and a staged restart with re-validation of control logic, and agree in advance who can order each. Watch Peninsula&rsquo;s next update for the entry route and indicators.</span>
+            <span class="ops-tag patch-na">Not a patch issue &mdash; remove internet exposure and verify logic integrity</span>
+            <span class="ops-cc"><b>Action:</b> Water, wastewater and energy operators (and every sector with field controllers): take PLCs, HMIs and engineering workstations off the internet, checking EtherNet/IP 44818, S7 102, OPC&nbsp;UA 4840 and RDP on non-standard ports. Put any remote access behind MFA and out-of-band management, and use controller run-mode keys or CIP Security where supported. Compare running logic and add-on instructions against known-good backups and re-verify alarm and safety setpoints. Load Unit&nbsp;42&rsquo;s indicators (European VPS IP ranges and the RDP certificate names WIN-UIFT12B70G4 and DESKTOP-BOE5MUC) into your monitoring.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Operating-network separation and remote-access check &mdash; 7 days; offline backup and timed restore test &mdash; 30 days; safe-state and staged-restart drill &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="peninsula-energy-lance" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="peninsula-energy-lance">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposure removal &mdash; 72 hours; logic, alarm and setpoint integrity check plus indicator hunt &mdash; 7 days; remote-access and segmentation review &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="cyberav3ngers-unit42" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="cyberav3ngers-unit42">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Peninsula Energy ASX update (30 Nov 2026 AEDT), via GSM Global News (29&ndash;30 Nov 2026); Peninsula ASX update (25 Nov 2026), via Discovery Alert; SC Media (citing The Register); SecurityWeek (24 Nov 2026)</span>
+          <span>Unit&nbsp;42, Palo Alto Networks, with Siemens ProductCERT (30 Nov 2026); The Register (1 Dec 2026); Cyber Security News (1 Dec 2026); CISA advisory AA26-097A (Apr 2026, updated Jul 2026)</span>
           <span class="dot">&bull;</span>
-          <span>Incident found 20 Nov 2026; shutdown confirmed 25 Nov 2026; containment and phased-restart plan announced 30 Nov 2026 (Australian time)</span>
+          <span>Research published 30 Nov 2026; press coverage 1 Dec 2026; campaign window early 2025 to Aug 2026</span>
         </div>
-        <a href="https://gsmglobalnews.com/article/d20261129-lancerestart1.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
     <!-- RADAR -->
@@ -941,35 +941,37 @@
         <circle cx="180" cy="180" r="3" fill="#8b949e"/>
         <text class="ring-label" x="180" y="127">Critical</text>
         <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-peninsula-energy-lance"><circle class="blip crit" cx="209.1" cy="100.1" r="15.00"/><text class="blip-num" style="font-size:14.2px" x="209.1" y="104.8">1</text></a>
-        <a href="#story-tanker-cyberattacks-iran"><circle class="blip crit" cx="264.9" cy="183.0" r="13.50"/><text class="blip-num" style="font-size:12.8px" x="264.9" y="187.2">2</text></a>
-        <a href="#story-eu-refrigeration-wave2"><circle class="blip crit" cx="203.4" cy="261.7" r="12.00"/><text class="blip-num" style="font-size:11.4px" x="203.4" y="265.5">3</text></a>
-        <a href="#story-bsi-danfoss-aksm800a"><circle class="blip crit" cx="109.5" cy="227.5" r="10.50"/><text class="blip-num" style="font-size:10.0px" x="109.5" y="230.8">4</text></a>
-        <a href="#story-php2shell-ot-vendors"><circle class="blip crit" cx="113.0" cy="127.7" r="9.75"/><text class="blip-num" style="font-size:9.3px" x="113.0" y="130.7">5</text></a>
-        <a href="#story-slovenia-alpija-freezer"><circle class="blip high" cx="129.4" cy="54.8" r="9.00"/><text class="blip-num" style="font-size:8.5px" x="129.4" y="57.7">6</text></a>
-        <a href="#story-swiss-ai-agent-attacks"><circle class="blip high" cx="221.7" cy="51.6" r="8.75"/><text class="blip-num" style="font-size:8.3px" x="221.7" y="54.4">7</text></a>
-        <a href="#story-algonquin-dam"><circle class="blip high" cx="294.5" cy="108.5" r="8.50"/><text class="blip-num" style="font-size:8.1px" x="294.5" y="111.2">8</text></a>
-        <a href="#story-osaki-electric-ransomware"><circle class="blip high" cx="313.7" cy="198.8" r="8.25"/><text class="blip-num" style="font-size:7.8px" x="313.7" y="201.4">9</text></a>
-        <a href="#story-huatacondo-chile-solar"><circle class="blip high" cx="270.3" cy="280.3" r="8.00"/><text class="blip-num" style="font-size:7.6px" x="270.3" y="282.9">10</text></a>
-        <a href="#story-gt13-checkpoint-mgmt"><circle class="blip high" cx="184.7" cy="314.9" r="7.75"/><text class="blip-num" style="font-size:7.4px" x="184.7" y="317.4">11</text></a>
-        <a href="#story-java4shell-siemens-edge"><circle class="blip high" cx="96.9" cy="286.4" r="7.50"/><text class="blip-num" style="font-size:7.1px" x="96.9" y="288.8">12</text></a>
-        <a href="#story-azure-apim-norway-energy"><circle class="blip high" cx="48.0" cy="208.1" r="7.25"/><text class="blip-num" style="font-size:6.9px" x="48.0" y="210.4">13</text></a>
+        <a href="#story-cyberav3ngers-unit42"><circle class="blip crit" cx="209.1" cy="100.1" r="15.00"/><text class="blip-num" style="font-size:14.2px" x="209.1" y="104.8">1</text></a>
+        <a href="#story-peninsula-energy-lance"><circle class="blip crit" cx="263.7" cy="165.2" r="13.50"/><text class="blip-num" style="font-size:12.8px" x="263.7" y="169.4">2</text></a>
+        <a href="#story-tanker-cyberattacks-iran"><circle class="blip crit" cx="234.6" cy="245.1" r="12.00"/><text class="blip-num" style="font-size:11.4px" x="234.6" y="248.8">3</text></a>
+        <a href="#story-eu-refrigeration-wave2"><circle class="blip crit" cx="150.9" cy="259.9" r="10.50"/><text class="blip-num" style="font-size:10.0px" x="150.9" y="263.1">4</text></a>
+        <a href="#story-bsi-danfoss-aksm800a"><circle class="blip crit" cx="96.3" cy="194.8" r="10.00"/><text class="blip-num" style="font-size:9.5px" x="96.3" y="197.9">5</text></a>
+        <a href="#story-php2shell-ot-vendors"><circle class="blip crit" cx="125.4" cy="114.9" r="9.75"/><text class="blip-num" style="font-size:9.3px" x="125.4" y="117.9">6</text></a>
+        <a href="#story-slovenia-alpija-freezer"><circle class="blip high" cx="270.3" cy="79.7" r="9.00"/><text class="blip-num" style="font-size:8.5px" x="270.3" y="82.5">7</text></a>
+        <a href="#story-swiss-ai-agent-attacks"><circle class="blip high" cx="314.8" cy="172.9" r="8.75"/><text class="blip-num" style="font-size:8.3px" x="314.8" y="175.6">8</text></a>
+        <a href="#story-algonquin-dam"><circle class="blip high" cx="280.3" cy="270.3" r="8.50"/><text class="blip-num" style="font-size:8.1px" x="280.3" y="273.0">9</text></a>
+        <a href="#story-osaki-electric-ransomware"><circle class="blip high" cx="187.1" cy="314.8" r="8.25"/><text class="blip-num" style="font-size:7.8px" x="187.1" y="317.4">10</text></a>
+        <a href="#story-huatacondo-chile-solar"><circle class="blip high" cx="89.7" cy="280.3" r="8.00"/><text class="blip-num" style="font-size:7.6px" x="89.7" y="282.8">11</text></a>
+        <a href="#story-gt13-checkpoint-mgmt"><circle class="blip high" cx="45.2" cy="187.1" r="7.75"/><text class="blip-num" style="font-size:7.4px" x="45.2" y="189.5">12</text></a>
+        <a href="#story-java4shell-siemens-edge"><circle class="blip high" cx="79.7" cy="89.7" r="7.50"/><text class="blip-num" style="font-size:7.1px" x="79.7" y="92.0">13</text></a>
+        <a href="#story-azure-apim-norway-energy"><circle class="blip high" cx="172.9" cy="45.2" r="7.25"/><text class="blip-num" style="font-size:6.9px" x="172.9" y="47.4">14</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-peninsula-energy-lance"><span class="ld crit"></span><b>1</b> Peninsula: uranium controls restored, restart</a>
-        <a href="#story-tanker-cyberattacks-iran"><span class="ld crit"></span><b>2</b> Tankers: 2 boardings confirmed; Iran eyed</a>
-        <a href="#story-eu-refrigeration-wave2"><span class="ld crit"></span><b>3</b> Fridge attacks: 11+ countries, CISA/FBI warn</a>
-        <a href="#story-bsi-danfoss-aksm800a"><span class="ld crit"></span><b>4</b> Danfoss: 3 flaws now in CISA KEV</a>
-        <a href="#story-php2shell-ot-vendors"><span class="ld crit"></span><b>5</b> PHP2Shell: firewalls rooted, OT gear hit</a>
-        <a href="#story-slovenia-alpija-freezer"><span class="ld high"></span><b>6</b> Slovenia meat plant: freezer set to 100&deg;C</a>
-        <a href="#story-swiss-ai-agent-attacks"><span class="ld high"></span><b>7</b> Swiss AI-agent attacks hit power, water ops</a>
-        <a href="#story-algonquin-dam"><span class="ld high"></span><b>8</b> Algonquin Dam: attempted cyberattack</a>
-        <a href="#story-osaki-electric-ransomware"><span class="ld high"></span><b>9</b> Osaki: meter output halted, data taken</a>
-        <a href="#story-huatacondo-chile-solar"><span class="ld high"></span><b>10</b> Chile solar plant offline after cyberattack</a>
-        <a href="#story-gt13-checkpoint-mgmt"><span class="ld high"></span><b>11</b> Rejetto flaw in GT13 Check Point hacks: KEV</a>
-        <a href="#story-java4shell-siemens-edge"><span class="ld high"></span><b>12</b> Java4Shell probed; Siemens Edge offline advice</a>
-        <a href="#story-azure-apim-norway-energy"><span class="ld high"></span><b>13</b> Azure APIM flaw: Norway energy secrets hunted</a>
+        <a href="#story-cyberav3ngers-unit42"><span class="ld crit"></span><b>1</b> CyberAv3ngers: PLC logic tampering, US/UK</a>
+        <a href="#story-peninsula-energy-lance"><span class="ld crit"></span><b>2</b> Peninsula: uranium controls restored, restart</a>
+        <a href="#story-tanker-cyberattacks-iran"><span class="ld crit"></span><b>3</b> Tankers: 2 boardings confirmed; Iran eyed</a>
+        <a href="#story-eu-refrigeration-wave2"><span class="ld crit"></span><b>4</b> Fridge attacks: 11+ countries, CISA/FBI warn</a>
+        <a href="#story-bsi-danfoss-aksm800a"><span class="ld crit"></span><b>5</b> Danfoss: 3 flaws now in CISA KEV</a>
+        <a href="#story-php2shell-ot-vendors"><span class="ld crit"></span><b>6</b> PHP2Shell: firewalls rooted, OT gear hit</a>
+        <a href="#story-slovenia-alpija-freezer"><span class="ld high"></span><b>7</b> Slovenia meat plant: freezer set to 100&deg;C</a>
+        <a href="#story-swiss-ai-agent-attacks"><span class="ld high"></span><b>8</b> Swiss AI-agent attacks hit power, water ops</a>
+        <a href="#story-algonquin-dam"><span class="ld high"></span><b>9</b> Algonquin Dam: attempted cyberattack</a>
+        <a href="#story-osaki-electric-ransomware"><span class="ld high"></span><b>10</b> Osaki: meter output halted, data taken</a>
+        <a href="#story-huatacondo-chile-solar"><span class="ld high"></span><b>11</b> Chile solar plant offline after cyberattack</a>
+        <a href="#story-gt13-checkpoint-mgmt"><span class="ld high"></span><b>12</b> Rejetto flaw in GT13 Check Point hacks: KEV</a>
+        <a href="#story-java4shell-siemens-edge"><span class="ld high"></span><b>13</b> Java4Shell probed; Siemens Edge offline advice</a>
+        <a href="#story-azure-apim-norway-energy"><span class="ld high"></span><b>14</b> Azure APIM flaw: Norway energy secrets hunted</a>
       </div>
     </div>
   </div>
@@ -983,7 +985,7 @@
       <div class="trend">
         <span class="trend-tag">Geopolitics</span>
         <b class="trend-head">Iran&rsquo;s sabotage campaign moves from attribution to arrest warrants and EU sanctions</b>
-        <p>On 16&nbsp;November EU foreign policy chief Kaja Kallas said new sanctions on Iran are being prepared, after France asked partners to act over the October refrigeration attack and the Paris prosecutor sought arrest warrants for three IRGC-linked officers. On 18&nbsp;November the US Homeland Security Secretary told Congress that Iranian state and pro-Iranian hackers have increasingly targeted US water, energy, transport and healthcare since February. A 23&nbsp;November report puts up to 50 tanker attacks in the frame (see Incidents &amp; Attacks). AttackIQ research released on 17&nbsp;November maps 20 Iranian state-backed groups and documents how they hand network access from spying teams to destructive ones, sometimes through contractors and suppliers. The debate now is how far allies follow France, and whether exposed controllers come offline faster than the campaign widens.</p>
+        <p>On 16&nbsp;November EU foreign policy chief Kaja Kallas said new sanctions on Iran are being prepared, after France asked partners to act over the October refrigeration attack and the Paris prosecutor sought arrest warrants for three IRGC-linked officers. On 18&nbsp;November the US Homeland Security Secretary told Congress that Iranian state and pro-Iranian hackers have increasingly targeted US water, energy, transport and healthcare since February. A 23&nbsp;November report puts up to 50 tanker attacks in the frame (see Incidents &amp; Attacks). On 30&nbsp;November Unit&nbsp;42 and Siemens reported that the Iran-linked CyberAv3ngers group has moved to multi-vendor PLC logic tampering at US water and UK energy operators (see top story). The debate now is how far allies follow France, and whether exposed controllers come offline faster than the campaign widens.</p>
         <a href="https://english.aawsat.com/world/5341864-france-expects-eu-sanctions-iran-december-over-fridge-hack" class="source-link" target="_blank" rel="noopener">Asharq Al-Awsat (EU sanctions push)</a>
       </div>
       <div class="trend">
@@ -1020,6 +1022,35 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
+      <div class="card" id="story-peninsula-energy-lance" data-published="2026-11-30">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Incident &mdash; Updated 30 Nov 2026: contained; control software restored from backups; phased restart planned</span>
+        </div>
+        <h3>Peninsula Energy says the cyberattack on its Wyoming uranium controls is contained and plans a phased restart within days</h3>
+        <p>Peninsula Energy told the ASX on 30&nbsp;November (Australian time) that the cyberattack found on 20&nbsp;November at its Lance in-situ uranium project in Wyoming is contained, and that plant and wellfield operating software has been restored from backups. The company says intruders reached the operating-system layer of the plant and wellfield control systems but not the logic controllers, whose programming was unchanged, and it has found no data theft, injuries or equipment damage. Extraction is to restart in phases within three to five days, with full output in four to six weeks. The attacker and entry route are still undisclosed. Offline, tested backups are what shortened this recovery (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT-disruptive incident, now contained &mdash; <b>Confirmed vs claimed:</b> the control-system impact, shutdown and suspension come from Peninsula&rsquo;s 23 and 25&nbsp;November ASX notices; containment, restore from backups, untouched logic controllers, no data theft and the 3&ndash;5 day restart plan come from its 30&nbsp;November ASX update as reported by GSM Global News, and are the company&rsquo;s own findings, not independently verified; the case was reported to US federal law enforcement; attacker, motive and entry route are undisclosed and no group has claimed it</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; incident response and operating-network resilience</span>
+            <span class="ops-cc"><b>Action:</b> Mining, uranium and energy operators: confirm the operating network (wellfield SCADA, plant controls, historians, engineering workstations) is separated from corporate IT and that remote vendor access into it is logged and MFA-protected. Check you hold offline, tested backups of HMI and SCADA servers, controller logic and engineering projects, and time a full restore. Rehearse a safe-state shutdown and a staged restart with re-validation of control logic, and agree in advance who can order each. Watch Peninsula&rsquo;s next update for the entry route and indicators.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Operating-network separation and remote-access check &mdash; 7 days; offline backup and timed restore test &mdash; 30 days; safe-state and staged-restart drill &mdash; 90 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="peninsula-energy-lance" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="peninsula-energy-lance">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Peninsula Energy ASX update (30 Nov 2026 AEDT), via GSM Global News (29&ndash;30 Nov 2026); Peninsula ASX update (25 Nov 2026), via Discovery Alert; SC Media (citing The Register); SecurityWeek (24 Nov 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Incident found 20 Nov 2026; shutdown confirmed 25 Nov 2026; containment and phased-restart plan announced 30 Nov 2026 (Australian time)</span>
+        </div>
+        <a href="https://gsmglobalnews.com/article/d20261129-lancerestart1.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
       <div class="card" id="story-tanker-cyberattacks-iran" data-published="2026-11-29">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
@@ -1328,37 +1359,6 @@
 
 
 
-      <div class="card" id="story-dragos-q3-ransomware" data-published="2026-11-16">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Research &mdash; Dragos Industrial Ransomware Analysis, Q3 2026 (published 16 Nov 2026, updated 17 Nov 2026)</span>
-        </div>
-        <h3>Dragos counts 1,266 ransomware claims against industrial firms in the third quarter, up 11%, with manufacturing taking 69%</h3>
-        <p>Dragos&rsquo;s third-quarter industrial ransomware analysis, published 16&nbsp;November, counted 1,266 leak-site claims against industrial organizations from July to September, up 11% on the second quarter. Manufacturing made up 69% of victims, followed by engineering and integrator firms and by transport and logistics; the US accounted for 37%. Qilin and The Gentlemen together claimed about 29% of victims. Dragos saw no case in which ransomware reached the control-system stage or manipulated a process: the downtime came through the IT, ERP and virtualization systems plants depend on, as at FairLife, where four US plants stopped for about 11 days, and at Boston Scientific. Entry routes leaned heavily on edge and remote-access flaws, including Palo Alto GlobalProtect, SonicWall SMA&nbsp;1000, FortiOS and VMware vCenter. Treat the IT systems production relies on as part of OT (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Vendor research covering confirmed incidents &mdash; <b>Confirmed vs claimed:</b> the counts are drawn from ransomware leak-site claims, which Dragos has not individually verified (it notes Cl0p&rsquo;s victim claims are unconfirmed); the FairLife and Boston Scientific disruptions were disclosed by the companies; Dragos observed no direct manipulation of a control system in the quarter</span>
-            <span class="ops-tag kev-on">Cited flaws include PTC Windchill/FlexPLM CVE-2026-12569 (in CISA KEV since 25 Jun 2026, used by Cl0p) and FortiOS CVE-2024-55591</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-no">Patch exposed edge and remote-access gear; harden the IT systems production depends on</span>
-            <span class="ops-cc"><b>Action:</b> Manufacturers and integrators: list the IT, ERP, MES and virtualization systems your plants cannot run without, and plan how production continues if they are encrypted; patch internet-facing VPN and remote-access appliances first; keep offline backups of ESXi/vCenter and plant servers; and check that integrator and engineering-firm access into your sites is individually named, logged and MFA-protected.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Edge and remote-access patch review &mdash; 7 days; production-dependency map and offline-backup check &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="dragos-q3-ransomware" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="dragos-q3-ransomware">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Dragos, Industrial Ransomware Analysis: Q3 2026 (16 Nov 2026, updated 17 Nov 2026); Industrial Cyber (Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Published 16 Nov 2026; covers July&ndash;September 2026</span>
-        </div>
-        <a href="https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-
       <div class="card" id="story-volant-manticore" data-published="2026-11-24">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1568,7 +1568,7 @@
 <!-- FOOTER -->  <div class="footer">
     <p class="byline">Curated by <span>Mike Holcomb, OT/ICS Cybersecurity</span> &mdash; in partnership with UtilSec.</p>
     <p><strong>How to read the indicators.</strong> Exploitation and CISA&nbsp;KEV tags reflect status at generation time &mdash; &ldquo;No confirmed exploitation reported / Not in CISA KEV&rdquo; means none was reported as of this edition, not that risk is absent. Suggested SLAs are starting points (Critical &asymp; 7 days, High &asymp; 30 days) to adapt to your own risk tolerance. Owner and status notes you enter are saved only in your local browser and are not transmitted anywhere.</p>
-<p><strong>Methodology.</strong> This edition (generated Tue, 1 Dec 2026, 4:15 AM ET) re-checked CISA ICS advisories (ICSA-26-328-01 to -03) and the KEV catalog (25 and 30&nbsp;November additions), vendor PSIRT coverage (Danfoss, Siemens, Schneider, ABB, Palo Alto Networks, Juniper, CERT@VDE, Check Point), Microsoft&rsquo;s Azure Service Health notice, Norway&rsquo;s NSM, Check Point Research, Dragos, Claroty, Nozomi, Forescout, GreyNoise, Securin, ThreatDown and VulnCheck, the UK NCSC, Switzerland&rsquo;s BACS, BSI and CEN-CENELEC, Peninsula Energy&rsquo;s ASX notices, JERA&rsquo;s notices, and The Hacker News, BleepingComputer, The Record, CyberScoop, Cybersecurity Dive, Industrial Cyber, SecurityWeek, SC Media, The Register, CBS News, TechRadar, OT Ecosystem and SystemTek, plus the Viakoo/Security Boulevard daily OT digest and the Threat Beat briefing (30&nbsp;November) as leads. New this edition: JERA&rsquo;s disclosure joins Incidents &amp; Attacks, and the GT13 Check Point card is updated with CISA&rsquo;s 30&nbsp;November KEV listing of the Rejetto HFS relay flaw. Dropped: the Elecbrakes trailer-brake advisory, to keep the page within its story cap. Leads not carried: the Czech citizen-portal defacement, the Cook County court outage, Korea Post and the UK DWP and US Air Force cloud intrusions (government or consumer IT, no OT impact). The Overall Threat Level was recomputed from this edition&rsquo;s cards at 6.0 (Medium), down from 6.1: Peninsula&rsquo;s incident is contained and restarting, the refrigeration tampering and other confirmed incidents remain separate single-sector events, and KEV and edge exposure does not aggregate upward. Not a replacement for ICS-CERT subscriptions or vendor PSIRT feeds &mdash; for time-critical advisories, subscribe to CISA&rsquo;s ICS advisory mailing list and your vendors&rsquo; PSIRT notifications directly.</p>
+<p><strong>Methodology.</strong> This edition (generated Tue, 1 Dec 2026, 10:12 AM ET) re-checked CISA ICS advisories and the KEV catalog (25 and 30&nbsp;November additions), CISA advisory AA26-097A, vendor PSIRT coverage (Siemens ProductCERT, Danfoss, Schneider, ABB, Palo Alto Networks Unit&nbsp;42, Juniper, CERT@VDE, Check Point), Microsoft&rsquo;s Azure Service Health notice, Norway&rsquo;s NSM, Check Point Research, Dragos, Claroty, Nozomi, Forescout, GreyNoise, Securin, Trellix and VulnCheck, the UK NCSC, Switzerland&rsquo;s BACS, BSI and CEN-CENELEC, Peninsula Energy&rsquo;s ASX notices, JERA&rsquo;s notices, and The Hacker News, BleepingComputer, The Record, CyberScoop, Cybersecurity Dive, Industrial Cyber, SecurityWeek, Dark Reading, SC Media, The Register, Cyber Security News, CBS News and TechRadar, plus the Viakoo/Security Boulevard daily OT digest and CM-Alliance&rsquo;s November roundup as leads. New this edition: Unit&nbsp;42 and Siemens&rsquo; 30&nbsp;November CyberAv3ngers research becomes the top story, and Peninsula Energy&rsquo;s contained incident moves to Incidents &amp; Attacks. Dropped: the Dragos Q3 ransomware analysis (16&nbsp;November), to keep the page within its story cap. Leads not carried: the NIST SP&nbsp;800-82r4 draft (comment period closed 30&nbsp;November; published September), the Brazil Santos port item (source unreachable for verification), and government or consumer IT breaches with no OT impact. The Overall Threat Level was recomputed from this edition&rsquo;s cards and holds at 6.0 (Medium): the CyberAv3ngers tampering CISA documented is not shown to be live right now, Peninsula&rsquo;s incident is contained, and KEV and edge exposure does not aggregate upward. Not a replacement for ICS-CERT subscriptions or vendor PSIRT feeds &mdash; for time-critical advisories, subscribe to CISA&rsquo;s ICS advisory mailing list and your vendors&rsquo; PSIRT notifications directly.</p>
   </div>
 
 </div>
