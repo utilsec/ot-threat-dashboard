@@ -808,7 +808,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Tuesday, 1 Dec 2026, 3:07 AM ET</span>
+        <span>Generated Wednesday, 2 Dec 2026, 3:18 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Water &amp; Wastewater</span>
       </div>
@@ -847,7 +847,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:59.0%"></span></div>
-      <div class="tl-why"><b>Why 5.9 (Medium):</b> Ransomware reached a water plant&rsquo;s network and officials report Iran-linked tampering, but no disruption of a water control system is confirmed in the past 30 days.<br><b>Top threat:</b> Iran-linked tampering with internet-exposed water PLCs and HMIs, reported by officials to the WSJ.<br><b>Confirmed OT attack:</b> None; Booba ransomware hit an East Coast plant&rsquo;s IT and its town, with no treatment impact found.<br><b>Also watching:</b> Swiss AI-agent intrusions; Algonquin Dam attempt; Cacti zero-day (fix not yet released); tanker attacks, now on gas carriers; GT13 Check Point breaches.<br><b>What would raise it:</b> Official confirmation that a water or wastewater control system was manipulated, or attacks on several utilities at once.</div>
+      <div class="tl-why"><b>Why 5.9 (Medium):</b> Research now documents Iran-linked tampering with PLC logic at water targets and ransomware reached a water plant&rsquo;s network, but no new disruption of a water control system is confirmed in the past 30 days.<br><b>Top threat:</b> CyberAv3ngers rewriting logic and alarms on internet-exposed PLCs and HMIs (Unit&nbsp;42, 30 Nov).<br><b>Confirmed OT attack:</b> None new; Booba ransomware hit an East Coast plant&rsquo;s IT and its town, with no treatment impact found.<br><b>Also watching:</b> AI-agent intrusions (CISA alert); Midwest lockout reports; Algonquin Dam attempt; CODESYS 9.8 flaw, embedded fix in December; GT13 and Rejetto in KEV.<br><b>What would raise it:</b> Official confirmation that a named water or wastewater control system was manipulated, or attacks on several utilities at once.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -889,31 +889,34 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-booba-water-plant" data-published="2026-11-25">
+    <div class="top-story" id="story-cyberav3ngers-plc-logic-water" data-published="2026-11-30">
         <span class="top-story-pill">Top Story</span>
-        <h2>Booba ransomware moves from a US East Coast water treatment plant&rsquo;s network into the local government that runs it, with no effect on treatment reported</h2>
-        <p>Managed-detection firm ThreatDown reported on 25&nbsp;November that Booba ransomware, a group first seen this summer, was staged in November on the network of an unnamed US East Coast water treatment plant and then spread into the network of the local government that oversees it. The plant&rsquo;s side was run by a separate IT provider without ThreatDown coverage, and encryption launched from an unprotected machine there. ThreatDown isolated 48 government machines, three already encrypted, and the plant&rsquo;s computers were taken offline for on-site remediation. ThreatDown found no evidence that treatment was disrupted, but it had no forensic access to the plant itself, and the utility is not named. It leads as this window&rsquo;s only confirmed attack on a water utility: a plant that shares a network with its town shares its risk (editorial assessment).</p>
+        <h2>Iran-linked CyberAv3ngers rewrote control and safety logic on internet-exposed PLCs at water and energy targets, Unit&nbsp;42 finds, in what it calls long-term pre-positioning</h2>
+        <p>Palo Alto Networks&rsquo; Unit&nbsp;42 published research on 30&nbsp;November on the Iran-linked group it tracks as TGR-STA-1128 (CyberAv3ngers), active from early 2025 to August 2026. Citing CISA advisory AA26-097A, it says the group used ordinary engineering software, not new malware or vulnerabilities, to copy and rewrite control and safety logic on internet-reachable PLCs and HMIs, weaken alarms and change HMI values, causing loss of view and control. Unit&nbsp;42 confirmed CIP traffic from the group against US state-government and academic OT networks on 8&ndash;17&nbsp;March and mapped more than 65 attack servers, mostly rented in the Netherlands and Bulgaria. US water systems and unnamed UK energy targets are named; physical impact is not established, and Siemens reports no new flaw or rise in attacks on its products. Exposed water controllers remain the easiest way in (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed ransomware, OT impact not reported &mdash; <b>Confirmed vs claimed:</b> the attack path, machine counts and Booba&rsquo;s share of cases are ThreatDown&rsquo;s own account as a vendor, which had no forensic visibility on the plant side; the utility, town and state are not named; no source reports any effect on SCADA, treatment or water quality; aggregator claims that officials ruled out treatment impact could not be traced to a primary source; the motive is unknown and nothing points to a nation-state actor</span>
-            <span class="ops-tag kev-off">No CVE or entry route disclosed; not linked to a CISA KEV entry</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Active campaign, documented in vendor research &mdash; <b>Confirmed vs claimed:</b> the campaign timeline, the attack infrastructure and the March CIP traffic are Unit&nbsp;42&rsquo;s findings; the logic and alarm tampering and loss of view come from CISA AA26-097A as cited by Unit&nbsp;42; no water utility is named and no new outage is reported; the UK energy targets are unnamed; the Rockwell Allen-Bradley detail is GBHackers citing Censys; attribution to Iran is Unit&nbsp;42&rsquo;s and CISA&rsquo;s assessment</span>
+            <span class="ops-tag kev-off">No CVE &mdash; abuse of exposed PLCs and HMIs with standard engineering software; Unit&nbsp;42 IOCs include 185.225.17[.]225 (live at publication), 185.82.73[.]0/24, 88.80.150[.]0/24 and 141.11.164[.]153</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; segmentation between utility, municipal and plant networks</span>
-            <span class="ops-cc"><b>Action:</b> Water utilities and the towns that run them: confirm the plant&rsquo;s business network, the municipal network and the SCADA network are separated by a firewall with deny-by-default rules, and that a third-party IT provider&rsquo;s machines are covered by the same endpoint monitoring as yours. Keep offline backups of HMI projects and PLC logic, check that operators can run the plant by hand if plant computers are pulled offline, and report incidents to CISA and WaterISAC.</span>
+            <span class="ops-tag patch-na">Not a patch issue &mdash; remove internet exposure and lock controller logic; Siemens points to its SSB-104599 hardening guidance</span>
+            <span class="ops-cc"><b>Action:</b> Block and hunt for the Unit&nbsp;42 IOCs in firewall and remote-access logs back to January 2025. Take every PLC and HMI off the internet or put it behind a VPN with multi-factor authentication, keep controllers in RUN or locked mode, and compare running logic, add-on instructions, alarm setpoints and HMI values with a known-good offline copy. Alarm on any program download or online edit, and confirm operators can run each site by hand if they lose view.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Network separation check between plant, municipal and SCADA networks &mdash; 14 days; endpoint coverage of third-party-managed machines &mdash; 14 days; offline backup and manual-operation check &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-booba-water-plant" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="wd-booba-water-plant">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> IOC block and log hunt &mdash; 48 hours; internet-exposure sweep &mdash; 72 hours; logic, alarm and HMI baseline comparison &mdash; 14 days; manual-operation drill &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-cyberav3ngers-plc-logic" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="wd-cyberav3ngers-plc-logic">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>ThreatDown (Malwarebytes) blog (24 Nov 2026), reposted by Malware News (25 Nov 2026); Industrial Cyber (Nov 2026); Finexus (27 Nov 2026, aggregator); Security Affairs (28 Nov 2026, corroboration)</span>
+          <span>Unit&nbsp;42 (30 Nov 2026); Siemens ProductCERT statement and SSB-104599 (30 Nov 2026); The Register (1 Dec 2026); Cybersecurity News (1 Dec 2026); GBHackers, citing Censys (Dec 2026); CISA AA26-097A (as cited by Unit&nbsp;42)</span>
           <span class="dot">&bull;</span>
-          <span>Attack in November 2026; reported 25 Nov 2026; corroborated 28 Nov 2026</span>
+          <span>Campaign early 2025&ndash;Aug 2026; CIP traffic 8&ndash;17 Mar 2026; research published 30 Nov 2026; press coverage 1 Dec 2026</span>
         </div>
-        <a href="https://www.threatdown.com/blog/ransomware-water-plant-local-government/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.theregister.com/cyber-crime/2026/12/01/iran-linked-crew-takes-aim-at-us-waterworks-britains-energy-sector/5313622" class="source-link" target="_blank" rel="noopener">The Register</a>
+        <a href="https://cybersecuritynews.com/hackers-target-water-and-energy-systems/" class="source-link" target="_blank" rel="noopener">Cybersecurity News</a>
+        <a href="https://gbhackers.com/iran-linked-cyberattack-2/" class="source-link" target="_blank" rel="noopener">GBHackers (Censys)</a>
       </div>
 
     <!-- RADAR -->
@@ -942,37 +945,37 @@
         <circle cx="180" cy="180" r="3" fill="#8b949e"/>
         <text class="ring-label" x="180" y="127">Critical</text>
         <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-booba-water-plant"><circle class="blip high" cx="210.0" cy="48.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="210.0" y="53.1">1</text></a>
-        <a href="#story-iran-water-lockouts"><circle class="blip high" cx="253.6" cy="137.5" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="253.6" y="141.7">2</text></a>
-        <a href="#story-algonquin-dam-water"><circle class="blip high" cx="180.0" cy="265.0" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="180.0" y="268.8">3</text></a>
-        <a href="#story-swiss-ai-agent-attacks-water"><circle class="blip high" cx="106.4" cy="137.5" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="106.4" y="140.8">4</text></a>
-        <a href="#story-eu-refrigeration-water"><circle class="blip high" cx="264.2" cy="74.5" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="264.2" y="77.3">5</text></a>
-        <a href="#story-checkpoint-php2shell-wiper-water"><circle class="blip crit" cx="301.6" cy="121.4" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="301.6" y="124.1">6</text></a>
-        <a href="#story-php2shell-ot-water"><circle class="blip crit" cx="315.0" cy="180.0" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="315.0" y="182.6">7</text></a>
-        <a href="#story-vcenter-zero-day-water"><circle class="blip high" cx="301.6" cy="238.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="301.6" y="241.0">8</text></a>
-        <a href="#story-cacti-4http2shell-water"><circle class="blip high" cx="264.2" cy="285.5" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="264.2" y="287.9">9</text></a>
-        <a href="#story-nable-able2shell-water"><circle class="blip high" cx="210.0" cy="311.6" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="210.0" y="313.8">10</text></a>
-        <a href="#story-java4shell-siemens-edge-water"><circle class="blip high" cx="150.0" cy="311.6" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="150.0" y="313.7">11</text></a>
-        <a href="#story-siemens-nov-patch-water"><circle class="blip high" cx="106.4" cy="222.5" r="6.2"/><text class="blip-num" style="font-size:5.9px" x="106.4" y="224.6">12</text></a>
-        <a href="#story-cisco-expressway-water"><circle class="blip high" cx="75.0" cy="105.0" r="5.8"/><text class="blip-num" style="font-size:5.5px" x="75.0" y="107.0">13</text></a>
+        <a href="#story-cyberav3ngers-plc-logic-water"><circle class="blip high" cx="210.0" cy="48.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="210.0" y="53.1">1</text></a>
+        <a href="#story-booba-water-plant"><circle class="blip high" cx="253.6" cy="137.5" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="253.6" y="141.7">2</text></a>
+        <a href="#story-iran-water-lockouts"><circle class="blip high" cx="180.0" cy="265.0" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="180.0" y="268.8">3</text></a>
+        <a href="#story-algonquin-dam-water"><circle class="blip high" cx="106.4" cy="137.5" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="106.4" y="140.8">4</text></a>
+        <a href="#story-swiss-ai-agent-attacks-water"><circle class="blip high" cx="264.2" cy="74.5" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="264.2" y="77.3">5</text></a>
+        <a href="#story-eu-refrigeration-water"><circle class="blip high" cx="301.6" cy="121.4" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="301.6" y="124.1">6</text></a>
+        <a href="#story-checkpoint-php2shell-wiper-water"><circle class="blip crit" cx="315.0" cy="180.0" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="315.0" y="182.6">7</text></a>
+        <a href="#story-php2shell-ot-water"><circle class="blip crit" cx="301.6" cy="238.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="301.6" y="241.0">8</text></a>
+        <a href="#story-codesys-vde-2026-169-water"><circle class="blip crit" cx="264.2" cy="285.5" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="264.2" y="287.9">9</text></a>
+        <a href="#story-vcenter-zero-day-water"><circle class="blip high" cx="210.0" cy="311.6" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="210.0" y="313.8">10</text></a>
+        <a href="#story-cacti-4http2shell-water"><circle class="blip high" cx="150.0" cy="311.6" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="150.0" y="313.7">11</text></a>
+        <a href="#story-nable-able2shell-water"><circle class="blip high" cx="106.4" cy="222.5" r="6.2"/><text class="blip-num" style="font-size:5.9px" x="106.4" y="224.6">12</text></a>
+        <a href="#story-java4shell-siemens-edge-water"><circle class="blip high" cx="75.0" cy="105.0" r="5.8"/><text class="blip-num" style="font-size:5.5px" x="75.0" y="107.0">13</text></a>
         <a href="#story-gt13-checkpoint-sms-water"><circle class="blip high" cx="62.0" cy="180.0" r="5.4"/><text class="blip-num" style="font-size:5.1px" x="62.0" y="181.9">14</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-booba-water-plant"><span class="ld high"></span><b>1</b> Booba ransomware: water plant to town network</a>
-        <a href="#story-iran-water-lockouts"><span class="ld high"></span><b>2</b> Iran-linked lockouts at Midwest water stations</a>
-        <a href="#story-algonquin-dam-water"><span class="ld high"></span><b>3</b> Algonquin Dam intrusion attempt blocked</a>
-        <a href="#story-swiss-ai-agent-attacks-water"><span class="ld high"></span><b>4</b> Swiss AI-agent attacks hit a water operator</a>
-        <a href="#story-eu-refrigeration-water"><span class="ld high"></span><b>5</b> Refrigeration sabotage; EU sanctions due 14 Dec</a>
-        <a href="#story-checkpoint-php2shell-wiper-water"><span class="ld crit"></span><b>6</b> PHP2Shell gateways rooted, VMware host wiped</a>
-        <a href="#story-php2shell-ot-water"><span class="ld crit"></span><b>7</b> PHP2Shell: OT vendor products, some unfixed</a>
-        <a href="#story-vcenter-zero-day-water"><span class="ld high"></span><b>8</b> vCenter zero-day exploited for two months</a>
-        <a href="#story-cacti-4http2shell-water"><span class="ld high"></span><b>9</b> Cacti zero-day: PoC out, 1.2.32 pending</a>
-        <a href="#story-nable-able2shell-water"><span class="ld high"></span><b>10</b> N-central exploited; Hotfix 3 fixes 17 more</a>
-        <a href="#story-java4shell-siemens-edge-water"><span class="ld high"></span><b>11</b> Java4Shell: take Siemens Edge offline</a>
-        <a href="#story-siemens-nov-patch-water"><span class="ld high"></span><b>12</b> Siemens SCADA, PCS 7, WinCC flaws; Node2Shell</a>
-        <a href="#story-cisco-expressway-water"><span class="ld high"></span><b>13</b> Cisco Expressway exploited; in KEV</a>
-        <a href="#story-gt13-checkpoint-sms-water"><span class="ld high"></span><b>14</b> GT13 breaches Check Point management servers</a>
+        <a href="#story-cyberav3ngers-plc-logic-water"><span class="ld high"></span><b>1</b> CyberAv3ngers rewrote PLC logic and alarms</a>
+        <a href="#story-booba-water-plant"><span class="ld high"></span><b>2</b> Booba ransomware: water plant to town network</a>
+        <a href="#story-iran-water-lockouts"><span class="ld high"></span><b>3</b> Iran-linked lockouts at Midwest water stations</a>
+        <a href="#story-algonquin-dam-water"><span class="ld high"></span><b>4</b> Algonquin Dam intrusion attempt blocked</a>
+        <a href="#story-swiss-ai-agent-attacks-water"><span class="ld high"></span><b>5</b> AI-agent attacks: Swiss water operator, CISA alert</a>
+        <a href="#story-eu-refrigeration-water"><span class="ld high"></span><b>6</b> Refrigeration sabotage; EU sanctions due 14 Dec</a>
+        <a href="#story-checkpoint-php2shell-wiper-water"><span class="ld crit"></span><b>7</b> PHP2Shell gateways rooted, VMware host wiped</a>
+        <a href="#story-php2shell-ot-water"><span class="ld crit"></span><b>8</b> PHP2Shell: OT vendor products, some unfixed</a>
+        <a href="#story-codesys-vde-2026-169-water"><span class="ld crit"></span><b>9</b> CODESYS 9.8 RCE; embedded fix in December</a>
+        <a href="#story-vcenter-zero-day-water"><span class="ld high"></span><b>10</b> vCenter zero-day exploited for two months</a>
+        <a href="#story-cacti-4http2shell-water"><span class="ld high"></span><b>11</b> Cacti zero-day: PoC out, 1.2.32 pending</a>
+        <a href="#story-nable-able2shell-water"><span class="ld high"></span><b>12</b> N-central exploited; Hotfix 3 fixes 17 more</a>
+        <a href="#story-java4shell-siemens-edge-water"><span class="ld high"></span><b>13</b> Java4Shell: take Siemens Edge offline</a>
+        <a href="#story-gt13-checkpoint-sms-water"><span class="ld high"></span><b>14</b> GT13 Check Point breaches; Rejetto in KEV</a>
       </div>
     </div>
 
@@ -985,27 +988,27 @@
     <div class="trends-strip">
       <div class="trend">
         <span class="trend-tag">Iran</span>
-        <b class="trend-head">Iran-linked pressure on water keeps building, though most of it is still reported rather than confirmed</b>
-        <p>The Wall Street Journal reported on 13&nbsp;November that Iran-linked hackers have locked operators out of control panels at small Midwest water stations, and on 18&nbsp;November DHS told Congress that water is increasingly in Iran-backed actors&rsquo; sights. On 25&nbsp;November the National Rural Water Association said suspected Iran-linked actors have breached water systems in a dozen states, a claim it has not tied to named cases. US officials also see Iran as the main suspect in up to 50 cyberattacks on tankers, which reached gas carriers by 29&nbsp;November, though another official says there is no evidence of Iranian involvement and no ship is reported disabled, and France expects EU sanctions on 14&nbsp;December over October&rsquo;s refrigeration sabotage; Iran denies the attacks. The common thread is exposed controllers and weak passwords, not sophisticated malware (editorial assessment; see Incidents &amp; Attacks).</p>
-        <a href="https://www.iranintl.com/en/202611135713" class="source-link" target="_blank" rel="noopener">Iran International (WSJ)</a>
+        <b class="trend-head">Iran-linked tampering with water controllers is now documented in research, not just reported by officials</b>
+        <p>Unit&nbsp;42 reported on 30&nbsp;November that the Iran-linked CyberAv3ngers group rewrote control and safety logic, weakened alarms and changed HMI values on internet-reachable PLCs from early 2025 to August 2026, citing CISA AA26-097A, and calls it long-term pre-positioning (see top story). That fits the Wall Street Journal&rsquo;s 13&nbsp;November report of operators locked out of control panels at small Midwest water stations and DHS testimony on 18&nbsp;November that water is increasingly in Iran-backed actors&rsquo; sights. France expects EU sanctions on 14&nbsp;December over October&rsquo;s refrigeration sabotage; Iran denies the attacks. The method is the same throughout: exposed controllers, weak passwords and standard engineering tools rather than new malware (editorial assessment; see Incidents &amp; Attacks).</p>
+        <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Unit 42</a>
       </div>
       <div class="trend">
         <span class="trend-tag">AI &amp; Edge</span>
-        <b class="trend-head">AI agents are hitting old weaknesses faster, and a water operator is among the first confirmed victims</b>
-        <p>Switzerland&rsquo;s BACS confirmed on 26&nbsp;November its first AI-agent attacks: four of five succeeded, and SRF said electricity, water and telecom operators were among the targets. The UK NCSC reported a marked rise in agentic attacks on internet-facing services on 24&nbsp;November. The routes in are familiar: Check Point said attackers used PHP2Shell to root gateways and wipe a VMware host, GreyNoise said GT13 breached Check Point management servers at 22 or more organizations, and Broadcom patched a vCenter zero-day exploited for two months. The latest is a Cacti monitoring zero-day with a public exploit; fixes are merged but release 1.2.32 has not shipped, and probing has begun (27&nbsp;November). Weak passwords and unpatched edge gear are being found and used faster than small utilities can fix them (editorial assessment; see Incidents &amp; Attacks).</p>
-        <a href="https://www.globalbankingandfinance.com/ai-agents-used-five-cyber-attacks-switzerland-government/" class="source-link" target="_blank" rel="noopener">Reuters (BACS)</a>
+        <b class="trend-head">AI agents are hitting old weaknesses faster, and CISA says it is responding to many such intrusions</b>
+        <p>Switzerland&rsquo;s BACS confirmed its first AI-agent attacks on 26&nbsp;November, with a water operator among the targets, and on 30&nbsp;November CISA said it has responded to numerous intrusions using agentic frameworks such as ARTEX and HexStrike against critical-infrastructure networks; the FBI says ARTEX has reached privileged access within three hours. The routes in are familiar: GreyNoise said GT13 breached Check Point management servers at 22 or more organizations, and CISA added the Rejetto HFS relay flaw it used to KEV on 30&nbsp;November; Broadcom patched a vCenter zero-day exploited for two months; and a Cacti zero-day has a public exploit while release 1.2.32 is pending. Weak passwords and unpatched edge gear are being found and used faster than small utilities can fix them (editorial assessment; see Incidents &amp; Attacks).</p>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" class="source-link" target="_blank" rel="noopener">CISA</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Ransomware</span>
         <b class="trend-head">Ransomware is reaching water plants through shared IT, not through the controls</b>
-        <p>ThreatDown reported on 25&nbsp;November that Booba ransomware moved from an unnamed East Coast water treatment plant&rsquo;s network into its local government, encrypting three of 48 isolated machines, with no treatment impact reported (see top story). That matches the wider pattern: Dragos counted 1,266 ransomware attacks on industrial organizations in the third quarter, four at water utilities, and found operations stopped when IT, ERP and virtualization layers went down, not through manipulated controls. Trellix&rsquo;s November OT report, covering April to September, found industrial ransomware leak-site posts up 50.8% quarter on quarter, to about 1,500 across five sectors; posts are claims, not confirmed intrusions. With a vCenter zero-day and a PHP2Shell wiper both reported this month, utilities should check whether SCADA servers and historians share hypervisors, domains or networks with business or municipal IT (editorial assessment).</p>
+        <p>ThreatDown reported on 25&nbsp;November that Booba ransomware moved from an unnamed East Coast water treatment plant&rsquo;s network into its local government, encrypting three of 48 isolated machines, with no treatment impact reported (see Incidents &amp; Attacks). That matches the wider pattern: Dragos counted 1,266 ransomware attacks on industrial organizations in the third quarter, four at water utilities, and found operations stopped when IT, ERP and virtualization layers went down, not through manipulated controls. Trellix&rsquo;s November OT report, covering April to September, found industrial ransomware leak-site posts up 50.8% quarter on quarter, to about 1,500 across five sectors; posts are claims, not confirmed intrusions. With a vCenter zero-day and a PHP2Shell wiper both reported this month, utilities should check whether SCADA servers and historians share hypervisors, domains or networks with business or municipal IT (editorial assessment).</p>
         <a href="https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026" class="source-link" target="_blank" rel="noopener">Dragos</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Small Utilities</span>
-        <b class="trend-head">Free help for small water systems is arriving faster than they can staff it</b>
-        <p>The Water Watch Center, run by the National Rural Water Association and DEF CON Franklin, says nearly 100 utilities in 26 states have asked for its free help and the first systems are now under 24/7 monitoring (NRWA, 25&nbsp;November). Texas Cyber Command has signed up 63 companies for Project Watershed 250, and Indiana&rsquo;s SEA 459 reaches systems serving as few as 500 people. NIST&rsquo;s draft SP 800-82 Rev. 4, which adds water and wastewater coverage, closed for comment on 30&nbsp;November. For small systems the bottleneck is staff time to take up the help and act on alerts (editorial assessment; see Regulation &amp; Policy).</p>
-        <a href="https://www.cybersecuritydive.com/news/water-cybersecurity-watch-center-initial-support/875486/" class="source-link" target="_blank" rel="noopener">Cybersecurity Dive</a>
+        <b class="trend-head">Free help for small water systems is arriving faster than utilities can take it up</b>
+        <p>Texas Cyber Command has 63 vendors in Project Watershed 250 but had matched only five utilities by 30&nbsp;November, with 15 more in progress, in a state with more than 10,000 public water and wastewater systems (BankInfoSecurity). The Water Watch Center, run by the National Rural Water Association and DEF CON Franklin, says nearly 100 utilities in 26 states have asked for its free help and the first are under 24/7 monitoring. Critics warn of choice overload and argue the smallest systems should first cut connectivity they do not need. NIST&rsquo;s draft SP 800-82 Rev.&nbsp;4, which adds water coverage, closed for comment on 30&nbsp;November. The bottleneck is staff time to take up the help and act on alerts (editorial assessment; see Regulation &amp; Policy).</p>
+        <a href="https://www.bankinfosecurity.com/free-ot-cybersecurity-isnt-necessarily-cheap-a-33546" class="source-link" target="_blank" rel="noopener">BankInfoSecurity</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Exposure</span>
@@ -1021,6 +1024,35 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
+<div class="card" id="story-booba-water-plant" data-published="2026-11-25">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Incident &mdash; Booba ransomware at an unnamed US East Coast water treatment plant and the local government that runs it (November 2026; ThreatDown, 25 Nov 2026); IT impact confirmed, no treatment impact reported; no CVE</span>
+        </div>
+        <h3>Booba ransomware moves from a US East Coast water treatment plant&rsquo;s network into the local government that runs it, with no effect on treatment reported</h3>
+        <p>Managed-detection firm ThreatDown reported on 25&nbsp;November that Booba ransomware, a group first seen this summer, was staged in November on the network of an unnamed US East Coast water treatment plant and then spread into the network of the local government that oversees it. The plant&rsquo;s side was run by a separate IT provider without ThreatDown coverage, and encryption launched from an unprotected machine there. ThreatDown isolated 48 government machines, three already encrypted, and the plant&rsquo;s computers were taken offline for on-site remediation. ThreatDown found no evidence that treatment was disrupted, but it had no forensic access to the plant itself, and the utility is not named. It remains this window&rsquo;s only confirmed attack on a water utility: a plant that shares a network with its town shares its risk (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed ransomware, OT impact not reported &mdash; <b>Confirmed vs claimed:</b> the attack path, machine counts and Booba&rsquo;s share of cases are ThreatDown&rsquo;s own account as a vendor, which had no forensic visibility on the plant side; the utility, town and state are not named; no source reports any effect on SCADA, treatment or water quality; aggregator claims that officials ruled out treatment impact could not be traced to a primary source; the motive is unknown and nothing points to a nation-state actor</span>
+            <span class="ops-tag kev-off">No CVE or entry route disclosed; not linked to a CISA KEV entry</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; segmentation between utility, municipal and plant networks</span>
+            <span class="ops-cc"><b>Action:</b> Water utilities and the towns that run them: confirm the plant&rsquo;s business network, the municipal network and the SCADA network are separated by a firewall with deny-by-default rules, and that a third-party IT provider&rsquo;s machines are covered by the same endpoint monitoring as yours. Keep offline backups of HMI projects and PLC logic, check that operators can run the plant by hand if plant computers are pulled offline, and report incidents to CISA and WaterISAC.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Network separation check between plant, municipal and SCADA networks &mdash; 14 days; endpoint coverage of third-party-managed machines &mdash; 14 days; offline backup and manual-operation check &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-booba-water-plant" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="wd-booba-water-plant">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>ThreatDown (Malwarebytes) blog (24 Nov 2026), reposted by Malware News (25 Nov 2026); Industrial Cyber (Nov 2026); Finexus (27 Nov 2026, aggregator); Security Affairs (28 Nov 2026, corroboration)</span>
+          <span class="dot">&bull;</span>
+          <span>Attack in November 2026; reported 25 Nov 2026; corroborated 28 Nov 2026</span>
+        </div>
+        <a href="https://www.threatdown.com/blog/ransomware-water-plant-local-government/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
 <div class="card" id="story-iran-water-lockouts" data-published="2026-11-18">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1080,17 +1112,17 @@
         </div>
         <a href="https://www.cbsnews.com/chicago/news/algonquin-dam-fox-river-cyberattack/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-<div class="card" id="story-swiss-ai-agent-attacks-water" data-published="2026-11-26">
+<div class="card" id="story-swiss-ai-agent-attacks-water" data-published="2026-12-01">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Incident &mdash; AI-agent-driven intrusions at Swiss companies and critical-infrastructure operators, including a water provider (BACS, 26 Nov 2026); whether IT or OT systems were hit is not disclosed; UK NCSC agentic-attack warning (24 Nov 2026)</span>
+          <span class="category">Incident &mdash; AI-agent-driven intrusions at Swiss critical-infrastructure operators, including a water provider (BACS, 26 Nov 2026); CISA alert on agentic offensive frameworks (30 Nov 2026); FBI &ldquo;Countershift&rdquo; campaign (1 Dec 2026); no control-system compromise reported</span>
         </div>
-        <h3>Switzerland confirms its first AI-agent cyberattacks: four of five succeeded, and a water operator was among the critical-infrastructure targets</h3>
-        <p>Switzerland&rsquo;s Federal Office for Cybersecurity (BACS) said on 26&nbsp;November that five attacks in recent days used AI agents, tools that find weaknesses and plan next steps largely on their own. Four of the five compromised systems. Three targets were critical-infrastructure operators, which public broadcaster SRF identified as electricity, water and telecommunications providers. BACS named no victims or attacker and has not said whether any control systems were reached. The entry points were ordinary: default or easily guessed passwords and known flaws in internet-facing systems. On 24&nbsp;November the UK NCSC reported a marked rise in such attacks since September, and a 13&nbsp;November FBI IC3 advisory warned of misuse of the ARTEX framework. For small utilities with exposed PLCs and remote-access portals, the time to fix them is shrinking (editorial assessment).</p>
+        <h3>A water operator was among Switzerland&rsquo;s first confirmed AI-agent attack targets, and CISA says it has responded to numerous agentic-framework intrusions at critical-infrastructure networks</h3>
+        <p>Switzerland&rsquo;s Federal Office for Cybersecurity (BACS) said on 26&nbsp;November that five recent attacks used AI agents; four compromised systems, and three targets were critical-infrastructure operators that broadcaster SRF identified as electricity, water and telecom providers. On 30&nbsp;November CISA said it has responded to numerous incidents in which agentic offensive frameworks, including ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI, were used against federal, state and local, and critical-infrastructure networks. The techniques and flaws are not new; the tools make attacks faster and cheaper at scale, and no control-system compromise is reported. The FBI, which has launched a 90-day &ldquo;Countershift&rdquo; campaign, says ARTEX in some cases went from first targeting to privileged access within three hours. Small utilities have less time than ever to fix exposed portals and weak passwords (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed compromises, OT impact unknown &mdash; <b>Confirmed vs claimed:</b> the five attacks, four successes and three critical-infrastructure targets come from BACS via Reuters; the electricity, water and telecom detail comes from SRF; BACS gave no victim names, no attribution and no detail on whether IT or OT systems were affected; the NCSC trend and ARTEX naming are the NCSC&rsquo;s own assessment</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; entry reported via default or weak passwords and known flaws in internet-facing systems</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed compromises, OT impact not reported &mdash; <b>Confirmed vs claimed:</b> the five Swiss attacks and four successes come from BACS via Reuters, and the electricity, water and telecom detail from SRF, with no victims, attribution or IT/OT detail released; the agentic-framework incidents are CISA&rsquo;s own statement, with no victims named and no control-system compromise reported; the three-hour ARTEX figure is the FBI&rsquo;s, as reported by Federal News Network</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; entry via default or weak passwords and known flaws in internet-facing systems; CISA says no new techniques or vulnerabilities</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">Not a single patch &mdash; exposure, password and patch hygiene on internet-facing systems</span>
@@ -1103,12 +1135,14 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>Reuters, via Global Banking &amp; Finance Review (26 Nov 2026, BACS statement); SRF (26 Nov 2026, sector detail, via Reuters); UK NCSC blog (24 Nov 2026); World Oil (18 Nov 2026, citing FBI IC3 advisory of 13 Nov 2026)</span>
+          <span>Reuters, via Global Banking &amp; Finance Review (26 Nov 2026, BACS statement); SRF (26 Nov 2026, via Reuters); CISA alert (30 Nov 2026); Federal News Network (1 Dec 2026, FBI Countershift); UK NCSC blog (24 Nov 2026); FBI FLASH on ARTEX (13 Nov 2026)</span>
           <span class="dot">&bull;</span>
-          <span>BACS statement reported 26 Nov 2026; attacks in the preceding days; victims and attribution not released</span>
+          <span>BACS statement 26 Nov 2026; CISA alert 30 Nov 2026; FBI campaign reported 1 Dec 2026; victims and attribution not released</span>
         </div>
         <a href="https://www.globalbankingandfinance.com/ai-agents-used-five-cyber-attacks-switzerland-government/" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://www.bacs.admin.ch/en/26-ki-agenten-1-en" class="source-link" target="_blank" rel="noopener">BACS advisory</a>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" class="source-link" target="_blank" rel="noopener">CISA agentic-framework alert</a>
+        <a href="https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/" class="source-link" target="_blank" rel="noopener">Federal News Network</a>
         <a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" class="source-link" target="_blank" rel="noopener">UK NCSC agentic-attack blog</a>
       </div>
 <div class="card" id="story-eu-refrigeration-water" data-published="2026-11-18">
@@ -1170,34 +1204,36 @@
         </div>
         <a href="https://research.checkpoint.com/2026/php2shell-exploitation-on-check-point-gateway/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-<div class="card" id="story-gt13-checkpoint-sms-water" data-published="2026-11-24">
+<div class="card" id="story-gt13-checkpoint-sms-water" data-published="2026-11-30">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Incident &mdash; GreyNoise &ldquo;GT13&rdquo; campaign (17 Oct&ndash;2 Nov 2026): Check Point Security Management servers and other edge gear breached at 22+ organizations incl. energy and transportation; no attribution; cross-sector item carried for water (editorial assessment)</span>
+          <span class="category">Incident &mdash; GreyNoise &ldquo;GT13&rdquo; campaign (17 Oct&ndash;2 Nov 2026): Check Point Security Management servers breached at 22+ organizations incl. energy, transport, mining and manufacturing; Rejetto HFS CVE-2026-61500 added to CISA KEV 30 Nov 2026; no attribution; cross-sector item carried for water (editorial assessment)</span>
         </div>
-        <h3>A crew GreyNoise calls GT13 breached Check Point management servers at 22 or more organizations, including energy and transport operators</h3>
-        <p>GreyNoise reported, and Cybersecurity Dive covered on 24&nbsp;November, that a campaign it tracks as GreyNoise13 (GT13) compromised at least 22 organizations in the UK, US, France, Germany, Australia, China and India between 17&nbsp;October and 2&nbsp;November, when GreyNoise lost direct visibility; it believes attempts continue. Victims are in energy, transportation, financial services and government. The crew exploited a Check Point SmartConsole/Security Management Server authentication bypass (CVE-2026-16232, patched in July) plus older Citrix NetScaler, Ivanti, Windows Netlogon and Rejetto HFS flaws, then moved laterally with Impacket, Chisel and Paramiko. GreyNoise has not linked GT13 to a known group or country, and says it is unrelated to the PHP2Shell gateway attacks. No water victim or OT impact is reported; it matters because utilities manage their firewalls from these servers (editorial assessment).</p>
+        <h3>GT13 breached Check Point management servers at 22 or more organizations, and CISA now lists the Rejetto file-server flaw used as a relay as exploited</h3>
+        <p>GreyNoise reported, and Cybersecurity Dive covered on 24&nbsp;November, that a crew it tracks as GT13 compromised at least 22 organizations in energy, transportation, mining, manufacturing, finance and government between 17&nbsp;October and 2&nbsp;November. It exploited a Check Point SmartConsole/Security Management Server flaw (CVE-2026-16232, patched in July) to copy firewall databases and internal certificate authorities and unload policies, alongside older Citrix, Ivanti, Netlogon and Rejetto HFS flaws. On 30&nbsp;November CISA added Rejetto HFS CVE-2026-61500 (CVSS&nbsp;v4 9.3), an unauthenticated admin-session forgery flaw, to KEV with a 3&nbsp;December federal deadline; GreyNoise says GT13 used such relays before the Check Point breaches and thinks AI tools did much of the work. Check Point says no new flaw is involved. No water victim is reported, but utilities run their firewalls from these servers (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild &mdash; <b>Confirmed vs claimed:</b> the compromises, dates and victim sectors are GreyNoise&rsquo;s findings as reported by Cybersecurity Dive; victims are unnamed; no actor or country is attributed; how AI was used is not described; no OT impact reported</span>
-            <span class="ops-tag kev-off">CVE-2026-16232 (Check Point SMS authentication bypass) &mdash; KEV status not stated in the report; check CISA&rsquo;s catalog</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild &mdash; <b>Confirmed vs claimed:</b> the compromises, dates, victim sectors, relay use and AI role are GreyNoise&rsquo;s findings as reported by Cybersecurity Dive and The Hacker News; victims are unnamed; no actor or country is attributed; the KEV listing and deadline are CISA&rsquo;s; Check Point&rsquo;s position is its own statement; no OT impact reported</span>
+            <span class="ops-tag kev-on">CVE-2026-61500 (Rejetto HFS) in CISA KEV since 30 Nov 2026, federal due date 3 Dec; CVE-2026-16232 (Check Point SMS) KEV status not stated in reporting</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-yes">Patch available &mdash; Check Point fix for CVE-2026-16232 since July 2026, latest update September 2026 (sk185169)</span>
-            <span class="ops-cc"><b>Action:</b> Confirm every Check Point Security Management Server and SmartConsole host has the sk185169 fix, and allow management access only from named admin hosts on a management network. Review admin logins and policy pushes since mid-October, and patch any remaining NetScaler, Ivanti and Netlogon exposure on the IT side of the plant boundary.</span>
+            <span class="ops-tag patch-yes">Patch available &mdash; Check Point fix for CVE-2026-16232 since July 2026, latest update September 2026 (sk185169); retire or update Rejetto HFS</span>
+            <span class="ops-cc"><b>Action:</b> Confirm every Check Point Security Management Server and SmartConsole host has the sk185169 fix, and allow management access only from named admin hosts on a management network. Find and remove or update any Rejetto HFS server, which should not exist on a utility network. Review admin logins, policy pushes and certificate use since mid-October, and patch any remaining NetScaler, Ivanti and Netlogon exposure on the IT side of the plant boundary.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Patch and restrict management access &mdash; 72 hours; log review back to 17 Oct &mdash; 7 days</span>
+            <span class="ops-sla"><b>Suggested SLA:</b> Rejetto HFS removal or update &mdash; 72 hours; Check Point patch and management-access restriction &mdash; 72 hours; log review back to 17 Oct &mdash; 7 days</span>
             <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-gt13-checkpoint-sms" data-placeholder="Assign&hellip;"></span></span>
             <button class="status-pill st-open" data-key="wd-gt13-checkpoint-sms">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Cybersecurity Dive (24 Nov 2026, citing GreyNoise Intelligence)</span>
+          <span>Cybersecurity Dive (24 Nov 2026, citing GreyNoise Intelligence); The Hacker News (Dec 2026, Rejetto HFS); Security Affairs (30 Nov 2026, CISA KEV additions)</span>
           <span class="dot">&bull;</span>
-          <span>Activity 17 Oct&ndash;2 Nov 2026; reported 24 Nov 2026</span>
+          <span>Activity 17 Oct&ndash;2 Nov 2026; reported 24 Nov 2026; Rejetto flaw added to KEV 30 Nov 2026</span>
         </div>
         <a href="https://www.cybersecuritydive.com/news/ai-enabled-campaign-targets-check-point-security-management-servers/875622/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" class="source-link" target="_blank" rel="noopener">The Hacker News (Rejetto HFS)</a>
+        <a href="https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html" class="source-link" target="_blank" rel="noopener">Security Affairs (KEV)</a>
       </div>
 
     </div>
@@ -1207,36 +1243,6 @@
   <div class="section">
     <div class="section-title">Threat Intelligence &amp; Research</div>
     <div class="card-grid">
-<div class="card" id="story-tanker-iran-water" data-published="2026-11-29">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Threat intelligence &mdash; Wall Street Journal report (23&ndash;24 Nov 2026): up to 50 cyberattacks on oil, LNG and chemical tankers; US officials eye Iran, some name Russia; Coast Guard cyber teams boarded at least four vessels; attacks reached gas tankers by 29 Nov; cross-sector item carried for water (editorial assessment)</span>
-        </div>
-        <h3>US officials eye Iran in up to 50 cyberattacks on energy tankers, widening the campaign that has already hit small water systems</h3>
-        <p>US officials told the Wall Street Journal, in a report carried on 23&ndash;24&nbsp;November, that Iran is the main suspect in as many as 50 cyberattacks on tankers carrying oil, liquefied gas and chemicals; Russia has also been examined, and one administration official sees no evidence of Iranian involvement. The Coast Guard and FBI have confirmed two boardings in August 2026, and the VL&nbsp;Prosperity&rsquo;s captain received a ransom note. Industry body IMCA reports no abnormalities in key OT systems and no ship is reported disabled, but by 29&nbsp;November shipping firms were on alert as the attacks reached gas tankers. Officials suspect the same sponsor as the Midwest water-station lockouts, so utilities should expect these tactics against exposed controllers and edge firewalls (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Reported attacks, no formal attribution &mdash; <b>Confirmed vs claimed:</b> the scale (&ldquo;as many as 50&rdquo;), the Iran suspicion and the Russia alternative come from unnamed US officials via the Wall Street Journal, relayed by Reuters and Israel Hayom; an administration official says there is no evidence of Iranian involvement; IMCA reports no abnormalities in key OT systems; the Coast Guard declined to discuss specific attacks; the ransom note&rsquo;s origin is undetermined; a claim that attackers used a Fortinet flaw is unverified; no water utility is named; the link to water is editorial assessment</span>
-            <span class="ops-tag kev-off">No CVE confirmed as the entry route; not in CISA KEV</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No single patch &mdash; edge-device hygiene and exposure removal</span>
-            <span class="ops-cc"><b>Action:</b> Treat this as a reminder that the same state-linked crews are active now: patch and restrict internet-facing firewalls and VPNs at plants and remote sites, require multi-factor authentication for vendor and integrator remote access, take exposed PLCs and HMIs offline, and brief operators to report ransom notes or unexplained setpoint changes to CISA, the FBI and WaterISAC.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Edge firewall and VPN patch check &mdash; 72 hours; multi-factor remote access &mdash; 7 days; operator reporting brief &mdash; 14 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-tanker-iran" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="wd-tanker-iran">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Reuters, via US News (23 Nov 2026, WSJ report); Israel Hayom (24 Nov 2026); heise online (24 Nov 2026); The Telegraph (29 Nov 2026, follow-up based on the WSJ report; gas tankers now hit)</span>
-          <span class="dot">&bull;</span>
-          <span>WSJ report 23 Nov 2026; follow-up coverage 24&ndash;29 Nov 2026; investigations ongoing, no formal US attribution</span>
-        </div>
-        <a href="https://www.usnews.com/news/world/articles/2026-11-23/us-eyes-iran-as-possible-culprit-in-dozens-of-new-cyberattacks-against-ships-wsj-reports" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://www.israelhayom.com/2026/11/24/us-iran-cyberattacks-tankers-probe" class="source-link" target="_blank" rel="noopener">Israel Hayom</a>
-      </div>
 <div class="card" id="story-securin-water-supply-chain-water" data-published="2026-11-25">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1295,36 +1301,6 @@
         </div>
         <a href="https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-<div class="card" id="story-indiana-water-utilities" data-published="2026-11-14">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Sector reporting &mdash; Indiana water and wastewater utilities; state law SEA 459 (2025); no new incident</span>
-        </div>
-        <h3>Indiana water utilities weigh PLC exposure against small budgets as a state law extends cyber duties to systems serving 500 people</h3>
-        <p>An Indianapolis Business Journal feature, republished by The Republic on 14 November, looks at how Indiana water and wastewater utilities handle cyber risk. Senate Enrolled Act 459 (2025) requires covered utilities to run annual cybersecurity evaluations, name a state cybersecurity contact and report incidents, and lowers the threshold to systems serving at least 500 people from 3,300. A lawyer quoted estimates that about 80% of water infrastructure is run by local governments with few dedicated security staff; Tipton pays about $25,000 up front and $5,000 a year for contracted security. The state&rsquo;s drinking-water cybersecurity lead said one activity reported during the summer campaign caused no disruption and may have been federal scanning. Interviewees named exposed PLCs as the main risk and warned that falsified monitoring data could trigger responses to conditions that are not happening.</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>Feature reporting &mdash; <b>Confirmed vs claimed:</b> no new incident; figures and quotes are from the IBJ article, as also summarised in Security Boulevard&rsquo;s daily OT digest (15 Nov)</span>
-            <span class="ops-tag kev-off">No CVE &mdash; exposure and governance</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; inventory, reporting duties and monitoring</span>
-            <span class="ops-cc"><b>Action:</b> Indiana utilities serving 500 or more people: confirm your named state cybersecurity contact, schedule this year&rsquo;s evaluation and write down how you would report an incident. Everyone: list every PLC reachable from outside the plant network, and decide how operators would confirm a reading by hand if monitoring data looked wrong.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Contact and reporting path &mdash; 14 days; PLC exposure list &mdash; 30 days; annual evaluation scheduled &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-indiana-water-utilities" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="wd-indiana-water-utilities">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>The Republic / Indianapolis Business Journal (14 Nov 2026); Security Boulevard, Daily OT Security News (15 Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Published 14 Nov 2026; SEA 459 enacted 2025</span>
-        </div>
-        <a href="https://www.therepublic.com/2026/11/14/water-utilities-grapple-with-evolving-cybersecurity-risks/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://securityboulevard.com/2026/11/daily-ot-security-news-november-15-2026/" class="source-link" target="_blank" rel="noopener">Security Boulevard digest</a>
-      </div>
     </div>
   </div>
 
@@ -1332,6 +1308,35 @@
   <div class="section">
     <div class="section-title">Critical Advisories</div>
     <div class="card-grid">
+<div class="card" id="story-codesys-vde-2026-169-water" data-published="2026-11-30">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Advisory &mdash; CERT@VDE VDE-2026-169 (30 Nov 2026): CODESYS Control runtime; CVE-2026-127148 (CVSS 9.8) unauthenticated out-of-bounds write in the channel manager plus four authenticated flaws (CVSS 4.3&ndash;7.1); Windows fix in 3.5.22.50, Linux and embedded fixes due in 4.24.0.0 (December); not in KEV; cross-sector item carried for water (editorial assessment)</span>
+        </div>
+        <h3>A CVSS 9.8 CODESYS runtime flaw lets one crafted packet run code on PLCs from many brands, and Linux-based controllers wait until December for a fix</h3>
+        <p>CERT@VDE published VDE-2026-169 on 30&nbsp;November for the CODESYS Control runtime, which runs inside controllers from hundreds of brands, including WAGO PFC100/200 and Phoenix Contact PLCnext. CVE-2026-127148 (CVSS 9.8) is an out-of-bounds write in the channel manager: one crafted online-service packet can give an unauthenticated attacker remote code execution. Four more flaws (CVSS 4.3&ndash;7.1) need a login; one lets a low-privilege user change redundancy settings or stop the PLC. Version 3.5.22.50 fixes Windows and the runtime toolkit, but Linux, Linux ARM, Raspberry Pi, PFC100/200, PLCnext and other SL variants wait for 4.24.0.0, planned for December. No exploitation is reported. These controllers are common at lift stations, pump sites and treatment skids, and OEM advisories should follow (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>No known exploitation &mdash; <b>Confirmed vs claimed:</b> products, CVEs, scores and fix versions are from CERT@VDE&rsquo;s advisory; the water deployment context and expected OEM follow-on advisories are editorial assessment</span>
+            <span class="ops-tag kev-off">Not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-no">Partial fix &mdash; 3.5.22.50 for Windows and the runtime toolkit; Linux, ARM, PFC100/200, PLCnext and other SL variants await 4.24.0.0 (planned December 2026)</span>
+            <span class="ops-cc"><b>Action:</b> List every controller that runs a CODESYS runtime, including WAGO, Phoenix Contact and integrator-built panels, and ask each vendor for its fix date. Update Windows-based runtimes to 3.5.22.50. Until the Linux and embedded fixes ship, take any runtime off the internet, allow CODESYS online-service access only from named engineering workstations, and turn on runtime user management with non-default passwords.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Inventory and vendor fix dates &mdash; 7 days; access restriction on embedded controllers &mdash; 7 days; Windows runtime update &mdash; 14 days; embedded fixes &mdash; on release</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-codesys-vde-2026-169" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="wd-codesys-vde-2026-169">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CERT@VDE VDE-2026-169 (30 Nov 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Advisory published 30 Nov 2026; Linux and embedded fixes planned for December 2026</span>
+        </div>
+        <a href="https://certvde.com/en/advisories/VDE-2026-169/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
 <div class="card" id="story-cacti-4http2shell-water" data-published="2026-11-27">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1609,34 +1614,35 @@
         <a href="https://content.nrwa.org/cybersecurity/press-release/16542319/demand-for-cyber-support-to-water-utilities-skyrockets" class="source-link" target="_blank" rel="noopener">NRWA press release</a>
         <a href="https://industrialcyber.co/utilities-energy-power-water-waste/nrwas-water-watch-center-supports-nearly-100-water-utilities-with-free-cybersecurity-monitoring-across-26-us-states/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
       </div>
-<div class="card" id="story-watershed-250-partners-water" data-published="2026-11-18">
+<div class="card" id="story-watershed-250-partners-water" data-published="2026-11-30">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
-          <span class="category">Regulation &amp; Policy &mdash; Project Watershed 250 (federal&ndash;Texas six-month pilot launched 31 Aug 2026); first partner cohort of 63 companies reported 18 Nov 2026</span>
+          <span class="category">Regulation &amp; Policy &mdash; Project Watershed 250 (federal&ndash;Texas six-month pilot launched 31 Aug 2026); 63 vendors signed, five utilities matched (BankInfoSecurity, 30 Nov 2026)</span>
         </div>
-        <h3>Texas Cyber Command signs up 63 companies to give Texas water and wastewater utilities free security help under Project Watershed 250</h3>
-        <p>Texas Cyber Command has brought 63 technology and cybersecurity companies into Project Watershed 250, the six-month pilot launched on 31 August by the White House Office of the National Cyber Director with the Texas governor&rsquo;s office, GovTech reported on 18 November. Partners named include Palo Alto Networks, Cisco, Cloudflare, Akamai, Tenable, AWS, Claroty and Elisity, covering OT and ICS visibility, enterprise security tools, assessments and remediation at no cost; utilities choose which services to use, and Dispel said on 19 November it is offering OT remote access. Texas has about 7,400 public water systems and 3,000 wastewater treatment facilities. No participation numbers or results have been published, and partners are still working out what can be delivered quickly and how services continue after the pilot.</p>
+        <h3>Texas&rsquo;s free OT security pilot for water utilities has 63 vendors signed up but has matched only five utilities so far</h3>
+        <p>Project Watershed 250, the six-month pilot launched on 31&nbsp;August by the White House Office of the National Cyber Director with Texas and run by Texas Cyber Command, offers small and rural water and wastewater utilities free OT security help. BankInfoSecurity reported on 30&nbsp;November that 63 vendors have signed up, but only five utilities have been matched with services so far, with 15 more in progress from a first group of 20. Texas has more than 10,000 public water and wastewater systems, and the command has worked with over 100; it is mapping offerings to the NIST Cybersecurity Framework. Armis warned that utilities face choice overload, and an Institute for Security and Technology representative argued the smallest systems should first cut connectivity they do not need.</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>Program announcement &mdash; <b>Confirmed vs claimed:</b> not a vulnerability or incident; partner list from GovTech and company releases (Dispel&rsquo;s is a sponsored press release)</span>
+            <span class="ops-tag ex-none"><span class="d"></span>Program update &mdash; <b>Confirmed vs claimed:</b> not a vulnerability or incident; participation figures are from BankInfoSecurity&rsquo;s reporting on Texas Cyber Command, the partner list from GovTech (18 Nov); the choice-overload and connectivity comments are the views of Armis and the Institute for Security and Technology</span>
             <span class="ops-tag kev-off">Not applicable</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">Not applicable &mdash; voluntary, no-cost services</span>
-            <span class="ops-cc"><b>Action:</b> Texas utilities: contact Texas Cyber Command about the pilot and start with the services that close your biggest gaps, such as an OT asset inventory or a managed remote-access path. Before connecting any partner tool to the control network, agree in writing what it can reach, who holds the credentials and what happens when the free period ends.</span>
+            <span class="ops-cc"><b>Action:</b> Texas utilities: contact Texas Cyber Command about the pilot and start with the one or two services that close your biggest gaps, such as an OT asset inventory or a managed remote-access path, rather than taking everything on offer. Before connecting any partner tool to the control network, agree in writing what it can reach, who holds the credentials and what happens when the free period ends. Everyone: list connections into the plant you could simply remove.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Contact TXCC and choose services &mdash; 30 days; written access agreement &mdash; before any deployment</span>
+            <span class="ops-sla"><b>Suggested SLA:</b> Contact TXCC and choose services &mdash; 30 days; written access agreement &mdash; before any deployment; unneeded-connection review &mdash; 30 days</span>
             <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="wd-watershed-250-partners" data-placeholder="Assign&hellip;"></span></span>
             <button class="status-pill st-open" data-key="wd-watershed-250-partners">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>GovTech (18 Nov 2026); Dispel release via EIN Presswire (19 Nov 2026, sponsored); Texas Cyber Command, Project Watershed 250</span>
+          <span>BankInfoSecurity / ISMG (30 Nov 2026); GovTech (18 Nov 2026); Texas Cyber Command, Project Watershed 250</span>
           <span class="dot">&bull;</span>
-          <span>Pilot launched 31 Aug 2026; partner cohort reported 18 Nov 2026</span>
+          <span>Pilot launched 31 Aug 2026; partner cohort reported 18 Nov 2026; participation update 30 Nov 2026</span>
         </div>
-        <a href="https://www.govtech.com/security/texas-enlists-63-companies-to-help-secure-water-systems" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.bankinfosecurity.com/free-ot-cybersecurity-isnt-necessarily-cheap-a-33546" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.govtech.com/security/texas-enlists-63-companies-to-help-secure-water-systems" class="source-link" target="_blank" rel="noopener">GovTech</a>
         <a href="https://www.txcc.texas.gov/news/project-watershed-250" class="source-link" target="_blank" rel="noopener">Texas Cyber Command</a>
       </div>
 <div class="card" id="story-nist-800-82r4-water" data-published="2026-11-14">
