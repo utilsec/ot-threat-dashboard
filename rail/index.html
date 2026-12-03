@@ -808,7 +808,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Wednesday, 2 Dec 2026, 3:18 AM ET</span>
+        <span>Generated Thursday, 3 Dec 2026, 3:06 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Rail &amp; Transit</span>
       </div>
@@ -847,7 +847,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:57.0%"></span></div>
-      <div class="tl-why"><b>Why 5.7 (Medium):</b> Iran-linked tampering with exposed controllers, tanker attacks and AI-agent break-ins keep rail in range, but no rail OT attack is confirmed.<br><b>Top threat:</b> Internet-exposed controllers and the firewall, vCenter and management consoles that guard rail control networks.<br><b>Confirmed OT attack:</b> None in rail; the Santos port attack delayed trains through IT outages only.<br><b>Also watching:</b> CyberAv3ngers PLC logic rewrites; CODESYS RCE awaiting embedded fixes; GT13 with Rejetto in KEV; FortiGate route in tanker attacks; Cacti RCE.<br><b>What would raise it:</b> A confirmed intrusion reaching signalling, traction-power or control-centre systems at a rail or transit operator.</div>
+      <div class="tl-why"><b>Why 5.7 (Medium):</b> A suspected attack on a German ticketing provider and Iran-linked tampering with exposed controllers keep rail in range, but no rail OT attack is confirmed.<br><b>Top threat:</b> Shared ticketing and port IT suppliers, and the exposed controllers and management consoles that guard rail control networks.<br><b>Confirmed OT attack:</b> None in rail; INIT and Santos disrupted ticketing and scheduling IT, not train control.<br><b>Also watching:</b> CyberAv3ngers PLC logic rewrites; CODESYS and WAGO controller flaws; GT13 and vCenter in KEV; tanker attacks; AI-agent intrusions.<br><b>What would raise it:</b> A confirmed intrusion reaching signalling, traction-power or control-centre systems at a rail or transit operator.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -889,9 +889,151 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-santos-port-cyberattack" data-published="2026-11-17">
+    <div class="top-story" id="story-init-ticketing-germany-rail" data-published="2026-12-02">
         <span class="top-story-pill">Top Story</span>
-        <h2>Cyberattack on Brazil&rsquo;s Santos port authority delays vessel, truck and train movements and pushes scheduling onto manual processes at Latin America&rsquo;s busiest port</h2>
+        <h2>Suspected cyberattack on ticketing provider INIT knocks out mobile tickets and Deutschlandticket renewals across German transit networks for a week</h2>
+        <p>INIT Cloud Solutions, which runs ticketing platforms for German public transport, detected irregularities in its IT infrastructure on 25&nbsp;November and isolated the affected systems. From 26&nbsp;November passengers in Berlin-Brandenburg, Bielefeld, Dresden, Mainz and smaller networks could not buy mobile tickets, open tickets already bought or renew some subscriptions, including through the Deutschlandticket app; in Bielefeld ticket outlets and bike rental were also hit. INIT confirmed a security incident on 1&nbsp;December, with forensics under way and no restoration date. A cyberattack is suspected, not confirmed; the attacker, method and any ransomware are unknown, and possible customer-data access is unconfirmed. No effect on vehicles, signalling or train control is reported: this is passenger-facing ticketing IT, but one supplier outage stopped revenue across many operators (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Suspected attack, ticketing service disrupted &mdash; <b>Confirmed vs claimed:</b> the irregularities, isolation of systems, the security incident and the lack of a restoration timeline are INIT&rsquo;s statements; the affected apps and networks and the fallback rules are from transport associations and operators as reported by The Record; that it was a cyberattack is suspected, not confirmed; possible access to customer data is Heise&rsquo;s report, and one operator says its provider found no sign of a leak; attacker, entry route and ransomware are unknown; no OT or train-operations impact is reported</span>
+            <span class="ops-tag kev-off">No CVE or entry route disclosed; not linked to a CISA KEV entry</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; supplier concentration, fallback ticketing and segregation of ticketing back offices</span>
+            <span class="ops-cc"><b>Action:</b> Transit agencies and train operators: list which sales, subscription, validation and inspection functions depend on a single cloud ticketing or account provider; agree written fallback rules with that supplier and your inspectors now (for example, subscription confirmation plus photo ID, and fines waived during an outage); put incident-notification times and restoration commitments into ticketing contracts; and confirm ticketing back-office links cannot carry an intrusion into depot, operations or control-centre networks.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Fallback acceptance rules for inspectors &mdash; 7 days; ticketing supplier-dependency map &mdash; 14 days; back-office segregation check &mdash; 30 days; notification and restoration clauses &mdash; next contract renewal</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-init-ticketing-germany-rail" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="rl-init-ticketing-germany-rail">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>The Record (2 Dec 2026, citing INIT, the Berlin-Brandenburg transport association VBB, regional operators and Heise); transit relevance is direct, OT impact none reported</span>
+          <span class="dot">&bull;</span>
+          <span>Irregularities detected 25 Nov 2026; ticketing outage from 26 Nov 2026; INIT security-incident notice 1 Dec 2026; no restoration timeline</span>
+        </div>
+        <a href="https://therecord.media/germany-transit-cyberattack-ticketing-system-disrupted" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+<!-- RADAR -->
+    <div class="radar-panel">
+      <div class="radar-head">Threat Radar</div>
+      <div class="radar-sub">Critical &amp; high items across all sections &mdash; larger blips = higher severity/priority. Click a blip to jump to the story.</div>
+      <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Threat radar of critical and high severity stories">
+        <defs>
+          <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(78,157,168,0.10)"/>
+            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
+          </radialGradient>
+          <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="40%">
+            <stop offset="0%" stop-color="rgba(78,157,168,0.25)"/>
+            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="180" cy="180" r="160" fill="url(#rg)" stroke="#d0d7de"/>
+        <circle cx="180" cy="180" r="110" fill="none" stroke="#d0d7de"/>
+        <circle cx="180" cy="180" r="60" fill="none" stroke="#d0d7de"/>
+        <line x1="20" y1="180" x2="340" y2="180" stroke="#e5e8eb"/>
+        <line x1="180" y1="20" x2="180" y2="340" stroke="#e5e8eb"/>
+        <g class="radar-sweep">
+          <path d="M180 180 L340 180 A160 160 0 0 1 318.6 260 Z" fill="url(#sweep)"/>
+        </g>
+        <circle cx="180" cy="180" r="3" fill="#8b949e"/>
+        <text class="ring-label" x="180" y="127">Critical</text>
+        <text class="ring-label" x="180" y="77">High</text>
+        <a href="#story-init-ticketing-germany-rail"><circle class="blip high" cx="204.8" cy="47.3" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="204.8" y="52.0">1</text></a>
+        <a href="#story-santos-port-cyberattack"><circle class="blip high" cx="216.9" cy="103.4" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="216.9" y="107.1">2</text></a>
+        <a href="#story-codesys-control-rce-rail"><circle class="blip crit" cx="262.9" cy="161.1" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="262.9" y="164.8">3</text></a>
+        <a href="#story-php2shell-ot-vendors"><circle class="blip crit" cx="246.5" cy="233.0" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="246.5" y="236.3">4</text></a>
+        <a href="#story-cyberav3ngers-plc-tampering-rail"><circle class="blip high" cx="180.0" cy="265.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="180.0" y="267.8">5</text></a>
+        <a href="#story-gt13-checkpoint-mgmt"><circle class="blip high" cx="113.5" cy="233.0" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="113.5" y="235.5">6</text></a>
+        <a href="#story-swiss-ai-agent-attacks-rail"><circle class="blip high" cx="97.1" cy="161.1" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="97.1" y="163.6">7</text></a>
+        <a href="#story-vcenter-zero-day"><circle class="blip high" cx="143.1" cy="103.4" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="143.1" y="105.9">8</text></a>
+        <a href="#story-cisco-expressway-kev"><circle class="blip high" cx="251.1" cy="65.2" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="251.1" y="68.0">9</text></a>
+        <a href="#story-tanker-cyberattacks-iran"><circle class="blip high" cx="309.8" cy="143.1" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="309.8" y="145.6">10</text></a>
+        <a href="#story-iran-physical-sabotage"><circle class="blip high" cx="300.8" cy="240.2" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="300.8" y="242.5">11</text></a>
+        <a href="#story-siemens-wincc-node2shell"><circle class="blip high" cx="75.0" cy="255.0" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="75.0" y="257.8">12</text></a>
+        <a href="#story-cacti-4http2shell-rail"><circle class="blip high" cx="75.0" cy="110.0" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="75.0" y="112.5">13</text></a>
+        <a href="#story-wago-os-linux-rail"><circle class="blip high" cx="128.0" cy="300.0" r="7.6"/><text class="blip-num" style="font-size:7.2px" x="128.0" y="302.5">14</text></a>
+      </svg>
+
+      <div class="radar-legend">
+        <a href="#story-init-ticketing-germany-rail"><span class="ld high"></span><b>1</b> INIT outage halts German transit ticketing</a>
+        <a href="#story-santos-port-cyberattack"><span class="ld high"></span><b>2</b> Santos port attack slows trains and trucks</a>
+        <a href="#story-codesys-control-rce-rail"><span class="ld crit"></span><b>3</b> CODESYS runtime RCE; embedded fix pending</a>
+        <a href="#story-php2shell-ot-vendors"><span class="ld crit"></span><b>4</b> PHP2Shell: Siemens, ABB, Schneider OT lists</a>
+        <a href="#story-cyberav3ngers-plc-tampering-rail"><span class="ld high"></span><b>5</b> CyberAv3ngers rewrite exposed PLC logic</a>
+        <a href="#story-gt13-checkpoint-mgmt"><span class="ld high"></span><b>6</b> GT13 Check Point hijacks; Rejetto relay in KEV</a>
+        <a href="#story-swiss-ai-agent-attacks-rail"><span class="ld high"></span><b>7</b> Swiss AI-agent attacks breach CI operators</a>
+        <a href="#story-vcenter-zero-day"><span class="ld high"></span><b>8</b> vCenter zero-day exploited; in KEV</a>
+        <a href="#story-cisco-expressway-kev"><span class="ld high"></span><b>9</b> Cisco Expressway rooted; in KEV</a>
+        <a href="#story-tanker-cyberattacks-iran"><span class="ld high"></span><b>10</b> Tanker attacks: FortiGate entry suspected</a>
+        <a href="#story-iran-physical-sabotage"><span class="ld high"></span><b>11</b> Iran-linked controller sabotage; EU sanctions</a>
+        <a href="#story-siemens-wincc-node2shell"><span class="ld high"></span><b>12</b> Node2Shell in WinCC; NTLM relay, no fix</a>
+        <a href="#story-cacti-4http2shell-rail"><span class="ld high"></span><b>13</b> Cacti RCE: public PoC, fix not yet released</a>
+        <a href="#story-wago-os-linux-rail"><span class="ld high"></span><b>14</b> WAGO PFC firmware: root from low-priv login</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- SECTION: Trends -->
+  <div class="section" id="trends">
+    <div class="section-title">Trends</div>
+    <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
+    <div class="trends-strip">
+      <div class="trend">
+        <span class="trend-tag">Transit IT</span>
+        <b class="trend-head">One supplier outage can stop ticket sales across a whole country</b>
+        <p>Since 26&nbsp;November a suspected cyberattack on ticketing provider INIT has left passengers in Berlin-Brandenburg, Dresden, Mainz, Bielefeld and smaller German networks unable to buy mobile tickets or renew Deutschlandticket subscriptions, with no restoration date; operators are accepting subscription emails plus photo ID. It follows Transport for London&rsquo;s Oyster photocard data breach and the Santos port authority outage that delayed trains through IT alone. None touched train control. The pattern is concentration: many operators share one cloud ticketing or port-community platform, so a single intrusion reaches revenue and access everywhere at once. Map those shared suppliers, write the fallback rules before you need them, and put notification and restoration terms in the contract (see the top story).</p>
+        <a href="https://therecord.media/germany-transit-cyberattack-ticketing-system-disrupted" class="source-link" target="_blank" rel="noopener">The Record</a>
+        <a href="https://www.cm-alliance.com/cybersecurity-blog/cyber-attacks-breaches-ransomware-november-2026" class="source-link" target="_blank" rel="noopener">CM Alliance</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Geopolitics</span>
+        <b class="trend-head">Iran-linked campaigns circle transport through exposed controllers and edge firewalls</b>
+        <p>Unit&nbsp;42 reported on 30&nbsp;November that the Iran-linked CyberAv3ngers group has rewritten control and safety logic on internet-exposed PLCs and HMIs, with US water systems and UK energy organizations among the targets, using ordinary engineering software rather than new exploits. Investigators believe tanker attackers got in through Fortinet FortiGate weaknesses; officials call four incidents minor, and Iran&rsquo;s role is unproven. France expects EU sanctions on 14&nbsp;December over October&rsquo;s refrigeration sabotage. No rail victim is reported. The common entry is the cheapest one: an internet-reachable controller or edge device, which stations, depots and rail-served terminals have in numbers (see Threat Intelligence &amp; Research).</p>
+        <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Unit 42</a>
+        <a href="https://www.yahoo.com/news/us/articles/us-coast-guard-investigates-wave-010500659.html" class="source-link" target="_blank" rel="noopener">Yahoo News</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">AI-assisted attacks</span>
+        <b class="trend-head">AI agents make old exposures fail faster, and agencies are responding</b>
+        <p>CISA said on 30&nbsp;November it has responded to numerous incidents in which attackers used agentic offensive frameworks such as ARTEX against critical-infrastructure networks, and the FBI has launched a 90-day Countershift campaign. Switzerland confirmed its first AI-agent attacks on 26&nbsp;November: four of five succeeded. On 1&nbsp;December Canada said it had found unauthorized activity, apparently involving AI tools, in federal networks over several weeks. On 2&nbsp;December the White House, NSA and CISA said frontier AI has exposed weaknesses in some cryptography in use and urged faster upgrades. Little of this is new technique: weak passwords and known flaws, found faster. A forgotten station web server or unpatched console now gets found within days, so exposure inventories need to be current, not annual (see Threat Intelligence &amp; Research).</p>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" class="source-link" target="_blank" rel="noopener">CISA</a>
+        <a href="https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
+        <a href="https://www.swissinfo.ch/eng/swiss-ai/switzerland-reports-first-ai-based-cyberattacks-on-critical-infrastructure/92440400" class="source-link" target="_blank" rel="noopener">swissinfo.ch</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Management planes</span>
+        <b class="trend-head">Attackers aim for the consoles and controllers that run everything else</b>
+        <p>vCenter (zero-day for two months, now in KEV), Check Point management servers taken over by GT13, Cisco Expressway, N-able&rsquo;s Mail Assure in KEV, and a Cacti monitoring zero-day with a public exploit whose fix is merged but not yet released: the common target this month is the system that manages other systems. On the controller side, CODESYS and now WAGO firmware flaws (CISA, 1&nbsp;December) give an attacker with network access or any valid login full control of the device. Rail control centres run SCADA, passenger-information and crew systems behind these consoles, so treat them as control-system assets: separate admin networks, multi-factor login, and alerts on new admin accounts and rule changes (see Critical Advisories).</p>
+        <a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
+        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" class="source-link" target="_blank" rel="noopener">CISA</a>
+        <a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Governance</span>
+        <b class="trend-head">Crypto upgrades and the first CRA standards reach rail procurement</b>
+        <p>The White House, NSA and CISA joint statement of 2&nbsp;December asks critical-infrastructure owners to speed up cryptographic upgrades, without naming algorithms or deadlines. In Europe, the first two Cyber Resilience Act standards, EN&nbsp;40000-1-1 and -1-2, were published in November, giving suppliers of connected rail equipment a common product risk-assessment method before the CRA&rsquo;s main obligations apply on 11&nbsp;December 2027. Comments on NIST&rsquo;s draft SP&nbsp;800-82 Rev.&nbsp;4, which adds freight rail material, closed on 30&nbsp;November; no final text yet. Interlockings, train-control links and trackside radios stay in service for decades, so expect buyers and auditors to ask suppliers about crypto agility, update lifetimes and vulnerability handling (see Regulation &amp; Policy).</p>
+        <a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/" class="source-link" target="_blank" rel="noopener">White House</a>
+        <a href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-11-19-cra-standards-en-40000-1-1-and-en-40000-1-2/" class="source-link" target="_blank" rel="noopener">CEN-CENELEC</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Incidents &amp; Attacks -->
+  <div class="section">
+    <div class="section-title">Incidents &amp; Attacks</div>
+    <div class="card-grid">
+<div class="card" id="story-santos-port-cyberattack" data-published="2026-11-17">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Incident &mdash; Santos Port Authority (Brazil) cyberattack confirmed 10 Nov 2026; IT outage from 6 Nov delayed vessel, truck and train movements; core systems in final tests 16 Nov; no OT compromise reported</span>
+        </div>
+        <h3>Cyberattack on Brazil&rsquo;s Santos port authority delays vessel, truck and train movements and pushes scheduling onto manual processes at Latin America&rsquo;s busiest port</h3>
         <p>The Santos Port Authority (APS), which runs Brazil&rsquo;s largest port, lost its internal IT systems on 6&nbsp;November and confirmed a cyberattack on 10&nbsp;November. Identification, access-control and digital port-operations tools went down, delaying vessel, truck and train movements, and route scheduling, vessel arrival records and billing were handled by hand. By 16&nbsp;November the main systems were in final tests and about 70% of affected file backups had been recovered; vessel movements and port access continued throughout. CNN Brasil reports the malware was already on the network and activated after a 6&nbsp;November power cut. The attacker and entry route are undisclosed, and the Federal Police are investigating. For railways serving ports, an authority&rsquo;s IT outage reaches train scheduling and gate access, so the interchange needs a tested manual fallback (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
@@ -918,117 +1060,7 @@
         <a href="https://www.cyberdelegate.com/port-of-santos-nears-administrative-system-recovery-after-cyberattack/" class="source-link" target="_blank" rel="noopener">CyberDelegate</a>
       </div>
 
-    <!-- RADAR -->
-    <div class="radar-panel">
-      <div class="radar-head">Threat Radar</div>
-      <div class="radar-sub">Critical &amp; high items across all sections &mdash; larger blips = higher severity/priority. Click a blip to jump to the story.</div>
-      <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Threat radar of critical and high severity stories">
-        <defs>
-          <radialGradient id="rg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(78,157,168,0.10)"/>
-            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
-          </radialGradient>
-          <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="40%">
-            <stop offset="0%" stop-color="rgba(78,157,168,0.25)"/>
-            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
-          </linearGradient>
-        </defs>
-        <circle cx="180" cy="180" r="160" fill="url(#rg)" stroke="#d0d7de"/>
-        <circle cx="180" cy="180" r="110" fill="none" stroke="#d0d7de"/>
-        <circle cx="180" cy="180" r="60" fill="none" stroke="#d0d7de"/>
-        <line x1="20" y1="180" x2="340" y2="180" stroke="#e5e8eb"/>
-        <line x1="180" y1="20" x2="180" y2="340" stroke="#e5e8eb"/>
-        <g class="radar-sweep">
-          <path d="M180 180 L340 180 A160 160 0 0 1 318.6 260 Z" fill="url(#sweep)"/>
-        </g>
-        <circle cx="180" cy="180" r="3" fill="#8b949e"/>
-        <text class="ring-label" x="180" y="127">Critical</text>
-        <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-santos-port-cyberattack"><circle class="blip high" cx="204.8" cy="47.3" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="204.8" y="52.0">1</text></a>
-        <a href="#story-checkpoint-php2shell-wiper"><circle class="blip crit" cx="216.9" cy="103.4" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="216.9" y="107.6">2</text></a>
-        <a href="#story-codesys-control-rce-rail"><circle class="blip crit" cx="262.9" cy="161.1" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="262.9" y="164.8">3</text></a>
-        <a href="#story-php2shell-ot-vendors"><circle class="blip crit" cx="246.5" cy="233.0" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="246.5" y="236.3">4</text></a>
-        <a href="#story-cyberav3ngers-plc-tampering-rail"><circle class="blip high" cx="180.0" cy="265.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="180.0" y="267.8">5</text></a>
-        <a href="#story-gt13-checkpoint-mgmt"><circle class="blip high" cx="113.5" cy="233.0" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="113.5" y="235.5">6</text></a>
-        <a href="#story-swiss-ai-agent-attacks-rail"><circle class="blip high" cx="97.1" cy="161.1" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="97.1" y="163.6">7</text></a>
-        <a href="#story-vcenter-zero-day"><circle class="blip high" cx="143.1" cy="103.4" r="8.0"/><text class="blip-num" style="font-size:7.6px" x="143.1" y="105.9">8</text></a>
-        <a href="#story-cisco-expressway-kev"><circle class="blip high" cx="251.1" cy="65.2" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="251.1" y="68.0">9</text></a>
-        <a href="#story-tanker-cyberattacks-iran"><circle class="blip high" cx="309.8" cy="143.1" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="309.8" y="145.6">10</text></a>
-        <a href="#story-iran-physical-sabotage"><circle class="blip high" cx="300.8" cy="240.2" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="300.8" y="242.5">11</text></a>
-        <a href="#story-siemens-wincc-node2shell"><circle class="blip high" cx="75.0" cy="255.0" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="75.0" y="257.8">12</text></a>
-        <a href="#story-cacti-4http2shell-rail"><circle class="blip high" cx="75.0" cy="110.0" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="75.0" y="112.5">13</text></a>
-      </svg>
-
-      <div class="radar-legend">
-        <a href="#story-santos-port-cyberattack"><span class="ld high"></span><b>1</b> Santos port attack slows trains and trucks</a>
-        <a href="#story-checkpoint-php2shell-wiper"><span class="ld crit"></span><b>2</b> Check Point gateways rooted; ESXi wiped</a>
-        <a href="#story-codesys-control-rce-rail"><span class="ld crit"></span><b>3</b> CODESYS runtime RCE; embedded fix pending</a>
-        <a href="#story-php2shell-ot-vendors"><span class="ld crit"></span><b>4</b> PHP2Shell: Siemens, ABB, Schneider OT lists</a>
-        <a href="#story-cyberav3ngers-plc-tampering-rail"><span class="ld high"></span><b>5</b> CyberAv3ngers rewrite exposed PLC logic</a>
-        <a href="#story-gt13-checkpoint-mgmt"><span class="ld high"></span><b>6</b> GT13 Check Point hijacks; Rejetto relay in KEV</a>
-        <a href="#story-swiss-ai-agent-attacks-rail"><span class="ld high"></span><b>7</b> Swiss AI-agent attacks breach CI operators</a>
-        <a href="#story-vcenter-zero-day"><span class="ld high"></span><b>8</b> vCenter zero-day exploited; in KEV</a>
-        <a href="#story-cisco-expressway-kev"><span class="ld high"></span><b>9</b> Cisco Expressway rooted; in KEV</a>
-        <a href="#story-tanker-cyberattacks-iran"><span class="ld high"></span><b>10</b> Tanker attacks: FortiGate entry suspected</a>
-        <a href="#story-iran-physical-sabotage"><span class="ld high"></span><b>11</b> Iran-linked controller sabotage; EU sanctions</a>
-        <a href="#story-siemens-wincc-node2shell"><span class="ld high"></span><b>12</b> Node2Shell in WinCC; NTLM relay, no fix</a>
-        <a href="#story-cacti-4http2shell-rail"><span class="ld high"></span><b>13</b> Cacti RCE: public PoC, fix not yet released</a>
-      </div>
-    </div>
-
-  </div>
-
-
-  <!-- SECTION: Trends -->
-  <div class="section" id="trends">
-    <div class="section-title">Trends</div>
-    <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
-    <div class="trends-strip">
-      <div class="trend">
-        <span class="trend-tag">Geopolitics</span>
-        <b class="trend-head">Iran-linked campaigns circle transport through exposed controllers and edge firewalls</b>
-        <p>Unit&nbsp;42 reported on 30&nbsp;November that the Iran-linked CyberAv3ngers group has rewritten control and safety logic on internet-exposed PLCs and HMIs, with US water systems and unnamed UK energy organizations among the targets, using ordinary engineering software rather than new exploits. On 2&nbsp;December, reporting citing the Wall Street Journal said investigators believe tanker attackers got in through Fortinet FortiGate weaknesses; an administration official sees no evidence Iran is responsible and called four incidents minor. DHS testified on 18&nbsp;November to stepped-up, mostly low-damage Iran-backed attacks on poorly secured US transport, water and energy control systems, and France expects EU sanctions on 14&nbsp;December over October&rsquo;s refrigeration sabotage. No rail victim is reported. The entry is the cheapest one: an internet-reachable controller or edge device, which stations, depots and rail-served terminals have in numbers (see Threat Intelligence &amp; Research).</p>
-        <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Unit 42</a>
-        <a href="https://www.yahoo.com/news/us/articles/us-coast-guard-investigates-wave-010500659.html" class="source-link" target="_blank" rel="noopener">Yahoo News</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">AI-assisted attacks</span>
-        <b class="trend-head">AI agents make old exposures fail faster, and agencies are responding</b>
-        <p>CISA said on 30&nbsp;November it has responded to numerous incidents in which attackers used agentic offensive frameworks such as ARTEX against critical-infrastructure networks, and the FBI has launched a 90-day Countershift campaign, noting ARTEX sometimes reached privileged access within three hours. Switzerland&rsquo;s BACS confirmed on 26&nbsp;November its first AI-agent attacks: four of five succeeded, with power, water and telecom operators among the targets. GreyNoise thinks AI tools did much of the work for GT13, which took over Check Point management servers at 22 or more organizations, transportation among them; the Rejetto relay flaw it used entered KEV on 30&nbsp;November. None of it is new technique: weak passwords and known flaws. The change is speed, so a forgotten station web server or unpatched console now gets found within days, and exposure inventories need to be current, not annual (see Threat Intelligence &amp; Research).</p>
-        <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" class="source-link" target="_blank" rel="noopener">CISA</a>
-        <a href="https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/" class="source-link" target="_blank" rel="noopener">Federal News Network</a>
-        <a href="https://www.swissinfo.ch/eng/swiss-ai/switzerland-reports-first-ai-based-cyberattacks-on-critical-infrastructure/92440400" class="source-link" target="_blank" rel="noopener">swissinfo.ch</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Ransomware</span>
-        <b class="trend-head">Transport ransomware lands in the IT layer that operations lean on</b>
-        <p>Dragos counted 105 transport and logistics victims among 1,266 industrial ransomware cases in Q3 and found no case of an operator manipulating a control system: operations stopped because IT, ERP and virtualization went down. November fits the pattern. The Santos port authority&rsquo;s outage delayed train and truck movements without touching OT, and Maersk says attackers reached only an isolated legacy system from an acquisition while the WhiteArmor gang claims 100GB from its LF Logistics unit, unconfirmed. For rail, tested manual fallbacks at interchanges, segregated partner EDI links and clear ownership of the IT systems operations depend on matter as much as OT segmentation (see the top story).</p>
-        <a href="https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026" class="source-link" target="_blank" rel="noopener">Dragos</a>
-        <a href="https://therecord.media/shipping-giant-maersk-says-recent-incident-affected-legacy-system" class="source-link" target="_blank" rel="noopener">The Record</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Management planes</span>
-        <b class="trend-head">Attackers aim for the consoles that run everything else</b>
-        <p>vCenter (zero-day for two months, now in KEV), Check Point gateways and management servers, Cisco Expressway, N-able N-central and now N-able&rsquo;s own Mail Assure cloud, added to KEV on 23&nbsp;November, and a Cacti monitoring zero-day with a public exploit whose fix is merged but not yet released: the common target this month is the system that manages other systems. Norway also tied the Equinor and Skagerak intrusions to Microsoft&rsquo;s Azure API Management. Rail control centres run SCADA, passenger-information and crew systems as virtual machines behind these consoles, so treat them as control-system assets: separate admin networks, multi-factor login, and alerts on new admin accounts and rule changes.</p>
-        <a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
-        <a href="https://therecord.media/cisa-nable-cybersecurity-bug" class="source-link" target="_blank" rel="noopener">The Record</a>
-        <a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Governance</span>
-        <b class="trend-head">NIST&rsquo;s OT guide closes comments, and the first CRA standards land</b>
-        <p>Public comments on NIST&rsquo;s draft SP&nbsp;800-82 Rev.&nbsp;4, which adds freight rail material alongside water, food, maritime and building automation, closed on 30&nbsp;November; a final text has not been published. In Europe, the first two Cyber Resilience Act standards, EN&nbsp;40000-1-1 and -1-2, were published as European versions on 18&nbsp;November and by BSI as BS&nbsp;EN&nbsp;40000-1-1 and -1-2 on 23&nbsp;November, giving suppliers of connected rail equipment a common product risk-assessment method before the CRA&rsquo;s main obligations apply on 11&nbsp;December 2027. The UK Transport Resilience Strategy still frames the cost: &pound;1.8bn for a week-long cyber outage of rail communications. Expect buyers and auditors to ask for tested recovery and supplier security commitments, not only controls (see Regulation &amp; Policy).</p>
-        <a href="https://csrc.nist.gov/pubs/sp/800/82/r4/ipd" class="source-link" target="_blank" rel="noopener">NIST</a>
-        <a href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-11-19-cra-standards-en-40000-1-1-and-en-40000-1-2/" class="source-link" target="_blank" rel="noopener">CEN-CENELEC</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION: Incidents &amp; Attacks -->
-  <div class="section">
-    <div class="section-title">Incidents &amp; Attacks</div>
-    <div class="card-grid">
-<div class="card" id="story-iran-physical-sabotage" data-published="2026-11-18">
+      <div class="card" id="story-iran-physical-sabotage" data-published="2026-11-18">
         <div class="card-header">
           <span class="severity sev-high">High</span>
           <span class="category">Incident &mdash; State-attributed sabotage of refrigeration controllers (France, Oct 2026); EU sanctions decision expected 14 Dec; WSJ reports Iran-linked sabotage at US water stations and aboard two tankers; no rail or transit victim reported</span>
@@ -1121,35 +1153,6 @@
         <a href="https://www.heise.de/en/news/Up-to-50-ships-U-S-suspects-Iran-behind-cyberattacks-on-cargo-vessels-11535487.html" class="source-link" target="_blank" rel="noopener">heise</a>
       </div>
 
-<div class="card" id="story-checkpoint-php2shell-wiper" data-published="2026-11-13">
-        <div class="card-header">
-          <span class="severity sev-critical">Critical</span>
-          <span class="category">Incident &mdash; PHP2Shell plus Gaia root flaw CVE-2026-123039 used to backdoor Check Point gateways and wipe a VMware ESXi host (wave 1 from 30 Oct, Israel; wave 2 from 2 Nov, multiple countries); CVE-2026-123039 added to CISA KEV 13 Nov 2026</span>
-        </div>
-        <h3>Attackers rooted unpatched Check Point gateways through PHP2Shell, planted backdoors and wiped a VMware host; the root flaw is now in KEV</h3>
-        <p>Check Point Research said on 12&nbsp;November that attackers exploited the PHP2Shell flaws on unpatched Check Point Mobile Access portals from 30&nbsp;October, then used a local flaw (CVE-2026-123039) to become root. They planted backdoors, pivoted to a VMware ESXi host and ran a wiper. The first wave hit Israeli organizations, some destructively; a second wave from 2&nbsp;November reached several countries without destruction. Attribution is unconfirmed (tooling resembles China-nexus UNC5221). CISA added the root flaw to KEV on 13&nbsp;November. No OT victim is reported, but these gateways often guard remote access into rail control centres, and ESXi often hosts SCADA, passenger-information and crew systems (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild &mdash; <b>Confirmed vs claimed:</b> the attack chain, backdoors and ESXi wipe are Check Point Research&rsquo;s own incident findings; Check Point confirms CVE-2026-123039 is exploited and CISA lists it in KEV; victims are unnamed and no count is given; the China-nexus link is a tooling resemblance, and Check Point raises false-flag and access-broker scenarios; no OT impact is reported</span>
-            <span class="ops-tag kev-on"><span class="d"></span>In CISA KEV &mdash; CVE-2026-123039 added 13 Nov 2026; PHP2Shell CVE-2026-109618 and CVE-2026-109619 added 26 Oct 2026</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-yes">Patch now &mdash; Check Point fix for CVE-2026-123039 (sk1000362; Gaia R80.30 to R82.20 affected per CCCS AV26-1154) plus the PHP2Shell updates</span>
-            <span class="ops-cc"><b>Action:</b> Patch Check Point gateways and management servers, and keep Mobile Access and Gaia portal interfaces off the open internet where you can. If a portal was exposed and unpatched after 21 October, assume compromise: look for zz*.tpl files in the portal template directory and unfamiliar daemons, rebuild rather than clean, rotate every credential the gateway held, and check any ESXi host it could reach over SSH. Confirm you have offline backups of virtualized control-centre servers, SCADA and passenger-information systems.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Patch and restrict portal exposure &mdash; immediately (actively exploited, in KEV); compromise hunt on gateways exposed before patching &mdash; 72 hours; offline-backup check for virtualized OT hosts &mdash; 7 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-checkpoint-php2shell-wiper" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="rl-checkpoint-php2shell-wiper">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Check Point Research (12 Nov 2026); SecurityWeek (13 Nov 2026); Canadian Centre for Cyber Security AV26-1154 (12 Nov 2026, updated 13 Nov); CISA KEV alert (13 Nov 2026); BleepingComputer (Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Wave 1 from 30 Oct 2026; wave 2 from 2 Nov 2026; research published 12 Nov 2026; KEV addition 13 Nov 2026</span>
-        </div>
-        <a href="https://research.checkpoint.com/2026/php2shell-exploitation-on-check-point-gateway/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 <div class="card" id="story-gt13-checkpoint-mgmt" data-published="2026-11-30">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1310,35 +1313,6 @@
         <a href="https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://www.theregister.com/cyber-crime/2026/12/01/iran-linked-crew-takes-aim-at-us-waterworks-britains-energy-sector/5313622" class="source-link" target="_blank" rel="noopener">The Register</a>
       </div>
-<div class="card" id="story-dhs-iran-testimony" data-published="2026-11-18">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Government threat assessment &mdash; DHS Secretary&rsquo;s written testimony to the House Homeland Security Committee (18 Nov 2026); DNI and DHS tell the same hearing recent US outages were not cyberattacks</span>
-        </div>
-        <h3>DHS tells Congress Iran-backed hackers have stepped up attacks on US water, energy and transport since February, while officials rule out hacking in last week&rsquo;s outages</h3>
-        <p>In written testimony for a House Homeland Security Committee hearing on 18&nbsp;November, Homeland Security Secretary Markwayne Mullin said Iranian state-sponsored groups and pro-Iranian criminals have targeted US critical infrastructure since the conflict with Iran began in February, with transportation, healthcare, water, energy and financial services increasingly in their sights. He described the attacks so far as mostly localized, low-damage disruptions of poorly secured industrial control systems, but warned that weak systems could have devastating consequences. Officials at the hearing said they found no evidence that hackers caused the Microsoft&nbsp;365 outage or the nationwide FAA ground stop. AttackIQ research (17&nbsp;November) describes Iranian groups handing access to one another, often via contractors and suppliers. Transportation is now named in the official US threat picture (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>Official assessment &mdash; <b>Confirmed vs claimed:</b> the targeting statement is the DHS Secretary&rsquo;s written testimony as reported by the Jerusalem Post, Report.az and Bloomberg; it names sectors but no specific new incidents or victims; the &ldquo;no evidence of a cyberattack&rdquo; finding on the outages is the officials&rsquo; assessment (Mullin said he was 98% confident), with investigations continuing; the AttackIQ access hand-off findings are a vendor research synthesis of earlier reporting, mainly on government and defence-supplier targets, with no new OT incident</span>
-            <span class="ops-tag kev-off">No CVE named; past Iranian ICS activity relied on exposed devices and default or weak passwords</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; exposure and hygiene</span>
-            <span class="ops-cc"><b>Action:</b> Find every internet-reachable PLC, HMI and controller in stations, tunnels, depots and traction-power substations, including those managed by integrators and facilities contractors; remove direct exposure, change default and shared passwords, and confirm you would notice an unauthorized setpoint or logic change. Write the outage playbook so a vendor or upgrade failure in dispatch, signalling-support or passenger-information systems gets the same rehearsed manual-operation response as an attack.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Exposure sweep and removal &mdash; 7 days; credential reset on remote-reachable controllers &mdash; 14 days; manual-operation and outage-response rehearsal &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-dhs-iran-testimony" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="rl-dhs-iran-testimony">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Jerusalem Post (18 Nov 2026, Mullin written testimony); Report.az (18 Nov 2026); Bloomberg (18 Nov 2026); Federal News Network (18 Nov 2026, outages not a coordinated attack); Washington Examiner (18 Nov 2026, hearing); AttackIQ &ldquo;Weighing Cyber Power&rdquo;, via Water Online (17 Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Testimony and hearing 18 Nov 2026; AttackIQ research 17 Nov 2026</span>
-        </div>
-        <a href="https://www.jpost.com/middle-east/iran-news/article-915348" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 <div class="card" id="story-ncsc-agentic-attacks" data-published="2026-12-01">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1372,35 +1346,6 @@
         <a href="https://worldoil.com/news/2026/11/18/texas-rrc-warns-of-ai-fueled-cyber-threats-to-oil-and-gas-infrastructure/" class="source-link" target="_blank" rel="noopener">World Oil</a>
       </div>
 
-<div class="card" id="story-dragos-q3-ransomware" data-published="2026-11-16">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Research &mdash; Dragos Industrial Ransomware Analysis for Q3 2026 (published 16 Nov 2026), covering July&ndash;September; Check Point October 2026 statistics (12 Nov 2026) for comparison</span>
-        </div>
-        <h3>Dragos counts 1,266 ransomware attacks on industrial organizations in Q3, up 11%, and found no case of an operator touching a control system</h3>
-        <p>Dragos said on 16&nbsp;November that ransomware hit 1,266 industrial organizations between July and September 2026, up 11% on the second quarter, while brands claiming industrial victims rose from 70 to 99. Manufacturing took 69% of cases, followed by the ICS ecosystem of integrators and equipment makers (116) and transport and logistics (105), where rail and intermodal operators sit. Qilin and The Gentlemen drove 29% of the total. Dragos saw no Q3 case of a ransomware operator manipulating a control system: operations stopped because the IT, ERP and virtualization layers went down, as when Fairlife reportedly halted its four US plants for about 11 days. Entry came through edge devices and enterprise applications exploited within days of disclosure, and through stolen VPN and firewall credentials.</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>Statistical research &mdash; <b>Confirmed vs claimed:</b> counts are Dragos&rsquo;s tally of leak-site claims and public reporting, so they largely reflect groups&rsquo; own claims; the Fairlife production halt and the Anubis claim are as reported by Dragos; Check Point&rsquo;s October figures are likewise leak-site claims</span>
-            <span class="ops-tag kev-off">No single CVE &mdash; Dragos cites quickly exploited VMware vCenter, JetBrains TeamCity and SonicWall SMA&nbsp;1000 flaws as entry routes</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a single patch issue &mdash; edge-device patching and ransomware resilience</span>
-            <span class="ops-cc"><b>Action:</b> Patch internet-facing VPNs and firewalls within days of an exploited-flaw notice and rotate VPN and firewall credentials that may have been harvested. Confirm that dispatch, crew-management, yard and passenger-information systems would keep running, or fall back to manual, if the corporate network were encrypted: no shared domain trust with operations networks, no dependence on IT-hosted virtualization or ERP without a fallback, and offline, tested backups of SCADA and signalling-support configuration.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Exploited edge-device flaws &mdash; 72 hours; VPN/firewall credential rotation &mdash; 7 days; IT/OT dependency review &mdash; 30 days; offline OT backup test &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-dragos-q3-ransomware" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="rl-dragos-q3-ransomware">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Dragos (16 Nov 2026); Australian Cyber Security Magazine (17 Nov 2026); Check Point Research October 2026 statistics, via iTWire (12 Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Published 16 Nov 2026; data covers July&ndash;September 2026</span>
-        </div>
-        <a href="https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 </div>
   </div>
 
@@ -1437,7 +1382,37 @@
         </div>
         <a href="https://certvde.com/en/advisories/VDE-2026-169/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-<div class="card" id="story-cacti-4http2shell-rail" data-published="2026-11-27">
+<div class="card" id="story-wago-os-linux-rail" data-published="2026-12-01">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Advisory &mdash; CISA ICSA-26-335-01 (1 Dec 2026), coordinated with CERT@VDE VDE-2026-096: WAGO OS Linux CVE-2026-80466 and CVE-2026-88850 (CVSS&nbsp;8.8); fixed in firmware 4.10.0 (FW32); cross-sector, carried for rail (editorial assessment)</span>
+        </div>
+        <h3>WAGO controller firmware flaws let a low-privileged user run commands as root and change PROFIBUS settings</h3>
+        <p>CISA republished a WAGO advisory on 1&nbsp;December covering WAGO OS Linux below version 4.10.0 (FW32) on the CC100, PFC100 G2 and PFC200 G2 controllers, the TP600 panels, the Edge Controller and the WP400. CVE-2026-80466 is a command-injection flaw in the routing configuration that can let a low-privileged account execute commands, possibly as root; CVE-2026-88850 is an authorization flaw that lets a user change root-owned PROFIBUS settings. CISA rates both CVSS&nbsp;8.8 and reports no known public exploitation. Firmware 4.10.0 (FW32) fixes them, and owners of custom firmware builds are told to contact WAGO. WAGO PFC controllers are widely used in station and depot building services, tunnel and infrastructure automation, and an attacker who already holds any valid login could take full control of the device (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>No confirmed exploitation reported &mdash; <b>Confirmed vs claimed:</b> affected products, CVE IDs, scores and the fixed version come from CISA&rsquo;s advisory and the WAGO/CERT@VDE record (CERT@VDE scores the second flaw 8.1); the &ldquo;no known exploitation&rdquo; status is CISA&rsquo;s as of publication; both flaws need an authenticated account; no rail victim is reported and rail relevance is our editorial assessment</span>
+            <span class="ops-tag kev-off">CVE-2026-80466 / CVE-2026-88850 &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-yes">Patch available &mdash; WAGO OS Linux 4.10.0 (FW32) or later</span>
+            <span class="ops-cc"><b>Action:</b> Rail infrastructure, station and depot teams (and their building-services integrators): list every WAGO PFC, CC100, TP600, Edge Controller and WP400 and its firmware level. Remove or rotate shared and default web-management accounts, restrict the management interfaces to named engineering hosts, and keep the devices off the internet. Schedule the FW32 update in the next maintenance window after testing on a spare unit, and back up the controller configuration first.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Inventory and account clean-up &mdash; 7 days; firmware 4.10.0 rollout &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-wago-os-linux-rail" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="rl-wago-os-linux-rail">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CISA ICS advisory ICSA-26-335-01 (1 Dec 2026); CERT@VDE VDE-2026-096 (23 Nov 2026); Viakoo/Security Boulevard daily OT digest (2 Dec 2026); rail relevance is our editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>CISA advisory published 1 Dec 2026</span>
+        </div>
+        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+      <div class="card" id="story-cacti-4http2shell-rail" data-published="2026-11-27">
         <div class="card-header">
           <span class="severity sev-high">High</span>
           <span class="category">Vulnerability &mdash; Updated 27 Nov 2026: Cacti 1.2.31 &ldquo;4HTTP2SHELL&rdquo; unauthenticated remote code execution when guest access is enabled; GitHub advisory GHSA-5x85-g4vc-gq53; fixes merged to the code branches, release 1.2.32 not yet out; still no CVE; public PoC; cross-sector, carried for rail (editorial assessment)</span>
@@ -1654,7 +1629,37 @@
   <div class="section">
     <div class="section-title">Regulation &amp; Policy</div>
     <div class="card-grid">
-<div class="card" id="story-cra-en40000-rail" data-published="2026-11-23">
+<div class="card" id="story-wh-crypto-statement-rail" data-published="2026-12-02">
+        <div class="card-header">
+          <span class="severity sev-info">Info</span>
+          <span class="category">Policy &mdash; Joint statement by the Office of the National Cyber Director, NSA and CISA (2 Dec 2026); cites Executive Order 14412 on post-quantum readiness; no CVE</span>
+        </div>
+        <h3>White House, NSA and CISA say frontier AI has exposed weaknesses in some cryptography in use, and urge critical-infrastructure owners to speed up upgrades</h3>
+        <p>On 2&nbsp;December the Office of the National Cyber Director, NSA and CISA issued a joint statement saying recent frontier AI models from US companies have solved previously unsolved mathematical problems, and that those companies disclosed findings affecting the security of some cryptography now in use. The agencies&rsquo; current assessment is that this is not an immediate or widespread threat, but they call on government and industry to upgrade digital infrastructure quickly, pointing to June&rsquo;s Executive Order&nbsp;14412 on readiness against advanced cryptographic attacks. Energy and other critical-infrastructure providers are named as partners who will receive information and capabilities to upgrade. No algorithms, deadlines or OT-specific requirements were given. In rail, long-lived interlocking and train-control links, remote-access gateways and trackside radios are the slowest gear to change, so knowing what cryptography they run is worth starting now (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none">Government statement &mdash; <b>Confirmed vs claimed:</b> the statement, its three issuers and the reference to EO&nbsp;14412 are from the White House release; which algorithms or products are affected was not disclosed, and the &ldquo;no immediate threat&rdquo; view is the government&rsquo;s own assessment made with the AI companies</span>
+            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch applies &mdash; cryptographic inventory and vendor planning</span>
+            <span class="ops-cc"><b>Action:</b> Rail and transit operators: list the cryptography in OT remote access, VPNs, firewalls, control-centre and cloud links, trackside radio and secure controller protocols (TLS versions, key types and lengths, certificate lifetimes). Ask key OT vendors for a crypto-agility and post-quantum roadmap, and watch for follow-on CISA and NSA guidance.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Cryptographic inventory of OT remote-access and edge paths &mdash; 90 days; vendor roadmap requests &mdash; before the next renewal</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="rl-wh-crypto-statement-rail" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="rl-wh-crypto-statement-rail">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>White House joint statement by ONCD, NSA and CISA (2 Dec 2026); rail application is our editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>Published 2 Dec 2026</span>
+        </div>
+        <a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+      <div class="card" id="story-cra-en40000-rail" data-published="2026-11-23">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
           <span class="category">Regulation &amp; Policy &mdash; First EU Cyber Resilience Act standards: EN 40000-1-1 and EN 40000-1-2 published by CEN-CENELEC (18 Nov 2026), announced by BSI (23 Nov 2026); full CRA obligations from 11 Dec 2027; relevant to rail suppliers and buyers of connected products</span>
