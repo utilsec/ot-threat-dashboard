@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Wednesday, 9 Dec 2026, 3:09 AM ET</span>
+        <span>Generated Thursday, 10 Dec 2026, 7:32 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Aviation</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:58.0%"></span></div>
-      <div class="tl-why"><b>Why 5.8 (Medium):</b> Suppliers keep leaking airline data, Iran-linked groups target airlines and OT, and a CVSS 10 TeamViewer flaw hits a common remote-access tool, but no aviation OT attack is confirmed, so the 5.9 cap holds.<br><b>Top threat:</b> Supplier and identity compromise: Norwegian and airBaltic supplier breaches, HashiCorp signing-key theft, Iran-nexus airline phishing.<br><b>Confirmed OT attack:</b> None in aviation; CyberAv3ngers safety-logic tampering is confirmed only at water and energy sites.<br><b>Also watching:</b> TeamViewer CVSS 10; Siemens NGINX2Root; PLC2Shell CODESYS; WAGO; AI-agent attacks; 10 Dec House hearing.<br><b>What would raise it:</b> A confirmed cyber cause behind an airport, airline or air traffic disruption, or an intrusion into aviation OT.</div>
+      <div class="tl-why"><b>Why 5.8 (Medium):</b> Changi lost booking and passport data on 1.7 million passengers and TURNTAG shows PLCs can be locked at scale, but no aviation OT attack is confirmed, so the 5.9 cap holds.<br><b>Top threat:</b> Data theft through airport cloud platforms and airline suppliers: Changi, Norwegian and airBaltic.<br><b>Confirmed OT attack:</b> None in aviation; TURNTAG and CyberAv3ngers PLC attacks are confirmed only at water and energy sites.<br><b>Also watching:</b> Desigo CC flaw, no fix; F5 BIG-IP APM in KEV; TeamViewer CVSS 10; PLC2Shell; Iran-nexus airline phishing.<br><b>What would raise it:</b> A confirmed cyber cause behind an airport, airline or air traffic disruption, or an intrusion into aviation OT.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -888,34 +888,32 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-airline-supplier-breaches" data-published="2026-11-19">
+    <div class="top-story" id="story-changi-data-breach" data-published="2026-12-10">
         <span class="top-story-pill">Top Story</span>
-        <h2>Two more airlines lose customer data through IT suppliers in one week: card-skimming code on Norwegian’s booking sites and 618,000 airBaltic bookings exposed</h2>
-        <p>Norwegian Air confirmed on 19&nbsp;November that attackers who breached one of its external IT suppliers placed malicious code on parts of its booking websites on 16&nbsp;November, capturing card numbers, expiry dates and security codes; about 5,000 customers in Norway and Sweden were told to block their cards. Norwegian says its own systems and app were not compromised. Cybernews reports around 200 companies may be affected through the same unnamed supplier. On 15&nbsp;November airBaltic said an unnamed IT provider had exposed about 618,000 bookings made between 18&nbsp;July and 12&nbsp;November, without payment or travel-document data; flights ran normally. Both follow the Amadeus breach, which Caribbean Airlines confirmed had reached its passengers on 15&nbsp;November. <b>None touched flight operations or OT.</b> Shared booking, check-in and baggage suppliers make a supplier&rsquo;s weakest account the operator&rsquo;s exposure (editorial assessment).</p>
+        <h2>Changi Airport Group says attackers stole booking and passport data on about 1.7 million passengers from a cloud environment; flights and critical airport systems unaffected</h2>
+        <p>Changi Airport Group (CAG) disclosed on 10&nbsp;December that it detected unauthorised access on 6&nbsp;December to one of its cloud-based computing environments hosting support systems. Initial checks confirmed that personal data tied to flight bookings, including passport information, was taken for about 1.7 million passengers; CAG says no credit card or banking data was involved. The affected systems were isolated, authorities notified and external specialists engaged, and the investigation continues. CAG says critical airport systems were not affected and flight operations ran normally. No attacker has been named and no ransom demand has been reported. Passengers were warned to expect phishing that impersonates airlines, airports or government agencies. <b>This is IT-side data theft with no OT impact.</b> Passport-grade data makes follow-on phishing of staff and passengers more convincing (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed breaches &mdash; Norwegian (19 Nov 2026) and airBaltic (15 Nov 2026) confirm supplier-side compromises; suppliers not named; no flight-operations impact reported</span>
-            <span class="ops-tag kev-off">No CVE &mdash; the airlines describe a supplier compromise and injected web code, not a named product flaw</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed breach &mdash; <b>Confirmed vs claimed:</b> CAG confirms unauthorised access (detected 6 Dec 2026, disclosed 10 Dec 2026) and theft of booking-linked personal data including passport details for about 1.7 million passengers, per Anadolu and Reuters; no OT or flight-operations impact; attacker, entry route and any supplier involvement not disclosed</span>
+            <span class="ops-tag kev-off">No CVE &mdash; CAG has not named a product flaw</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">No patch &mdash; the controls are supplier oversight, web-page integrity monitoring and account security</span>
-            <span class="ops-cc"><b>Action:</b> Ask every supplier that hosts or scripts your booking, payment, check-in, departure-control and baggage systems to confirm in writing whether it was affected by the Norwegian or airBaltic supplier incidents and how it would notify you. Put script-integrity monitoring and a content security policy on payment and check-in pages so injected code raises an alert, and require named accounts with phishing-resistant MFA for all supplier access. Warn passengers and staff about phishing that quotes real booking details, as airBaltic has done.</span>
+            <span class="ops-tag patch-na">No patch &mdash; the controls are cloud access governance, data minimisation and export monitoring</span>
+            <span class="ops-cc"><b>Action:</b> List the cloud environments that hold passenger booking and passport data and every staff, supplier and service account that can reach them; require phishing-resistant MFA and alert on bulk exports. Confirm those environments have no trust path into airfield, baggage or building OT networks. Brief contact centres and staff on phishing that quotes real booking details, and agree with airline partners how passenger notifications and fraud reports will be handled.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Supplier confirmations in writing &mdash; 7 days; script-integrity monitoring on payment and check-in pages &mdash; 30 days; supplier account and MFA review &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-airline-supplier-breaches" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-airline-supplier-breaches">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Staff phishing brief &mdash; 7 days; cloud data-store access review &mdash; 14 days; bulk-export alerting &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-changi-data-breach" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-changi-data-breach">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Cybernews and TV4/TT (Norwegian); ERR and Migflug (airBaltic, citing the airline’s statement)</span>
+          <span>Anadolu Agency; Reuters via WTAQ (both citing Changi Airport Group&rsquo;s statement)</span>
           <span class="dot">&bull;</span>
-          <span>Norwegian confirmed 19 Nov 2026 (code active 16 Nov); airBaltic disclosed 15 Nov 2026, reported 15&ndash;17 Nov 2026</span>
+          <span>Access detected 6 Dec 2026; disclosed 10 Dec 2026</span>
         </div>
-        <a href="https://cybernews.com/security/airline-data-breach-credit-card-block/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://www.tv4.se/artikel/tt-261119-norwegian1-79286458/norwegian-hackat-ber-kunder-sparra-betalkort" class="source-link" target="_blank" rel="noopener">TV4/TT (Swedish)</a>
-        <a href="https://www.err.ee/1610196865/air-balticu-ligi-618-000-reisija-broneeringuandmed-sattusid-loogi-alla" class="source-link" target="_blank" rel="noopener">ERR (airBaltic, Estonian)</a>
-        <a href="https://migflug.com/afterburner/airbaltic-data-breach-618000-bookings-external-it-provider-2026/" class="source-link" target="_blank" rel="noopener">Migflug (airBaltic)</a>
+        <a href="https://www.aa.com.tr/en/asia-pacific/cyberattack-at-singapore-s-changi-airport-exposes-data-of-17m-passengers/4154428" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://wtaq.com/2026/12/10/singapores-changi-airport-says-data-of-1-7-million-passengers-stolen-in-cyberattack/" class="source-link" target="_blank" rel="noopener">Reuters via WTAQ</a>
       </div>
 
     <!-- RADAR -->
@@ -944,29 +942,29 @@
         <circle cx="180" cy="180" r="3" fill="#8b949e"/>
         <text class="ring-label" x="180" y="127">Critical</text>
         <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-airline-supplier-breaches"><circle class="blip high" cx="210.0" cy="48.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="210.0" y="53.1">1</text></a>
-        <a href="#story-cyberav3ngers-plc-aviation"><circle class="blip high" cx="230.0" cy="111.2" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="230.0" y="115.4">2</text></a>
-        <a href="#story-volant-manticore-aviation"><circle class="blip high" cx="260.8" cy="206.3" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="260.8" y="210.1">3</text></a>
-        <a href="#story-teamviewer-cve-2026-125690-aviation"><circle class="blip crit" cx="180.0" cy="265.0" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="180.0" y="268.3">4</text></a>
-        <a href="#story-codesys-runtime-rce-aviation"><circle class="blip crit" cx="264.2" cy="74.5" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="264.2" y="77.3">5</text></a>
-        <a href="#story-siemens-nginx2root-aviation"><circle class="blip high" cx="301.6" cy="121.4" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="301.6" y="124.1">6</text></a>
-        <a href="#story-hashicorp-supply-chain-aviation"><circle class="blip high" cx="315.0" cy="180.0" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="315.0" y="182.6">7</text></a>
-        <a href="#story-wago-os-linux-aviation"><circle class="blip high" cx="301.6" cy="238.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="301.6" y="241.0">8</text></a>
-        <a href="#story-greynoise-gt13"><circle class="blip high" cx="264.2" cy="285.5" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="264.2" y="287.8">9</text></a>
-        <a href="#story-swiss-ai-agent-attacks-aviation"><circle class="blip high" cx="210.0" cy="311.6" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="210.0" y="313.8">10</text></a>
+        <a href="#story-changi-data-breach"><circle class="blip high" cx="210.0" cy="48.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="210.0" y="53.1">1</text></a>
+        <a href="#story-turntag-struvite-aviation"><circle class="blip high" cx="230.0" cy="111.2" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="230.0" y="115.4">2</text></a>
+        <a href="#story-cyberav3ngers-plc-aviation"><circle class="blip high" cx="260.8" cy="206.3" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="260.8" y="210.1">3</text></a>
+        <a href="#story-cisa-kev-dec9-aviation"><circle class="blip crit" cx="180.0" cy="265.0" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="180.0" y="268.3">4</text></a>
+        <a href="#story-siemens-desigo-cc-aviation"><circle class="blip high" cx="264.2" cy="74.5" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="264.2" y="77.3">5</text></a>
+        <a href="#story-volant-manticore-aviation"><circle class="blip high" cx="301.6" cy="121.4" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="301.6" y="124.1">6</text></a>
+        <a href="#story-teamviewer-cve-2026-125690-aviation"><circle class="blip high" cx="315.0" cy="180.0" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="315.0" y="182.6">7</text></a>
+        <a href="#story-codesys-runtime-rce-aviation"><circle class="blip crit" cx="301.6" cy="238.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="301.6" y="241.0">8</text></a>
+        <a href="#story-airline-supplier-breaches"><circle class="blip high" cx="264.2" cy="285.5" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="264.2" y="287.8">9</text></a>
+        <a href="#story-hashicorp-supply-chain-aviation"><circle class="blip high" cx="210.0" cy="311.6" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="210.0" y="313.8">10</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-airline-supplier-breaches"><span class="ld high"></span><b>1</b> Norwegian and airBaltic supplier breaches</a>
-        <a href="#story-cyberav3ngers-plc-aviation"><span class="ld high"></span><b>2</b> CyberAv3ngers sabotage PLC safety logic</a>
-        <a href="#story-volant-manticore-aviation"><span class="ld high"></span><b>3</b> Iran-nexus Volant Manticore phishes airlines</a>
-        <a href="#story-teamviewer-cve-2026-125690-aviation"><span class="ld crit"></span><b>4</b> TeamViewer CVSS 10.0 RCE chain</a>
-        <a href="#story-codesys-runtime-rce-aviation"><span class="ld crit"></span><b>5</b> PLC2Shell: ~40 CODESYS flaws, CVSS 9.8</a>
-        <a href="#story-siemens-nginx2root-aviation"><span class="ld high"></span><b>6</b> NGINX2Root in Siemens Industrial Edge, no fix</a>
-        <a href="#story-hashicorp-supply-chain-aviation"><span class="ld high"></span><b>7</b> HashiCorp release keys and CI/CD secrets stolen</a>
-        <a href="#story-wago-os-linux-aviation"><span class="ld high"></span><b>8</b> WAGO controller flaws: root from any login</a>
-        <a href="#story-greynoise-gt13"><span class="ld high"></span><b>9</b> Rejetto KEV; Check Point managers breached</a>
-        <a href="#story-swiss-ai-agent-attacks-aviation"><span class="ld high"></span><b>10</b> Swiss AI-agent attacks hit CI operators</a>
+        <a href="#story-changi-data-breach"><span class="ld high"></span><b>1</b> Changi: 1.7M passengers&rsquo; data stolen</a>
+        <a href="#story-turntag-struvite-aviation"><span class="ld high"></span><b>2</b> TURNTAG locks 2,000+ PLCs, no exploits</a>
+        <a href="#story-cyberav3ngers-plc-aviation"><span class="ld high"></span><b>3</b> CyberAv3ngers sabotage PLC safety logic</a>
+        <a href="#story-cisa-kev-dec9-aviation"><span class="ld crit"></span><b>4</b> F5 BIG-IP APM and .NET flaws in KEV</a>
+        <a href="#story-siemens-desigo-cc-aviation"><span class="ld high"></span><b>5</b> Desigo CC / Siveillance flaw, no fix</a>
+        <a href="#story-volant-manticore-aviation"><span class="ld high"></span><b>6</b> Iran-nexus Volant Manticore phishes airlines</a>
+        <a href="#story-teamviewer-cve-2026-125690-aviation"><span class="ld high"></span><b>7</b> TeamViewer CVSS 10.0 RCE chain</a>
+        <a href="#story-codesys-runtime-rce-aviation"><span class="ld crit"></span><b>8</b> PLC2Shell: ~40 CODESYS flaws, CVSS 9.8</a>
+        <a href="#story-airline-supplier-breaches"><span class="ld high"></span><b>9</b> Norwegian and airBaltic supplier breaches</a>
+        <a href="#story-hashicorp-supply-chain-aviation"><span class="ld high"></span><b>10</b> HashiCorp release keys and CI/CD secrets stolen</a>
       </div>
     </div>
 
@@ -979,10 +977,10 @@
     <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
     <div class="trends-strip">
       <div class="trend">
-        <span class="trend-tag">Suppliers</span>
-        <b class="trend-head">Supplier compromise now reaches the tools that build airline systems</b>
-        <p>In mid-November an unnamed IT provider exposed 618,000 airBaltic bookings, and a breached supplier let attackers plant card-skimming code on Norwegian&rsquo;s booking sites; neither touched flight operations. The risk now reaches software publishing too: on 7&nbsp;December BleepingComputer reported, citing Aikido, that hijacked HashiCorp bot accounts were used to steal release-signing keys and CI/CD secrets, though no tampered release has been found. SAP is still investigating an incident German media say reached its GitHub source code. Shared check-in, departure-control, baggage and maintenance platforms make one supplier account everyone&rsquo;s exposure: pin versions, verify signatures and review supplier access (editorial assessment; see Incidents &amp; Attacks and Threat Intelligence &amp; Research).</p>
-        <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
+        <span class="trend-tag">Passenger data</span>
+        <b class="trend-head">Airports and airlines keep losing passenger data, not flights</b>
+        <p>Changi Airport Group disclosed on 10&nbsp;December that attackers took booking-linked personal data, including passport details, for about 1.7 million passengers from a cloud environment; critical airport systems and flights were unaffected. It follows supplier-side breaches in November that exposed 618,000 airBaltic bookings and put card-skimming code on Norwegian&rsquo;s booking sites. The pattern is IT-side theft from cloud platforms and suppliers rather than OT disruption, but passport-grade data makes phishing of staff and passengers far more convincing, and the same supplier and cloud accounts often reach check-in, baggage and building systems. Map who can export passenger data and make sure those paths have no route into operational networks (editorial assessment; see Top Story and Incidents &amp; Attacks).</p>
+        <a href="https://www.aa.com.tr/en/asia-pacific/cyberattack-at-singapore-s-changi-airport-exposes-data-of-17m-passengers/4154428" class="source-link" target="_blank" rel="noopener">Anadolu Agency</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Speed</span>
@@ -991,22 +989,22 @@
         <a href="https://www.helpnetsecurity.com/2026/12/04/sans-ot-security-ai-threats-report/" class="source-link" target="_blank" rel="noopener">Help Net Security</a>
       </div>
       <div class="trend">
-        <span class="trend-tag">Remote access</span>
-        <b class="trend-head">Remote-support and edge tools are the newest way into terminal OT</b>
-        <p>TeamViewer disclosed a CVSS&nbsp;10.0 remote code-execution chain (CVE-2026-125690) in its Remote, Tensor and ONE products on 7&nbsp;December; no exploitation is known, but watchTowr reproduced it and suggests blocking TeamViewer DNS and port 5938 where the tool is not used. On 8&nbsp;December CISA republished Siemens&rsquo; warning about NGINX2Root, five unpatched web-server flaws in Industrial Edge device runtimes, one with public proof-of-concept code. Neither is in KEV. Airports rely on integrators who support baggage handling, building management and ground power remotely, so the question is whether every remote-support client and edge box on those networks is known, patched and reachable only through a brokered, logged path (editorial assessment; see Critical Advisories).</p>
-        <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" class="source-link" target="_blank" rel="noopener">The Hacker News</a>
+        <span class="trend-tag">Building systems</span>
+        <b class="trend-head">Terminal building and power systems carry the unpatched risk</b>
+        <p>On 8&nbsp;December CISA warned of an unfixed Java4Shell flaw in Siemens Desigo CC and Siveillance Control, platforms that run terminal HVAC, fire detection, access control and video, and republished Siemens&rsquo; NGINX2Root warning for Industrial Edge, also without a fix. The next day&rsquo;s Patch Tuesday brought 13 Siemens advisories, including critical SICAM and SENTRON power-management flaws, plus Schneider and ABB advisories mapping CODESYS PLC2Shell exposure. TeamViewer&rsquo;s CVSS&nbsp;10.0 flaw remains the remote-support worry. None is known to be exploited. Airports depend on integrators for these systems, so ask each one for an affected-product list and a fix date, and keep the servers off the internet meanwhile (editorial assessment; see Critical Advisories).</p>
+        <a href="https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Resilience</span>
         <b class="trend-head">Shutting down to contain an attack is an outage too</b>
-        <p>LG Energy Solution detected a cyberattack on 6&nbsp;December and shut down its systems and plants worldwide; by 8&nbsp;December 13 of its 15 plants were running again, with all sites expected back to normal as early as 9&nbsp;December. The company says the malware was blocked before it activated and no core technology was stolen; ransomware is suspected but not confirmed. FAA Administrator Bryan Bedford told a House subcommittee on 2&nbsp;December that the 13&nbsp;November ground stop came from a new router on a faulty fibre line, not a cyberattack. Cyber or not, the aviation test is the same: have manual procedures for ATC data, check-in, load control and crew messaging been exercised, and could you isolate a compromised network and restore systems in order without stopping flights (editorial assessment; see Incidents &amp; Attacks)?</p>
-        <a href="https://www.koreaherald.com/article/10962826" class="source-link" target="_blank" rel="noopener">The Korea Herald</a>
+        <p>LG Energy Solution said on 9&nbsp;December that all 15 of its plants were running again about 87 hours after it shut them down to contain a 6&nbsp;December cyberattack; it says the malware was blocked before it activated. In South Africa, Transnet port terminals were at about 70% capacity after malware hit their NAVIS terminal operating system on 4&nbsp;December. FAA Administrator Bryan Bedford told a House subcommittee on 2&nbsp;December that the 13&nbsp;November ground stop came from a router fault, not a cyberattack. Cyber or not, the aviation test is the same: have manual procedures for check-in, load control, crew messaging and ATC data been exercised, and could you isolate a compromised network and restore systems in order without stopping flights (editorial assessment; see Incidents &amp; Attacks)?</p>
+        <a href="https://en.sedaily.com/economy/2026/12/09/lg-energy-solution-restarts-all-15-global-plants-87-hours" class="source-link" target="_blank" rel="noopener">Seoul Economic Daily</a>
       </div>
       <div class="trend">
-        <span class="trend-tag">Geopolitics</span>
-        <b class="trend-head">Iran-linked activity now reaches airlines directly</b>
-        <p>Cybersecurity Dive reported on 4&nbsp;December that Unit&nbsp;42 sees Iran-linked CyberAv3ngers moving from defacing HMIs to sabotaging safety logic on internet-reachable PLCs at US water and UK energy targets; CISA had already confirmed at least one PLC file that overrode safe operating parameters. Check Point reported on 24&nbsp;November that Iran-nexus Volant Manticore aimed lures and a fake airline sign-in page at Cypriot airlines; no compromise is confirmed. DHS told Congress on 18&nbsp;November that Iran-backed groups have stepped up attacks on US transportation, water and energy. For aviation, staff identity portals and exposed fuel-farm, building and access-control interfaces fit the target profile (see Threat Intelligence &amp; Research).</p>
-        <a href="https://www.cybersecuritydive.com/news/iran-cyberattacks-water-energy/876333/" class="source-link" target="_blank" rel="noopener">Cybersecurity Dive</a>
+        <span class="trend-tag">PLC attacks</span>
+        <b class="trend-head">Locking PLCs at scale no longer needs nation-state skill</b>
+        <p>Dragos said on 9&nbsp;December that a previously untracked group, STRUVITE, used automated TURNTAG malware in late July to lock operators out of more than 2,000 internet-connected PLCs at over 100 US water utilities, without exploits or passwords; it also targeted oil, gas and electric operators in more than two dozen countries. Separately, Unit&nbsp;42 sees Iran-linked CyberAv3ngers tampering with safety logic on exposed PLCs at water and energy sites, and Check Point found Iran-nexus Volant Manticore phishing Cypriot airlines. No aviation OT victim is reported. Airport central plants, fuel farms and baggage systems with internet-reachable controllers fit the target profile, so find and close those paths first (editorial assessment; see Threat Intelligence &amp; Research).</p>
+        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Reuters via Yahoo News</a>
       </div>
 
 
@@ -1017,6 +1015,39 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
+<div class="card" id="story-airline-supplier-breaches" data-published="2026-11-19">
+        <div class="card-header">
+          <span class="severity sev-medium">Medium</span>
+          <span class="category">Incident &mdash; Aviation: airline booking-site skimming and booking-data exposure through IT suppliers (IT-side; no flight-operations impact)</span>
+        </div>
+        <h3>Two airlines lose customer data through IT suppliers: card-skimming code on Norwegian&rsquo;s booking sites and 618,000 airBaltic bookings exposed</h3>
+        <p>Norwegian Air confirmed on 19&nbsp;November that attackers who breached one of its external IT suppliers placed malicious code on parts of its booking websites on 16&nbsp;November, capturing card numbers, expiry dates and security codes; about 5,000 customers in Norway and Sweden were told to block their cards. Norwegian says its own systems and app were not compromised, and Cybernews reports around 200 companies may be affected through the same unnamed supplier. On 15&nbsp;November airBaltic said an unnamed IT provider had exposed about 618,000 bookings made between 18&nbsp;July and 12&nbsp;November, without payment or travel-document data; flights ran normally. <b>Neither touched flight operations or OT.</b> Shared booking, check-in and baggage suppliers make a supplier&rsquo;s weakest account the operator&rsquo;s exposure (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed breaches &mdash; Norwegian (19 Nov 2026) and airBaltic (15 Nov 2026) confirm supplier-side compromises; suppliers not named; no flight-operations impact reported</span>
+            <span class="ops-tag kev-off">No CVE &mdash; the airlines describe a supplier compromise and injected web code, not a named product flaw</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch &mdash; the controls are supplier oversight, web-page integrity monitoring and account security</span>
+            <span class="ops-cc"><b>Action:</b> Ask every supplier that hosts or scripts your booking, payment, check-in, departure-control and baggage systems to confirm in writing whether it was affected by the Norwegian or airBaltic supplier incidents and how it would notify you. Put script-integrity monitoring and a content security policy on payment and check-in pages so injected code raises an alert, and require named accounts with phishing-resistant MFA for all supplier access. Warn passengers and staff about phishing that quotes real booking details, as airBaltic has done.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Supplier confirmations in writing &mdash; 7 days; script-integrity monitoring on payment and check-in pages &mdash; 30 days; supplier account and MFA review &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-airline-supplier-breaches" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-airline-supplier-breaches">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Cybernews and TV4/TT (Norwegian); ERR and Migflug (airBaltic, citing the airline’s statement)</span>
+          <span class="dot">&bull;</span>
+          <span>Norwegian confirmed 19 Nov 2026 (code active 16 Nov); airBaltic disclosed 15 Nov 2026, reported 15&ndash;17 Nov 2026</span>
+        </div>
+        <a href="https://cybernews.com/security/airline-data-breach-credit-card-block/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.tv4.se/artikel/tt-261119-norwegian1-79286458/norwegian-hackat-ber-kunder-sparra-betalkort" class="source-link" target="_blank" rel="noopener">TV4/TT (Swedish)</a>
+        <a href="https://www.err.ee/1610196865/air-balticu-ligi-618-000-reisija-broneeringuandmed-sattusid-loogi-alla" class="source-link" target="_blank" rel="noopener">ERR (airBaltic, Estonian)</a>
+        <a href="https://migflug.com/afterburner/airbaltic-data-breach-618000-bookings-external-it-provider-2026/" class="source-link" target="_blank" rel="noopener">Migflug (airBaltic)</a>
+      </div>
+
 <div class="card" id="story-faa-ground-stop" data-published="2026-12-02">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1087,35 +1118,34 @@
   <div class="section">
     <div class="section-title">Threat Intelligence &amp; Research</div>
     <div class="card-grid">
-<div class="card" id="story-volant-manticore-aviation" data-published="2026-11-24">
+<div class="card" id="story-turntag-struvite-aviation" data-published="2026-12-09">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Threat Intelligence &mdash; Aviation (IT-side espionage; no OT impact reported): Iran-nexus espionage group targeting Cypriot airlines, telecoms and critical infrastructure; airline-themed phishing and a fake airline sign-in page; no compromise confirmed</span>
+          <span class="category">Threat research &mdash; Dragos via Reuters (9 Dec 2026): STRUVITE group and TURNTAG PLC malware; OT impact confirmed in water; also targeted oil &amp; gas and electric; aviation relevance is editorial assessment</span>
         </div>
-        <h3>Check Point exposes Iran-nexus &ldquo;Volant Manticore&rdquo;, which copied an airline&rsquo;s sign-in page and aimed lures at a Cyprus airline flying to Israel</h3>
-        <p>Check Point Research said on 24&nbsp;November that a previously undocumented Iran-nexus group it calls Volant Manticore has been active since at least September 2025, with Cyprus at the centre of its operations: telecommunications companies, airlines and other critical infrastructure. Researchers assess that one phishing lure targeted a Cyprus-based airline focused on Cyprus&ndash;Israel flights, and the group built a copy of an airline&rsquo;s ADFS sign-in page to harvest credentials. A fake-CV lure delivers the KuboShell backdoor (IPFS command and control), then the Homa framework or legitimate remote-management tools such as NetLock, MeshCentral and N-able; since September 2026 the group has also hit Saudi organisations with healthcare-themed phishing. Check Point rates the Iran nexus high confidence and a spin-off from MuddyWater medium; it confirms no airline compromise. Airline identity portals are the first target (editorial assessment).</p>
+        <h3>Dragos names STRUVITE and its TURNTAG malware behind the July lockout of more than 2,000 PLCs at US water utilities, a tool that needs no exploits or passwords</h3>
+        <p>Dragos disclosed on 9&nbsp;December that a previously untracked group it calls STRUVITE was behind the late-July attacks on more than 100 US water utilities, including the coordinated attack Minnesota officials reported on 28&nbsp;July. In a second wave between 26 and 31&nbsp;July the group used automated malware Dragos calls TURNTAG to change configurations and lock operators out of more than 2,000 internet-connected PLCs. Dragos describes TURNTAG as low-sophistication, needing no exploits or credentials, and says STRUVITE also targeted oil, gas and electric operators in more than two dozen countries. Dragos tracks it separately from Iran-linked CyberAv3ngers and has not tied it to any nation. Airport central plants, fuel farms and baggage systems with internet-reachable controllers face the same risk (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Active espionage campaign &mdash; <b>Confirmed vs claimed:</b> targeting and tooling are Check Point findings (24 Nov 2026); the airline lure is assessed, not confirmed; no aviation compromise and no OT impact reported (IT-side espionage); Iran nexus is the researchers&rsquo; assessment</span>
-            <span class="ops-tag kev-off">No CVE &mdash; phishing, credential harvesting and abuse of legitimate remote-management tools</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT impact in water &mdash; <b>Confirmed vs claimed:</b> the July PLC lockouts at US water utilities are confirmed (Minnesota disclosure, 28 Jul 2026); the group and malware names, wave dates and the 2,000-PLC count are Dragos findings reported by Reuters on 9 Dec 2026; no aviation victims reported; Dragos makes no state attribution</span>
+            <span class="ops-tag kev-off">No CVE &mdash; TURNTAG changes exposed devices that accept changes without exploits or credentials</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">No patch &mdash; the controls are identity protection, RMM allow-listing and indicator blocking</span>
-            <span class="ops-cc"><b>Action:</b> Load Check Point&rsquo;s published indicators into email, proxy and EDR blocklists, especially at carriers and ground handlers with Cyprus or Israel routes. Watch for look-alike copies of your ADFS or Entra sign-in pages and move crew, operations and IT staff to phishing-resistant MFA. Alert on remote-management tools IT did not install (NetLock, MeshCentral, Remotely, unmanaged N-able) and on endpoint traffic to IPFS gateways. Treat unsolicited CVs and seminar archives as high-risk.</span>
+            <span class="ops-tag patch-na">No patch &mdash; the control is removing internet exposure and enabling controller write protection</span>
+            <span class="ops-cc"><b>Action:</b> Check external exposure scans and firewall rules for any PLC, HMI or controller at the airport (central utility plant, fuel farm, baggage handling, airfield lighting, de-icing) reachable from the internet, and remove that path or put it behind a brokered, MFA-protected remote-access service. Turn on controller passwords and run/program key or write protection where supported, keep offline copies of logic and configurations, and rehearse restoring a locked-out controller with the integrator.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Indicator blocking &mdash; 72 hours; RMM allow-list and alerting &mdash; 14 days; phishing-resistant MFA on sign-in portals &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-volant-manticore-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-volant-manticore-aviation">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposure sweep and removal &mdash; 7 days; controller write protection and offline configuration backups &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-turntag-struvite" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-turntag-struvite">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Check Point Research</span>
+          <span>Reuters via Yahoo News (citing Dragos)</span>
           <span class="dot">&bull;</span>
-          <span>Published 24 Nov 2026; re-reported in Check Point&rsquo;s weekly report 30 Nov 2026 with no new aviation findings; activity since Sept 2025; Cyprus campaign from July 2026</span>
+          <span>Dragos findings reported 9 Dec 2026; attacks 26&ndash;31 Jul 2026</span>
         </div>
-        <a href="https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/" class="source-link" target="_blank" rel="noopener">Check Point weekly report (30 Nov)</a>
+        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-cyberav3ngers-plc-aviation" data-published="2026-12-04">
@@ -1151,6 +1181,67 @@
         <a href="https://cybersecuritynews.com/hackers-target-water-and-energy-systems/" class="source-link" target="_blank" rel="noopener">Cybersecurity News</a>
       </div>
 
+<div class="card" id="story-volant-manticore-aviation" data-published="2026-11-24">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Threat Intelligence &mdash; Aviation (IT-side espionage; no OT impact reported): Iran-nexus espionage group targeting Cypriot airlines, telecoms and critical infrastructure; airline-themed phishing and a fake airline sign-in page; no compromise confirmed</span>
+        </div>
+        <h3>Check Point exposes Iran-nexus &ldquo;Volant Manticore&rdquo;, which copied an airline&rsquo;s sign-in page and aimed lures at a Cyprus airline flying to Israel</h3>
+        <p>Check Point Research said on 24&nbsp;November that a previously undocumented Iran-nexus group it calls Volant Manticore has been active since at least September 2025, with Cyprus at the centre of its operations: telecommunications companies, airlines and other critical infrastructure. Researchers assess that one phishing lure targeted a Cyprus-based airline focused on Cyprus&ndash;Israel flights, and the group built a copy of an airline&rsquo;s ADFS sign-in page to harvest credentials. A fake-CV lure delivers the KuboShell backdoor (IPFS command and control), then the Homa framework or legitimate remote-management tools such as NetLock, MeshCentral and N-able; since September 2026 the group has also hit Saudi organisations with healthcare-themed phishing. Check Point rates the Iran nexus high confidence and a spin-off from MuddyWater medium; it confirms no airline compromise. Airline identity portals are the first target (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Active espionage campaign &mdash; <b>Confirmed vs claimed:</b> targeting and tooling are Check Point findings (24 Nov 2026); the airline lure is assessed, not confirmed; no aviation compromise and no OT impact reported (IT-side espionage); Iran nexus is the researchers&rsquo; assessment</span>
+            <span class="ops-tag kev-off">No CVE &mdash; phishing, credential harvesting and abuse of legitimate remote-management tools</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch &mdash; the controls are identity protection, RMM allow-listing and indicator blocking</span>
+            <span class="ops-cc"><b>Action:</b> Load Check Point&rsquo;s published indicators into email, proxy and EDR blocklists, especially at carriers and ground handlers with Cyprus or Israel routes. Watch for look-alike copies of your ADFS or Entra sign-in pages and move crew, operations and IT staff to phishing-resistant MFA. Alert on remote-management tools IT did not install (NetLock, MeshCentral, Remotely, unmanaged N-able) and on endpoint traffic to IPFS gateways. Treat unsolicited CVs and seminar archives as high-risk.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Indicator blocking &mdash; 72 hours; RMM allow-list and alerting &mdash; 14 days; phishing-resistant MFA on sign-in portals &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-volant-manticore-aviation" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-volant-manticore-aviation">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Check Point Research</span>
+          <span class="dot">&bull;</span>
+          <span>Published 24 Nov 2026; re-reported in Check Point&rsquo;s weekly report 30 Nov 2026 with no new aviation findings; activity since Sept 2025; Cyprus campaign from July 2026</span>
+        </div>
+        <a href="https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/" class="source-link" target="_blank" rel="noopener">Check Point weekly report (30 Nov)</a>
+      </div>
+
+<div class="card" id="story-hashicorp-supply-chain-aviation" data-published="2026-12-07">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Threat Intelligence &mdash; Cross-sector software supply chain: hijacked HashiCorp bot accounts used to steal release keys and CI/CD secrets (per Aikido); no tampered release found; relevant to airline and airport IT/ops pipelines (editorial assessment)</span>
+        </div>
+        <h3>Hijacked HashiCorp bot accounts used to steal release-signing keys and CI/CD secrets; airline and airport teams running Terraform, Vault or Packer should pin versions</h3>
+        <p>BleepingComputer reported on 7&nbsp;December that two HashiCorp bot accounts were compromised on 5&nbsp;December, according to supply-chain security firm Aikido, and used to push malicious GitHub Actions workflows to 12 repositories to steal CI/CD secrets. Aikido says the attackers took production and staging release keys, signing-service credentials, Artifactory and Terraform Registry tokens, GitHub tokens and a Vercel token. No malicious code has been found in released software, and HashiCorp and its owner IBM had not commented. The advice is to pin versions, keep lock files, suspend automatic upgrades of Terraform, Vault and Packer, and not trust new releases until HashiCorp confirms key rotation. Airline operations, crew and maintenance platforms built with these tools, and the secrets Vault holds for them, sit on this path (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Breach reported, release tampering not found &mdash; <b>Confirmed vs claimed:</b> the account compromise, malicious workflows and stolen keys and tokens are Aikido&rsquo;s findings as reported by BleepingComputer on 7 Dec 2026; HashiCorp and IBM had not commented; no malicious code has been found in released software; no aviation impact is reported</span>
+            <span class="ops-tag kev-off">No CVE &mdash; a compromise of publishing accounts and secrets, not a product flaw</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch &mdash; the controls are version pinning, lock files and signature checks until keys are rotated</span>
+            <span class="ops-cc"><b>Action:</b> Teams that build airline operations, crew, maintenance or airport systems with Terraform, Vault or Packer: pin current versions, keep lock files, pause automatic upgrades and hold new HashiCorp releases until the company confirms key rotation. Check CI/CD logs for unexpected downloads or provider changes since 5&nbsp;December, and review which OT-adjacent secrets (jump-host, historian, BMS or integration credentials) are stored in Vault and who can read them.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Version pinning and upgrade hold &mdash; 48 hours; CI/CD log review &mdash; 7 days; Vault secret-access review &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-hashicorp-supply-chain" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-hashicorp-supply-chain">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>BleepingComputer (7 Dec 2026, citing Aikido)</span>
+          <span class="dot">&bull;</span>
+          <span>Accounts compromised 5 Dec 2026; reported 7 Dec 2026</span>
+        </div>
+        <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-swiss-ai-agent-attacks-aviation" data-published="2026-12-06">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1182,36 +1273,6 @@
         <a href="https://www.bacs.admin.ch/en/26-ki-agenten-1-en" class="source-link" target="_blank" rel="noopener">BACS</a>
         <a href="https://www.swissinfo.ch/eng/swiss-ai/switzerland-reports-first-ai-based-cyberattacks-on-critical-infrastructure/92440400" class="source-link" target="_blank" rel="noopener">swissinfo.ch</a>
         <a href="https://www.swissinfo.ch/eng/various/federal-authorities-have-recorded-twelve-reports-of-attacks-involving-ai-agents/92495077" class="source-link" target="_blank" rel="noopener">swissinfo.ch (6 Dec)</a>
-      </div>
-
-<div class="card" id="story-sans-ot-ai-survey-aviation" data-published="2026-12-04">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Research &mdash; SANS 2026 survey on AI threats to OT/ICS (author Michael Hoffman), reported 4 Dec 2026; self-reported survey data; aviation relevance is our assessment</span>
-        </div>
-        <h3>SANS survey: internet-reachable OT devices are now a leading way in, and few teams trust their tools to catch an AI-driven attack</h3>
-        <p>A SANS Institute survey on AI threats to OT and ICS, reported by Help Net Security on 4&nbsp;December, found 44% of respondents named internet-reachable devices as an initial attack vector, up from 33% in 2025, and 39% had seen automated scanning and exploitation of exposed OT devices. Removable media and engineering laptops were cited by 24% (up from 15%) and supply-chain compromise by 30% (up from 21%). Only 18% were very confident their OT tools would detect an AI-enabled attack. Of those deploying or piloting AI for automation or process control, about a quarter let it write commands back to control systems, mostly through cloud connections. Obscurity no longer protects an exposed controller, including airport fuel-farm, baggage and building systems (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Survey data, not incident data &mdash; <b>Confirmed vs claimed:</b> all figures are respondents&rsquo; self-reported answers as relayed by Help Net Security; the coverage gives no sample size or method; no specific incidents or CVEs are cited</span>
-            <span class="ops-tag kev-off">No CVE &mdash; research</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; exposure, detection and AI-governance gaps</span>
-            <span class="ops-cc"><b>Action:</b> Airports and airlines: run an external exposure check of controllers, HMIs and gateways and take off the internet whatever is reachable. Control removable media and engineering laptops entering the plant (scan stations, approved devices). For any AI or cloud analytics that can write to control systems, validate setpoints against equipment limits, rate-limit changes and require human sign-off on safety-related writes, as the survey author recommends.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> External exposure check &mdash; 7 days; removable-media and laptop controls &mdash; 30 days; review of AI/cloud write paths into control systems &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-sans-ot-ai-survey-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-sans-ot-ai-survey-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Help Net Security (4 Dec 2026, reporting the SANS Institute 2026 survey on AI threats to OT/ICS by Michael Hoffman)</span>
-          <span class="dot">&bull;</span>
-          <span>Reported 4 Dec 2026</span>
-        </div>
-        <a href="https://www.helpnetsecurity.com/2026/12/04/sans-ot-security-ai-threats-report/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-greynoise-gt13" data-published="2026-11-30">
@@ -1309,37 +1370,6 @@
         <a href="https://shape.nato.int/news-archive/2026/cyber-coalition-2026.aspx" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-
-<div class="card" id="story-hashicorp-supply-chain-aviation" data-published="2026-12-07">
-        <div class="card-header">
-          <span class="severity sev-high">High</span>
-          <span class="category">Threat Intelligence &mdash; Cross-sector software supply chain: hijacked HashiCorp bot accounts used to steal release keys and CI/CD secrets (per Aikido); no tampered release found; relevant to airline and airport IT/ops pipelines (editorial assessment)</span>
-        </div>
-        <h3>Hijacked HashiCorp bot accounts used to steal release-signing keys and CI/CD secrets; airline and airport teams running Terraform, Vault or Packer should pin versions</h3>
-        <p>BleepingComputer reported on 7&nbsp;December that two HashiCorp bot accounts were compromised on 5&nbsp;December, according to supply-chain security firm Aikido, and used to push malicious GitHub Actions workflows to 12 repositories to steal CI/CD secrets. Aikido says the attackers took production and staging release keys, signing-service credentials, Artifactory and Terraform Registry tokens, GitHub tokens and a Vercel token. No malicious code has been found in released software, and HashiCorp and its owner IBM had not commented. The advice is to pin versions, keep lock files, suspend automatic upgrades of Terraform, Vault and Packer, and not trust new releases until HashiCorp confirms key rotation. Airline operations, crew and maintenance platforms built with these tools, and the secrets Vault holds for them, sit on this path (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Breach reported, release tampering not found &mdash; <b>Confirmed vs claimed:</b> the account compromise, malicious workflows and stolen keys and tokens are Aikido&rsquo;s findings as reported by BleepingComputer on 7 Dec 2026; HashiCorp and IBM had not commented; no malicious code has been found in released software; no aviation impact is reported</span>
-            <span class="ops-tag kev-off">No CVE &mdash; a compromise of publishing accounts and secrets, not a product flaw</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch &mdash; the controls are version pinning, lock files and signature checks until keys are rotated</span>
-            <span class="ops-cc"><b>Action:</b> Teams that build airline operations, crew, maintenance or airport systems with Terraform, Vault or Packer: pin current versions, keep lock files, pause automatic upgrades and hold new HashiCorp releases until the company confirms key rotation. Check CI/CD logs for unexpected downloads or provider changes since 5&nbsp;December, and review which OT-adjacent secrets (jump-host, historian, BMS or integration credentials) are stored in Vault and who can read them.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Version pinning and upgrade hold &mdash; 48 hours; CI/CD log review &mdash; 7 days; Vault secret-access review &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-hashicorp-supply-chain" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-hashicorp-supply-chain">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>BleepingComputer (7 Dec 2026, citing Aikido)</span>
-          <span class="dot">&bull;</span>
-          <span>Accounts compromised 5 Dec 2026; reported 7 Dec 2026</span>
-        </div>
-        <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
     </div>
   </div>
 
@@ -1347,6 +1377,97 @@
   <div class="section">
     <div class="section-title">Critical Advisories</div>
     <div class="card-grid">
+<div class="card" id="story-cisa-kev-dec9-aviation" data-published="2026-12-09">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Advisory &mdash; CISA KEV (9 Dec 2026): six actively exploited flaws incl. F5 BIG-IP APM CVE-2026-145717 and Microsoft .NET &ldquo;NemesIIS&rdquo; CVE-2026-142748 (both CVSS&nbsp;9.8); IT and edge gear in front of airline and airport networks (editorial assessment)</span>
+        </div>
+        <h3>CISA adds six exploited flaws to KEV, led by F5 BIG-IP APM and a .NET web-server bug, remote-access and web layers that sit in front of airline and airport systems</h3>
+        <p>CISA added six actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog on 9&nbsp;December, with a federal remediation deadline of 12&nbsp;December. They include F5 BIG-IP Access Policy Manager CVE-2026-145717 (CVSS&nbsp;9.8), Microsoft .NET CVE-2026-142748, nicknamed NemesIIS (CVSS&nbsp;9.8, with exploitation also reported by GreyNoise), Cisco Secure Email Gateway CVE-2026-131530, Linux kernel CVE-2026-52910, a WhatsApp flaw and an F5 AI Guardrails flaw. None is an OT product, but BIG-IP APM often brokers remote access for staff, suppliers and maintenance contractors, and IIS-hosted .NET applications run many airline and airport web services. The three-day deadline signals active use (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild &mdash; <b>Confirmed vs claimed:</b> KEV listing confirms exploitation (CISA, 9 Dec 2026); GreyNoise reports exploitation of the .NET flaw; no aviation victims reported</span>
+            <span class="ops-tag kev-on">In CISA KEV &mdash; added 9 Dec 2026, federal due date 12 Dec 2026</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-yes">Vendor fixes available &mdash; apply now</span>
+            <span class="ops-cc"><b>Action:</b> Patch or mitigate BIG-IP APM, internet-facing IIS/.NET servers and Cisco email gateways now, starting with any that broker remote access for suppliers, MRO contractors or airport integrators. Review APM and IIS logs since late November for unusual sessions, and rotate credentials and session secrets on any device that was exposed unpatched.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet-facing BIG-IP APM and IIS &mdash; 72 hours; log review and credential rotation &mdash; 7 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-cisa-kev-dec9" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-cisa-kev-dec9">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CISA KEV alert</span>
+          <span class="dot">&bull;</span>
+          <span>Added 9 Dec 2026; due 12 Dec 2026</span>
+        </div>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+<div class="card" id="story-siemens-desigo-cc-aviation" data-published="2026-12-08">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Advisory &mdash; CISA ICSA-26-342-05 (8 Dec 2026): Siemens Desigo CC and Siveillance Control, Java4Shell CVE-2026-114938 (CVSS 8.1), no fix; building-management and security platforms used at airports (editorial assessment)</span>
+        </div>
+        <h3>CISA warns of an unfixed Java4Shell flaw in Siemens Desigo CC and Siveillance Control, building-management and security platforms common in airport terminals</h3>
+        <p>CISA published advisory ICSA-26-342-05 on 8&nbsp;December covering Siemens Desigo CC and Siveillance Control, which are affected by Java4Shell (CVE-2026-114938, CVSS&nbsp;8.1) in their Java runtime. No fixed version is available yet; the interim mitigation is to start the Java runtime with the -XX:-UseBASE64Intrinsics option and to restrict network access to the servers. No exploitation is reported. Desigo CC is a building-management platform that can supervise HVAC, lighting, fire detection and power in terminals and hangars, and Siveillance Control runs access-control and video-security operations, so a compromise could reach both building systems and physical security at an airport (editorial assessment). The same 8&nbsp;December batch covered Siemens Industrial Edge and Mendix, Hitachi Energy RTU500 and Schneider products.</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>No known exploitation &mdash; <b>Confirmed vs claimed:</b> affected products, CVE, score, missing fix and the runtime-option mitigation are from CISA ICSA-26-342-05 (8 Dec 2026); no attacks reported; airport use is editorial assessment</span>
+            <span class="ops-tag kev-off">CVE-2026-114938 &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-no">No Siemens fix yet &mdash; apply the runtime option and isolate</span>
+            <span class="ops-cc"><b>Action:</b> Find every Desigo CC and Siveillance Control server and client on terminal, hangar and security networks, including integrator-managed ones. Test and apply the -XX:-UseBASE64Intrinsics runtime option with the integrator, confirm the servers are not reachable from the internet or the corporate network, and limit management access to named engineering hosts. Watch Siemens ProductCERT for the fix.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Inventory and network restriction &mdash; 7 days; interim runtime mitigation &mdash; 14 days; Siemens fix &mdash; 30 days after release</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-siemens-desigo-cc" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-siemens-desigo-cc">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CISA ICSA-26-342-05; CISA ICS advisories (8 Dec 2026 batch)</span>
+          <span class="dot">&bull;</span>
+          <span>Published 8 Dec 2026</span>
+        </div>
+        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.cisa.gov/news-events/ics-advisories" class="source-link" target="_blank" rel="noopener">CISA ICS advisories</a>
+      </div>
+
+<div class="card" id="story-ics-patch-tuesday-dec-aviation" data-published="2026-12-09">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Vendor PSIRTs &mdash; December ICS Patch Tuesday (9 Dec 2026): Siemens 13 advisories (~30 flaws, two critical), Schneider Electric, ABB, Phoenix Contact; cross-sector gear used in airport power, building and baggage systems (editorial assessment)</span>
+        </div>
+        <h3>December ICS Patch Tuesday: Siemens fixes critical flaws in SICAM and SENTRON power tools as Schneider and ABB map PLC2Shell and Node2Shell exposure</h3>
+        <p>Siemens published 13 new advisories covering about 30 vulnerabilities on 9&nbsp;December, the last ICS Patch Tuesday of the year, SecurityWeek reported. Critical code-execution flaws were fixed in the SICAM FCM Configurator and the SENTRON 7KT PAC1261 Data Manager, and high-severity issues affect SIMATIC S7-1500, Polarion, Private Mendix Platform, Tecnomatix Plant Simulation, COMOS, SIMATIC PCS and SIMIT; some fixes are not yet available. Schneider Electric reported a high-severity database-credential exposure in PowerLogic Engineering Suite and published advisories on how Node2Shell and the CODESYS PLC2Shell flaws affect its products. ABB and Phoenix Contact issued advisories days earlier. No exploitation is reported. SENTRON meters and S7-1500 controllers are common in airport substations, central plants and baggage systems (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>No known exploitation &mdash; <b>Confirmed vs claimed:</b> advisory counts, products and severities as reported by SecurityWeek from the Siemens and Schneider Electric publications (9 Dec 2026); no exploitation reported; airport use is editorial assessment</span>
+            <span class="ops-tag kev-off">None of these flaws is in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-yes">Fixes available for most &mdash; some Siemens fixes still pending</span>
+            <span class="ops-cc"><b>Action:</b> Match the December Siemens and Schneider advisories against the asset list for terminal substations, central utility plants, baggage PLCs and power-quality meters. Prioritise the SICAM and SENTRON fixes and any S7-1500 reachable from IT or supplier networks; where no fix exists, apply the vendor mitigations and restrict access. Ask baggage and BMS integrators which CODESYS-based controllers they supply and when PLC2Shell fixes will reach them.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Asset match &mdash; 7 days; critical fixes or mitigations &mdash; 30 days; high &mdash; next maintenance window</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-ics-patch-tuesday-dec" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-ics-patch-tuesday-dec">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>SecurityWeek (summarising Siemens ProductCERT, Schneider Electric, ABB and Phoenix Contact advisories)</span>
+          <span class="dot">&bull;</span>
+          <span>Published 9 Dec 2026</span>
+        </div>
+        <a href="https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-teamviewer-cve-2026-125690-aviation" data-published="2026-12-07">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1376,6 +1497,38 @@
         </div>
         <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html" class="source-link" target="_blank" rel="noopener">Security Affairs</a>
+      </div>
+
+<div class="card" id="story-codesys-runtime-rce-aviation" data-published="2026-12-04">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Critical Advisory &mdash; Updated 4 Dec 2026: Limes Security &ldquo;PLC2Shell&rdquo; research (about 40 CODESYS flaws); CVE-2026-127148 (CVSS 9.8; CERT@VDE VDE-2026-169) unauthenticated runtime memory corruption; exploitation not reported; not in KEV; airport baggage and building-automation relevance is our assessment</span>
+        </div>
+        <h3>PLC2Shell: about 40 CODESYS flaws, led by a CVSS 9.8 runtime takeover, reach controllers used in baggage and building systems while Linux fixes wait for December</h3>
+        <p>Limes Security published its PLC2Shell research on 2&nbsp;December, and SecurityWeek carried it on 4&nbsp;December: about 40 flaws in CODESYS runtime, visualization and engineering components. The worst, CVE-2026-127148 (CVSS&nbsp;9.8, CERT@VDE VDE-2026-169, 30&nbsp;November), is unauthenticated memory corruption in the CODESYS Control runtime, reachable over the network; the researchers say they built a reliable code-execution exploit that can control a physical process. No exploitation in the wild is reported and the flaw is not in KEV. Windows runtimes are fixed in 3.5.22.50, but Linux, ARM, Raspberry Pi, WAGO PFC100/200, Phoenix Contact PLCnext and other SL variants wait for 4.24.0.0, planned for December. CODESYS runs on about 1,000 device types from more than 500 manufacturers, including controllers in baggage conveyors and terminal building automation (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>No exploitation reported &mdash; <b>Confirmed vs claimed:</b> CVE, score and fix status per CERT@VDE VDE-2026-169 (30 Nov 2026); the ~40-flaw count and the working exploit that controls a physical process are Limes Security&rsquo;s claims (2 Dec 2026), with details withheld; CISA-ADP rates exploitation as none; aviation use is our assessment</span>
+            <span class="ops-tag kev-off">CVE-2026-127148 &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-no">Partial fix &mdash; 3.5.22.50 for Windows and the runtime toolkit; Linux, ARM, PFC100/200, PLCnext and other SL variants wait for 4.24.0.0 (planned December)</span>
+            <span class="ops-cc"><b>Action:</b> Ask your baggage-handling, jet-bridge and building-automation integrators which controllers run the CODESYS runtime and at which version. Upgrade Windows and runtime-toolkit installs to 3.5.22.50. For Linux-based controllers, block the CODESYS online-service ports from every network except the engineering workstations that need them, turn on runtime user management, and schedule the 4.24.0.0 update as soon as your OEM releases it.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Controller inventory and port restriction &mdash; 7 days; 3.5.22.50 upgrade on Windows and toolkit installs &mdash; 7 days; 4.24.0.0 on Linux variants &mdash; on OEM release</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-codesys-runtime-rce-aviation" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="av-codesys-runtime-rce-aviation">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Limes Security PLC2Shell (2 Dec 2026); SecurityWeek (4 Dec 2026); CERT@VDE VDE-2026-169 (30 Nov 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Advisory 30 Nov 2026; research 2 Dec 2026; coverage 4 Dec 2026; Linux-line fix (4.24.0.0) planned December 2026</span>
+        </div>
+        <a href="https://plc2shell.com/en/plc2shell-vulnerability/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
+        <a href="https://certvde.com/en/advisories/VDE-2026-169/" class="source-link" target="_blank" rel="noopener">CERT@VDE</a>
       </div>
 
 <div class="card" id="story-siemens-nginx2root-aviation" data-published="2026-12-08">
@@ -1438,38 +1591,6 @@
         <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-codesys-runtime-rce-aviation" data-published="2026-12-04">
-        <div class="card-header">
-          <span class="severity sev-critical">Critical</span>
-          <span class="category">Critical Advisory &mdash; Updated 4 Dec 2026: Limes Security &ldquo;PLC2Shell&rdquo; research (about 40 CODESYS flaws); CVE-2026-127148 (CVSS 9.8; CERT@VDE VDE-2026-169) unauthenticated runtime memory corruption; exploitation not reported; not in KEV; airport baggage and building-automation relevance is our assessment</span>
-        </div>
-        <h3>PLC2Shell: about 40 CODESYS flaws, led by a CVSS 9.8 runtime takeover, reach controllers used in baggage and building systems while Linux fixes wait for December</h3>
-        <p>Limes Security published its PLC2Shell research on 2&nbsp;December, and SecurityWeek carried it on 4&nbsp;December: about 40 flaws in CODESYS runtime, visualization and engineering components. The worst, CVE-2026-127148 (CVSS&nbsp;9.8, CERT@VDE VDE-2026-169, 30&nbsp;November), is unauthenticated memory corruption in the CODESYS Control runtime, reachable over the network; the researchers say they built a reliable code-execution exploit that can control a physical process. No exploitation in the wild is reported and the flaw is not in KEV. Windows runtimes are fixed in 3.5.22.50, but Linux, ARM, Raspberry Pi, WAGO PFC100/200, Phoenix Contact PLCnext and other SL variants wait for 4.24.0.0, planned for December. CODESYS runs on about 1,000 device types from more than 500 manufacturers, including controllers in baggage conveyors and terminal building automation (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>No exploitation reported &mdash; <b>Confirmed vs claimed:</b> CVE, score and fix status per CERT@VDE VDE-2026-169 (30 Nov 2026); the ~40-flaw count and the working exploit that controls a physical process are Limes Security&rsquo;s claims (2 Dec 2026), with details withheld; CISA-ADP rates exploitation as none; aviation use is our assessment</span>
-            <span class="ops-tag kev-off">CVE-2026-127148 &mdash; not in CISA KEV</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-no">Partial fix &mdash; 3.5.22.50 for Windows and the runtime toolkit; Linux, ARM, PFC100/200, PLCnext and other SL variants wait for 4.24.0.0 (planned December)</span>
-            <span class="ops-cc"><b>Action:</b> Ask your baggage-handling, jet-bridge and building-automation integrators which controllers run the CODESYS runtime and at which version. Upgrade Windows and runtime-toolkit installs to 3.5.22.50. For Linux-based controllers, block the CODESYS online-service ports from every network except the engineering workstations that need them, turn on runtime user management, and schedule the 4.24.0.0 update as soon as your OEM releases it.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Controller inventory and port restriction &mdash; 7 days; 3.5.22.50 upgrade on Windows and toolkit installs &mdash; 7 days; 4.24.0.0 on Linux variants &mdash; on OEM release</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-codesys-runtime-rce-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-codesys-runtime-rce-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Limes Security PLC2Shell (2 Dec 2026); SecurityWeek (4 Dec 2026); CERT@VDE VDE-2026-169 (30 Nov 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Advisory 30 Nov 2026; research 2 Dec 2026; coverage 4 Dec 2026; Linux-line fix (4.24.0.0) planned December 2026</span>
-        </div>
-        <a href="https://plc2shell.com/en/plc2shell-vulnerability/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
-        <a href="https://certvde.com/en/advisories/VDE-2026-169/" class="source-link" target="_blank" rel="noopener">CERT@VDE</a>
-      </div>
-
     </div>
   </div>
 
@@ -1477,98 +1598,6 @@
   <div class="section">
     <div class="section-title">Regulation &amp; Policy</div>
     <div class="card-grid">
-<div class="card" id="story-wh-crypto-statement-aviation" data-published="2026-12-04">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Updated 4 Dec 2026: NSA urges faster post-quantum transition; Forescout flags crypto gaps across IT, OT and IoT &mdash; Policy &mdash; Joint statement by the Office of the National Cyber Director, NSA and CISA (2 Dec 2026); cites Executive Order 14412 on post-quantum readiness; no CVE</span>
-        </div>
-        <h3>White House, NSA and CISA say frontier AI has exposed weaknesses in some cryptography in use, and urge critical-infrastructure owners to speed up upgrades</h3>
-        <p>On 2&nbsp;December the Office of the National Cyber Director, NSA and CISA issued a joint statement saying recent frontier AI models have solved previously unsolved mathematical problems, and their US makers disclosed findings affecting the security of some cryptography now in use. The agencies&rsquo; current assessment is that this is not an immediate or widespread threat, but they call on government and industry to upgrade digital infrastructure quickly, pointing to June&rsquo;s Executive Order&nbsp;14412 on readiness against advanced cryptographic attacks. No algorithms, deadlines or OT-specific requirements were given. NSA has since urged faster post-quantum migration, and Forescout (4&nbsp;December) flagged crypto gaps across IT, OT and IoT. Airport and airline systems that are slow to change, such as supplier VPNs, building and baggage controllers and aircraft data links, are where a cryptographic inventory pays off first (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Government statement &mdash; <b>Confirmed vs claimed:</b> the statement, its three issuers and the reference to EO&nbsp;14412 are from the White House release; which algorithms or products are affected was not disclosed, and the &ldquo;no immediate threat&rdquo; view is the government&rsquo;s own assessment made with the AI companies</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; cryptographic inventory and vendor planning</span>
-            <span class="ops-cc"><b>Action:</b> Airports and airlines: list the cryptography in supplier and OT remote access, VPNs, firewalls, historian and cloud links, and secure controller protocols (TLS versions, key types and lengths, certificate lifetimes). Ask key OT vendors for a crypto-agility and post-quantum roadmap, and watch for follow-on CISA and NSA guidance.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Cryptographic inventory of OT remote-access and edge paths &mdash; 90 days; vendor roadmap requests &mdash; before the next renewal</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-wh-crypto-statement-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-wh-crypto-statement-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>White House joint statement by ONCD, NSA and CISA (2 Dec 2026); Industrial Cyber (NSA; Forescout Vedere Labs)</span>
-          <span class="dot">&bull;</span>
-          <span>Published 2 Dec 2026; NSA call ~3 Dec 2026; Forescout 4 Dec 2026</span>
-        </div>
-        <a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://industrialcyber.co/regulation-standards-and-compliance/nsa-calls-on-national-security-system-operators-to-accelerate-pqc-transition-address-quantum-vulnerable-cryptography/" class="source-link" target="_blank" rel="noopener">Industrial Cyber (NSA)</a>
-        <a href="https://industrialcyber.co/ai/forescout-flags-cryptographic-security-gaps-across-it-ot-and-iot-as-post-quantum-cryptography-readiness-advances/" class="source-link" target="_blank" rel="noopener">Industrial Cyber (Forescout)</a>
-      </div>
-
-<div class="card" id="story-house-hearing-ai-readiness-aviation" data-published="2026-12-03">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; House Homeland Security Subcommittee on Cybersecurity and Infrastructure Protection hearing announced 3 Dec 2026; hearing 10 Dec 2026, 10:00 AM ET; no CVE; aviation relevance is our assessment</span>
-        </div>
-        <h3>Congress calls the Dragos CEO and the OT Cybersecurity Coalition to testify on readiness for a major AI-driven or cryptographic incident</h3>
-        <p>On 3&nbsp;December the House Homeland Security Committee&rsquo;s cybersecurity and infrastructure protection subcommittee announced a 10&nbsp;December hearing titled &ldquo;Not If, But When: Frontier AI, Encryption Risks, and America&rsquo;s Readiness for a Major Incident.&rdquo; It will examine how prepared the federal government and critical-infrastructure operators are for a major cyberattack, a widespread technology failure or AI-enabled threats, and it follows the 2&nbsp;December White House, NSA and CISA statement on cryptography (see above) and the late-2026 wave of cloud and IT outages. Witnesses include Dragos chief executive Rob Lee and Tatyana Bolton, executive director of the Operational Technology Cybersecurity Coalition, so control-system readiness should be on the record. For airports and airlines, which have just lived through a nationwide ground stop caused by a network fault, the hearing is a useful prompt to test manual fallbacks (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Scheduled hearing &mdash; <b>Confirmed vs claimed:</b> the hearing title, date, subcommittee and witness list are from the committee&rsquo;s 3&nbsp;December media advisory; the advisory&rsquo;s reference to press reports of an AI-found weakness in post-quantum encryption is reporting the committee cites, not a confirmed finding; no legislation or requirement has been proposed</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; policy watch and readiness planning</span>
-            <span class="ops-cc"><b>Action:</b> Airports and airlines: watch the 10&nbsp;December livestream or testimony for signals on CISA funding, AI-threat expectations and cryptographic-upgrade timelines. Use it to test your own readiness: can you name the services you cannot lose, run them manually, and say what cryptography protects your OT remote access?</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Review hearing testimony &mdash; within a week of 10 Dec 2026; crown-jewel and manual-operation readiness check &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-house-hearing-ai-readiness-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-house-hearing-ai-readiness-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>House Homeland Security Committee media advisory (3 Dec 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Announced 3 Dec 2026; forward-looking: hearing 10 Dec 2026, 10:00 AM ET</span>
-        </div>
-        <a href="https://homeland.house.gov/2026/12/03/media-advisory-ogles-announces-hearing-to-assess-us-resilience-against-ai-threats-encryption-risks-and-major-it-failures/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-cisa-icsjwg-revived-aviation" data-published="2026-12-02">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; CISA revives the Industrial Control Systems Joint Working Group under the Joint Cyber Defense Collaborative (reported 2 Dec 2026); no CVE; aviation relevance is our assessment</span>
-        </div>
-        <h3>CISA brings back its ICS Joint Working Group as a forum for OT vendors, asset owners and government</h3>
-        <p>OT Today reported on 2&nbsp;December that CISA is reviving the Industrial Control Systems Joint Working Group (ICSJWG), now run under its Joint Cyber Defense Collaborative. CISA&rsquo;s Matt Springer, deputy associate director for the JCDC, described the aim as reinvigorating a venue where equipment makers, owners and operators, government and security companies work on control-system security together. According to the report, the group had been largely dormant since 2023, and its relaunch meeting in early November drew about 150 participants, with membership starting on a curated basis and subgroups planned. CISA&rsquo;s own ICSJWG page confirms a 2026 meeting but not those details. Airport baggage, fuelling and building-automation teams rarely sit in these forums; this is a channel to raise their gaps (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Program relaunch &mdash; <b>Confirmed vs claimed:</b> the revival and the JCDC home are quoted from CISA&rsquo;s Matt Springer in OT Today; the meeting dates, attendance and subgroup plans are as reported and not yet confirmed on CISA&rsquo;s own page; no new requirement applies</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; information sharing and engagement</span>
-            <span class="ops-cc"><b>Action:</b> Airports and airlines: decide who in your facilities and OT team should follow or join ICSJWG activity, check that your CISA regional and sector ISAC contacts are current, and bring recurring problems (unpatchable devices, vendor remote access, exposed controllers) to the forum.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Name an ICSJWG point of contact and refresh CISA/ISAC contacts &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-cisa-icsjwg-revived-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-cisa-icsjwg-revived-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>OT Today / ISMG (2 Dec 2026); CISA ICSJWG program page</span>
-          <span class="dot">&bull;</span>
-          <span>Reported 2 Dec 2026</span>
-        </div>
-        <a href="https://www.ot.today/cisa-brings-back-ics-joint-working-group-a-33581" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
 <div class="card" id="story-ncsc-agentic-guidance" data-published="2026-12-05">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
@@ -1601,7 +1630,6 @@
         <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" class="source-link" target="_blank" rel="noopener">The Hacker News (FBI)</a>
         <a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" class="source-link" target="_blank" rel="noopener">UK NCSC</a>
       </div>
-
 
 <div class="card" id="story-uk-nis-bill-lords-aviation" data-published="2026-12-07">
         <div class="card-header">
@@ -1661,37 +1689,6 @@
           <span>Announced 8 Dec 2026</span>
         </div>
         <a href="https://comparethecloud.net/news/crest-launches-ot-and-ics-accreditation-supplements-for-industrial-cybersecurity-providers" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-uk-ransom-ban-aviation" data-published="2026-12-03">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; UK government announcement (3 Dec 2026): ransom-payment ban for the public sector and critical national infrastructure, including transport hubs, plus mandatory incident reporting; no effective date set</span>
-        </div>
-        <h3>UK plans to ban ransom payments by public bodies and critical national infrastructure, naming transport hubs, and to make ransomware reporting mandatory</h3>
-        <p>The UK government announced on 3&nbsp;December that it will ban ransom payments by public-sector bodies and critical national infrastructure operators, a group it says includes power stations, transport hubs and water. Medium and large firms outside the ban would face mandatory reporting of ransomware incidents. No effective date has been set and the detailed rules have not been published. For UK airports and airline operators that count as critical national infrastructure, paying to restore check-in, baggage or building systems after an attack would no longer be an option, so recovery rests on tested backups, offline copies of controller logic and practised manual procedures. Boards and insurers elsewhere are likely to ask the same question (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Announced policy &mdash; <b>Confirmed vs claimed:</b> the ban&rsquo;s scope (public sector and critical national infrastructure, including power stations, transport hubs and water) and mandatory reporting are from the 3 Dec 2026 announcement as reported by Cybersecurity Dive and Industrial Cyber; which aviation operators are covered, reporting thresholds and the start date are not yet published</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; recovery readiness and reporting procedures</span>
-            <span class="ops-cc"><b>Action:</b> UK airports, airlines and ground handlers: confirm with legal counsel and your regulator whether you fall under the ban, and plan recovery on the assumption that paying is not an option. Test restoring check-in, departure-control, baggage and building-management systems from offline backups, keep verified copies of PLC and controller configurations, and draft the incident-reporting workflow so it is ready when the rules are published.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Applicability check &mdash; 30 days; reporting workflow draft &mdash; 60 days; restoration test of priority airport systems &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="av-uk-ransom-ban-aviation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="av-uk-ransom-ban-aviation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Cybersecurity Dive; Industrial Cyber</span>
-          <span class="dot">&bull;</span>
-          <span>Announced 3 Dec 2026; no effective date set</span>
-        </div>
-        <a href="https://www.cybersecuritydive.com/news/uk-ransomware-payments-ban-public-sector-critical-infrastructure/876283/" class="source-link" target="_blank" rel="noopener">Read source</a>
-        <a href="https://industrialcyber.co/ransomware/uk-plans-ransomware-payment-ban-across-public-sector-critical-infrastructure-mandatory-incident-reporting/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
       </div>
 
     </div>
