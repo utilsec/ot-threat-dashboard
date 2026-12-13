@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Saturday, 12 Dec 2026, 8:20 AM ET</span>
+        <span>Generated Sunday, 13 Dec 2026, 9:04 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Manufacturing</span>
       </div>
@@ -1006,9 +1006,9 @@
       </div>
       <div class="trend">
         <span class="trend-tag">Policy &amp; Skills</span>
-        <b class="trend-head">Reporting rules and sharing expectations are shifting</b>
-        <p>The UK&rsquo;s National Cyber Action Plan bans ransomware payments for the public sector and critical national infrastructure and makes ransomware and payment reporting mandatory for medium and large organisations. In the US, a White House memo dated 7&nbsp;December asks regulators to encourage voluntary vulnerability and incident sharing and to examine liability limits for good-faith reports, without creating new protections. CREST has added OT/ICS accreditation for testers and monitoring providers. Decide now who approves what your plants report, to whom and how fast (see Regulation &amp; Policy; editorial assessment).</p>
-        <a href="https://www.cybersecuritydive.com/news/cybersecurity-information-sharing-white-house-memo-voluntary-regulators/876699/" class="source-link" target="_blank" rel="noopener">Cybersecurity Dive</a>
+        <b class="trend-head">Exposure inventories and reporting rules are tightening</b>
+        <p>In the US, NSPM-19, signed 11&nbsp;December, gives federal civilian agencies 30&nbsp;days to inventory internet-facing IT and OT, 90&nbsp;days for risk assessments and 12&nbsp;months to replace end-of-life systems, and tells regulators to offer penalty relief for prompt disclosure where authorized; it follows a 7&nbsp;December memo on voluntary sharing. The UK&rsquo;s National Cyber Action Plan bans ransomware payments for the public sector and critical national infrastructure and makes ransomware and payment reporting mandatory for medium and large organisations. CREST has added OT/ICS accreditation for testers and monitoring providers. Inventory what your plants expose and decide who approves what you report, to whom and how fast (see Regulation &amp; Policy; editorial assessment).</p>
+        <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Nextgov/FCW</a>
       </div>
     </div>
   </div>
@@ -1362,7 +1362,37 @@
   <div class="section">
     <div class="section-title">Critical Advisories</div>
     <div class="card-grid">
-<div class="card" id="story-fortimanager-cve-2026-147577-mfg" data-published="2026-12-10">
+<div class="card" id="story-janitza-metz-certvde-mfg" data-published="2026-12-10">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Advisory &mdash; CERT@VDE VDE-2026-106 (10 Dec 2026): Janitza UMG 509/512/604/605-PRO power analysers &le; r5.030, CVE-2026-94302 and CVE-2026-94303 (both CVSS 9.8), discontinued, no fix; and VDE-2026-115 (8 Dec 2026): METZ CONNECT EWIO2 I/O modules &lt; 3.0.0, eight CVEs, three at CVSS 9.8, fixed in 3.0.0; neither exploited nor in KEV</span>
+        </div>
+        <h3>CERT@VDE batch: unfixable Janitza power analysers take unauthenticated writes and unsigned firmware, while METZ CONNECT EWIO2 I/O modules need firmware 3.0.0 for three CVSS 9.8 login bypasses</h3>
+        <p>CERT@VDE published two advisories this week for devices found on plant electrical and building networks. VDE-2026-106 (10&nbsp;December) covers Janitza&rsquo;s UMG 509-PRO, 512-PRO, 604-PRO and 605-PRO power analysers on firmware r5.030 or earlier: CVE-2026-94302 (CVSS&nbsp;9.8) allows configuration writes before login over HTTP, Modbus/TCP or RTU-over-TCP, and CVE-2026-94303 (CVSS&nbsp;9.8) lets unsigned firmware be installed. The models are discontinued and Janitza plans no fix. VDE-2026-115 (8&nbsp;December) covers METZ CONNECT EWIO2-BM, EWIO2-M and EWIO2-M-BM modules below firmware 3.0.0, with eight CVEs led by two CVSS&nbsp;9.8 authentication bypasses (CVE-2026-113473, CVE-2026-113479) and a latent SSH empty-password setting (CVE-2026-113480); firmware 3.0.0 fixes them. Neither advisory reports exploitation.</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>Not exploited &mdash; <b>Confirmed vs claimed:</b> CVEs, scores, affected versions and fix status are from the two CERT@VDE advisories; neither reports in-the-wild use; how common these devices are in plants is editorial assessment</span>
+            <span class="ops-tag kev-off">Janitza and METZ CONNECT CVEs &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-yes">Mixed &mdash; METZ CONNECT EWIO2: firmware 3.0.0; Janitza UMG PRO: no fix, products discontinued</span>
+            <span class="ops-cc"><b>Action:</b> Update EWIO2 modules to firmware 3.0.0. For Janitza UMG PRO meters, restrict TCP ports 80, 502 and 8000 to the management hosts that need them, change default admin credentials, alert on configuration changes and restarts, and plan replacement. Check that neither device type is reachable from office networks or the internet.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Port restriction &mdash; 7 days; EWIO2 firmware 3.0.0 &mdash; 30 days; Janitza replacement plan &mdash; 90 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-janitza-metz-certvde-mfg" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-janitza-metz-certvde-mfg">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CERT@VDE VDE-2026-106 (10 Dec 2026); CERT@VDE VDE-2026-115 (8 Dec 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Advisories published 8 and 10 Dec 2026</span>
+        </div>
+        <a href="https://certvde.com/en/advisories/VDE-2026-106/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+      <div class="card" id="story-fortimanager-cve-2026-147577-mfg" data-published="2026-12-10">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
           <span class="category">Advisory &mdash; Fortinet FortiManager/FortiAnalyzer CVE-2026-147577 (CVSS&nbsp;9.6, improper authentication, unauthenticated RCE) exploited in the wild on FortiManager (10 Dec 2026); fixed in 8.0.3 and 7.6.9; KEV status not stated; manufacturing relevance is editorial assessment</span>
@@ -1580,6 +1610,36 @@
   <div class="section">
     <div class="section-title">Regulation &amp; Policy</div>
     <div class="card-grid">
+<div class="card" id="story-nspm-19-internet-facing-mfg" data-published="2026-12-11">
+        <div class="card-header">
+          <span class="severity sev-medium">Medium</span>
+          <span class="category">Policy &mdash; NSPM-19 signed 11 Dec 2026; binds US federal civilian agencies; covers internet-facing IT and OT; 30/60/90-day and 12-month deadlines; ONCD implements; no CVE</span>
+        </div>
+        <h3>NSPM-19 gives federal agencies 90 days to assess internet-facing IT and OT systems and a year to replace end-of-life gear</h3>
+        <p>National Security Presidential Memorandum&nbsp;19, signed 11&nbsp;December, orders US federal civilian agencies to act on their internet-facing systems, explicitly including operational technology that controls physical equipment. Agencies have 30&nbsp;days to inventory internet-facing IT and OT, 60&nbsp;days to identify high-impact systems, and 90&nbsp;days to complete risk assessments with remediation and Zero Trust replacement plans. End-of-life systems are to be removed or replaced within 12&nbsp;months, subject to available funding. Within 60&nbsp;days, regulators are to set policies offering civil-penalty relief for prompt disclosure and fixing of eligible flaws, where authorized. It builds on the 7&nbsp;December memo on voluntary disclosure. Manufacturers are not directly bound, but federal suppliers may see inventory and end-of-life questions flow down, and the 30-day exposure inventory is a sound template for plant OT (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-info"><span class="d"></span>Policy direction &mdash; <b>Confirmed vs claimed:</b> deadlines are from the memorandum as published by the White House and reported by Nextgov/FCW and Federal News Network; the urgency is tied to AI-driven attacks and no new funding is provided; the Institute for Security and Technology&rsquo;s Nicholas Leiserson called it directionally correct but wholly insufficient; any flow-down to contractors or regulator relief policies has not yet been issued</span>
+            <span class="ops-tag kev-off">No CVE &mdash; policy</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch applies &mdash; governance</span>
+            <span class="ops-cc"><b>Action:</b> Use the same clock on your own plants: inventory every internet-facing system (remote access, HMIs, historians, vendor gateways) with a named owner, and list end-of-life OT assets with a replace-or-isolate decision. If you supply federal agencies, ask contracting officers what inventory or end-of-life evidence they expect to request.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Inventory of internet-facing plant systems &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-nspm-19-internet-facing" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-nspm-19-internet-facing">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Nextgov/FCW (11 Dec 2026); White House NSPM-19 (11 Dec 2026); Federal News Network (Dec 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Signed 11 Dec 2026</span>
+        </div>
+        <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-uk-cyber-action-plan-mfg" data-published="2026-12-10">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
@@ -1610,74 +1670,15 @@
         <a href="https://industrialcyber.co/regulation-standards-and-compliance/uk-unveils-national-cyber-action-plan-to-counter-state-backed-cyberattacks-ransomware-and-emerging-ai-enabled-threats/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-white-house-disclosure-memo-mfg" data-published="2026-12-10">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; White House memo dated 7 Dec 2026 (covered 8&ndash;10 Dec) asking federal regulators to encourage voluntary vulnerability and incident disclosure and to examine liability limits for good-faith self-reports; 12-month effort, extendable; no new legal protections; no CVE</span>
-        </div>
-        <h3>White House memo asks regulators to encourage voluntary disclosure of vulnerabilities and incidents and to look at liability limits for good-faith reports</h3>
-        <p>A White House memo dated 7&nbsp;December, reported from 8 to 10&nbsp;December, asks federal regulators to review their vulnerability and incident reporting policies, encourage voluntary information sharing and convene the entities they regulate. It also asks them to examine limiting liability for good-faith self-reports and to separate legal obligations from recommendations in their guidance. The effort runs for 12 months and can be extended. The memo creates no new legal protections and does not change existing reporting duties. Industrial Cyber framed it against the risk from ageing IT and OT systems in critical infrastructure. For US manufacturers it signals regulator outreach on information sharing, not a new mandate (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Policy direction &mdash; <b>Confirmed vs claimed:</b> the memo&rsquo;s requests and 12-month timeline are as reported by Cybersecurity Dive and Industrial Cyber; no new legal protection or reporting requirement has been created; how individual regulators will respond is not yet known</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; governance</span>
-            <span class="ops-cc"><b>Action:</b> Note which regulators and sector bodies oversee your plants and watch for their consultations. Agree internally who decides on voluntary sharing of OT incidents and vulnerabilities, and through which channel (sector ISAC, CISA or the vendor PSIRT), and keep existing mandatory duties such as SEC disclosure clearly separate in the incident plan.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Named owner for voluntary sharing decisions &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-white-house-disclosure-memo" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-white-house-disclosure-memo">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Cybersecurity Dive (Dec 2026); Industrial Cyber (Dec 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Memo dated 7 Dec 2026; reported 8&ndash;10 Dec 2026</span>
-        </div>
-        <a href="https://www.cybersecuritydive.com/news/cybersecurity-information-sharing-white-house-memo-voluntary-regulators/876699/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 
-<div class="card" id="story-crest-ot-ics-accreditation-mfg" data-published="2026-12-08">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; CREST launches OT/ICS Penetration Testing and Security Operations accreditation supplements (8 Dec 2026); voluntary industry accreditation; no CVE</span>
-        </div>
-        <h3>CREST adds OT/ICS accreditation for penetration testers and security operations providers, citing a skills shortage</h3>
-        <p>CREST, the international non-profit body for the cybersecurity industry, launched two OT/ICS accreditation supplements on 8&nbsp;December. One sits within its Penetration Testing standard and assesses how a provider tests industrial systems with regard to operational safety, system availability and effects on physical processes; the other sits within its Security Operations standard and covers OT monitoring, detection, investigation and response. Applications are open to members and other providers, and accredited firms will be listed on the CREST Marketplace. CREST&rsquo;s own survey of providers finds 82% citing a shortage of OT/ICS skills, 66% expecting demand to rise over the next year and 77% saying buyers want demonstrable competence. For manufacturers buying OT testing or monitoring, it is a new way to check a supplier (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Voluntary accreditation &mdash; <b>Confirmed vs claimed:</b> the two supplements, their scope and availability are as announced by CREST and reported on 8&nbsp;December; the survey figures are CREST&rsquo;s own provider survey and are self-reported; no regulator requires the accreditation; the buyer angle is editorial assessment</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; supplier assurance</span>
-            <span class="ops-cc"><b>Action:</b> When you next buy OT penetration testing or OT monitoring, ask providers for evidence of OT-specific competence, such as the new CREST supplements or equivalent, and write safety limits, test windows, rollback plans and named plant contacts into the statement of work before anyone touches a live line.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Add OT competence and safety terms to testing and monitoring procurement templates &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-crest-ot-ics-accreditation" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-crest-ot-ics-accreditation">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Compare the Cloud (8 Dec 2026), reporting CREST&rsquo;s announcement and its &ldquo;Inside OT/ICS&rdquo; insight report</span>
-          <span class="dot">&bull;</span>
-          <span>Announced 8 Dec 2026</span>
-        </div>
-        <a href="https://comparethecloud.net/news/crest-launches-ot-and-ics-accreditation-supplements-for-industrial-cybersecurity-providers" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-    </div>
+</div>
   </div>
 
 <!-- FOOTER -->
   <div class="footer">
     <p class="byline">Curated by Claude for the community. AI can make mistakes, so use accordingly. Sector edition: Manufacturing.</p>
     <p><strong>How to read the indicators.</strong> Exploitation and CISA&nbsp;KEV tags reflect status at generation time &mdash; &ldquo;No known exploitation / Not in CISA KEV&rdquo; means none was reported as of this edition, not that risk is absent. Suggested SLAs are starting points (Critical &asymp; 7 days, High &asymp; 30 days) to adapt to your own risk tolerance. Owner and status notes you enter are saved only in your local browser and are not transmitted anywhere.</p>
-    <p><strong>Methodology.</strong> This edition was rebuilt on 12&nbsp;December 2026 after the computer that runs the daily rebuild was offline; the news window was re-queried through the morning of 12&nbsp;December (CISA ICS advisories and the KEV catalog, Dragos, SecurityWeek, The Record, BleepingComputer, Industrial Cyber, Viakoo&rsquo;s Daily OT Security News (Security Boulevard), SEC filings and sector trade press). Added: Columbus McKinnon&rsquo;s 10&nbsp;December Form 8-K on data theft with no operational impact. Retired: none. Every card is dated within the last 30 days. No new confirmed production stoppage beyond the cards already carried was found. The threat level holds at 6.5 (Medium). Carried cards keep their original sources and were checked against the week&rsquo;s developments (TURNTAG/STRUVITE, LG Energy Solution, Transnet, the NemesIIS and FortiManager exploitation).</p>
+    <p><strong>Methodology.</strong> This edition was rebuilt early on Sunday 13&nbsp;December 2026 and refreshed later that morning; the news window was re-queried through that morning (CERT@VDE, CISA ICS advisories and the KEV catalog, Dragos, SecurityWeek, The Record, BleepingComputer, Industrial Cyber, Nextgov/FCW, Federal News Network, sector trade press, and OTASEC&rsquo;s and Viakoo&rsquo;s (Security Boulevard) daily OT digests as leads). Added in the refresh: an NSPM-19 card (Regulation &amp; Policy) on the 11&nbsp;December memorandum covering federal internet-facing IT and OT; the Policy trend was updated to match. Retired: the separate 7&nbsp;December White House voluntary-disclosure memo card, now folded into the NSPM-19 card, to stay within the 22-story cap. Earlier this morning the CERT@VDE Janitza/METZ CONNECT card was added and the CREST OT/ICS accreditation card retired. Every card is dated within the last 30 days. The threat level was recomputed and holds at 6.5 (Medium): NSPM-19 is policy, and no new confirmed OT-disruptive manufacturing incident was reported.</p>
     <p>This dashboard is a navigator, not a replacement for direct subscriptions. For time-critical advisories, subscribe to <a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA</a>, the E-ISAC, and your vendors' PSIRT feeds directly.</p>
   </div>
 </div>
