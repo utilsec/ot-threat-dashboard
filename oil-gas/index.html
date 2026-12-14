@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Sunday, 13 Dec 2026, 9:04 AM ET</span>
+        <span>Generated Monday, 14 Dec 2026, 3:07 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Oil &amp; Gas</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:59.0%"></span></div>
-      <div class="tl-why"><b>Why 5.9 (Medium):</b> No oil and gas operator has a confirmed OT compromise, so the level holds at the 5.9 cap while exploited perimeter gear and PLC-targeting groups keep pressure high.<br><b>Top threat:</b> STRUVITE&rsquo;s TURNTAG tool rewriting internet-exposed PLCs; Dragos says the group also targets oil and gas.<br><b>Confirmed OT attack:</b> None in oil and gas; STRUVITE&rsquo;s confirmed lockouts hit US water utilities in July.<br><b>Also watching:</b> exploited IIS and FortiManager flaws; Caspian Raven at gas firms; Ignition MQTT flaws; tanker FortiGate probe; NSPM-19 OT exposure deadlines.<br><b>What would raise it:</b> A confirmed compromise of an oil and gas operator&rsquo;s control, terminal or pipeline systems.</div>
+      <div class="tl-why"><b>Why 5.9 (Medium):</b> No oil and gas operator has a confirmed OT compromise, so the level holds at the 5.9 cap while PLC-targeting tools and vessel intrusions keep pressure high.<br><b>Top threat:</b> STRUVITE&rsquo;s TURNTAG, which silenced alarms on exposed Rockwell PLCs and listed oil and gas sites as targets.<br><b>Confirmed OT attack:</b> None in oil and gas; STRUVITE&rsquo;s confirmed July lockouts hit US water utilities.<br><b>Also watching:</b> up to 50 ships probed, propulsion access reported; exploited IIS and FortiManager flaws; Caspian Raven at gas firms; Transnet Cape Town recovery.<br><b>What would raise it:</b> A confirmed compromise of an oil and gas operator&rsquo;s control, terminal or pipeline systems, or confirmed tampering with tanker OT.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -890,29 +890,29 @@
 
     <div class="top-story" id="story-struvite-turntag" data-published="2026-12-09">
         <span class="top-story-pill">Top Story</span>
-        <h2>Dragos names STRUVITE and its TURNTAG malware behind July&rsquo;s mass PLC lockouts at US water utilities, and says the group has also targeted oil and natural gas</h2>
-        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE, whose PLC-targeting activity it has followed since March 2026. Between 26 and 31&nbsp;July the group changed controller configurations and locked operators out of more than 2,000 PLCs at over 100 US water utilities in several states; Minnesota disclosed a coordinated attack on more than 30 local systems on 28&nbsp;July. A later wave used TURNTAG, an automated, low-sophistication tool that alters internet-connected PLCs without exploits or credentials; Dragos counts it as the tenth known ICS malware. Dragos says STRUVITE also targeted oil and natural gas and electric sites in more than two dozen countries and that it is distinct from CyberAv3ngers; it did not tie the group to any nation. Internet-reachable PLCs at well pads, compressor stations and terminals are exactly what this tool needs (editorial assessment).</p>
+        <h2>STRUVITE&rsquo;s TURNTAG tool silenced alarms and forced shutdown bits on exposed Rockwell PLCs, and oil and gas sites were on its target list</h2>
+        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE which locked operators out of more than 2,000 PLCs at over 100 US water utilities in late July. Its TURNTAG tool, a small Python script, reads and writes controller values like an operator: it extended alarm and fault timers, forced bypass and shutdown bits, moved limits out of range and disabled or redirected alarm notifications. The Hacker News reports it targeted internet-exposed Rockwell CompactLogix and MicroLogix PLCs at water, wastewater, oil and gas and manufacturing sites, altered about 97% of controllers hit, and failed against CompactLogix with CIP Security enabled. No oil and gas impact is disclosed; no nation is named. Silenced alarms at a compressor station or tank farm are a safety problem, not just downtime (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (US water, July 2026); oil and gas targeting reported, no oil and gas impact disclosed &mdash; <b>Confirmed vs claimed:</b> the group, the TURNTAG tool, the July lockouts, the counts and the sector and country spread are Dragos findings as reported by Reuters on 9&nbsp;December; trade press reports a second wave that rewrote pump, valve and alarm settings on more than 300 internet-exposed Rockwell PLCs, and counts differ between sources; press reports of Iranian involvement or AI-written code are claims, not Dragos findings; no oil and gas victim or impact has been named</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (US water, July 2026); oil and gas targeting reported, no oil and gas impact disclosed &mdash; <b>Confirmed vs claimed:</b> the group, the July lockouts and the 2,000-PLC and 100-utility counts are Dragos findings as reported by Reuters on 9&nbsp;December; the TURNTAG behaviour, the two waves (about 1,800 MicroLogix, then about 300 CompactLogix), the 97% figure, the oil and gas targeting and the CIP Security failure come from The Hacker News&rsquo; 9&nbsp;December report on Dragos&rsquo; research; The Hacker News reports an overlap with the CyberAv3ngers/BAUXITE persona while Reuters reported Dragos calling STRUVITE distinct, so sources differ; Dragos&rsquo; suspicion that an LLM produced target values is low confidence; no oil and gas victim is named and there is no state attribution</span>
             <span class="ops-tag kev-off">No CVE &mdash; abuses exposed, unauthenticated PLC access; not KEV-related</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">No patch &mdash; exposure and configuration issue</span>
-            <span class="ops-cc"><b>Action:</b> Find and remove every PLC, HMI and gateway reachable from the internet at well sites, compressor and pump stations, gas plants and terminals, including those behind cellular modems and vendor gateways; where remote access is needed, put it behind a VPN with MFA. Turn on run/program protection, key switches or controller passwords where the platform supports them, alert on configuration downloads and mode changes, and keep known-good copies of controller programs and setpoints so a lockout can be reversed quickly. Ask your OT monitoring vendor for STRUVITE and TURNTAG detection content.</span>
+            <span class="ops-cc"><b>Action:</b> Find and remove every PLC, HMI and gateway reachable from the internet (EtherNet/IP on port 44818 in particular) at well sites, compressor and pump stations, gas plants and terminals, including those behind cellular modems and vendor gateways; put any needed remote access behind a VPN with MFA. On CompactLogix, enable CIP Security where the platform supports it, which reportedly stopped TURNTAG; elsewhere use run/program key switches or controller passwords. Alert on configuration writes, mode changes and changes to alarm timers, bypass bits and limits, and keep known-good copies of programs, setpoints and alarm settings so changes can be reversed. Ask your OT monitoring vendor for TURNTAG detection content.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Internet exposure sweep &mdash; 72 hours; controller write protection and change alerting &mdash; 14 days; restore-from-known-good drill &mdash; 30 days</span>
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet exposure sweep &mdash; 72 hours; controller write protection, CIP Security review and change alerting &mdash; 14 days; restore-from-known-good drill &mdash; 30 days</span>
             <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-struvite-turntag" data-placeholder="Assign&hellip;"></span></span>
             <button class="status-pill st-open" data-key="og-struvite-turntag">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" target="_blank" rel="noopener">Reuters via Yahoo News</a> (9 Dec 2026, Dragos disclosure); <a href="https://otecosystem.com/turntag-malware-struvite-water-utilities-plc/" target="_blank" rel="noopener">OT Ecosystem</a> (secondary; second-wave counts differ); oil and gas relevance from Dragos&rsquo; sector list, site examples are editorial assessment</span>
+          <span><a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" target="_blank" rel="noopener">The Hacker News</a> (9 Dec 2026, TURNTAG behaviour, targets and CIP Security detail); <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" target="_blank" rel="noopener">Reuters via Yahoo News</a> (9 Dec 2026, Dragos disclosure); <a href="https://otecosystem.com/turntag-malware-struvite-water-utilities-plc/" target="_blank" rel="noopener">OT Ecosystem</a> (secondary; wave counts differ between sources); site examples are editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>Activity tracked since Mar 2026; lockouts 26&ndash;31 Jul 2026; Minnesota disclosure 28 Jul 2026; Dragos disclosure 9 Dec 2026</span>
+          <span>Activity tracked since Mar 2026; waves 26&ndash;27 Jul and 28&ndash;31 Jul 2026; Dragos disclosure and THN detail 9 Dec 2026</span>
         </div>
-        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
     <!-- RADAR -->
@@ -945,26 +945,26 @@
         <a href="#story-iis-cve-2026-105519"><circle class="blip crit" cx="216.9" cy="103.4" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="216.9" y="107.6">2</text></a>
         <a href="#story-kev-f5-nemesiis"><circle class="blip crit" cx="262.9" cy="161.1" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="262.9" y="164.9">3</text></a>
         <a href="#story-fortimanager-exploited"><circle class="blip crit" cx="244.3" cy="61.3" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="244.3" y="64.6">4</text></a>
-        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="246.5" cy="233.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="246.5" y="235.8">5</text></a>
-        <a href="#story-caspian-raven-gas"><circle class="blip high" cx="279.3" cy="88.6" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="279.3" y="91.3">6</text></a>
-        <a href="#story-transnet-terminals-85"><circle class="blip high" cx="303.6" cy="125.8" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="303.6" y="128.4">7</text></a>
-        <a href="#story-peninsula-energy-lance"><circle class="blip high" cx="310.9" cy="213.1" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="310.9" y="215.4">8</text></a>
-        <a href="#story-tankers-iran-suspected"><circle class="blip high" cx="293.0" cy="253.8" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="293.0" y="256.0">9</text></a>
+        <a href="#story-tankers-iran-suspected"><circle class="blip high" cx="246.5" cy="233.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="246.5" y="235.8">5</text></a>
+        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="279.3" cy="88.6" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="279.3" y="91.3">6</text></a>
+        <a href="#story-caspian-raven-gas"><circle class="blip high" cx="303.6" cy="125.8" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="303.6" y="128.4">7</text></a>
+        <a href="#story-transnet-terminals-85"><circle class="blip high" cx="310.9" cy="213.1" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="310.9" y="215.4">8</text></a>
+        <a href="#story-peninsula-energy-lance"><circle class="blip high" cx="293.0" cy="253.8" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="293.0" y="256.0">9</text></a>
         <a href="#story-cirrus-link-ignition-mqtt"><circle class="blip crit" cx="262.9" cy="286.5" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="262.9" y="288.6">10</text></a>
         <a href="#story-codesys-vde-2026-169"><circle class="blip crit" cx="224.6" cy="304.2" r="6.2"/><text class="blip-num" style="font-size:5.9px" x="224.6" y="306.1">11</text></a>
         <a href="#story-equinor-it-attack"><circle class="blip high" cx="184.0" cy="312.0" r="5.8"/><text class="blip-num" style="font-size:5.5px" x="184.0" y="313.8">12</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-struvite-turntag"><span class="ld high"></span><b>1</b> STRUVITE&rsquo;s TURNTAG rewrites exposed PLCs</a>
+        <a href="#story-struvite-turntag"><span class="ld high"></span><b>1</b> STRUVITE&rsquo;s TURNTAG silences PLC alarms</a>
         <a href="#story-iis-cve-2026-105519"><span class="ld crit"></span><b>2</b> IIS emergency fix: exploited, in KEV</a>
         <a href="#story-kev-f5-nemesiis"><span class="ld crit"></span><b>3</b> NemesIIS surges: 2,261+ IIS hosts hit; KEV</a>
         <a href="#story-fortimanager-exploited"><span class="ld crit"></span><b>4</b> FortiManager flaw exploited in the wild</a>
-        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>5</b> CyberAv3ngers targets safety logic</a>
-        <a href="#story-caspian-raven-gas"><span class="ld high"></span><b>6</b> Caspian Raven hits gas firms via VPNs</a>
-        <a href="#story-transnet-terminals-85"><span class="ld high"></span><b>7</b> Transnet terminals at ~85%; force majeure</a>
-        <a href="#story-peninsula-energy-lance"><span class="ld high"></span><b>8</b> Lance restarts; controller logic untouched</a>
-        <a href="#story-tankers-iran-suspected"><span class="ld high"></span><b>9</b> Tanker probe points to FortiGate entry</a>
+        <a href="#story-tankers-iran-suspected"><span class="ld high"></span><b>5</b> Up to 50 ships probed; propulsion access reported</a>
+        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>6</b> CyberAv3ngers targets safety logic</a>
+        <a href="#story-caspian-raven-gas"><span class="ld high"></span><b>7</b> Caspian Raven hits gas firms via VPNs</a>
+        <a href="#story-transnet-terminals-85"><span class="ld high"></span><b>8</b> Transnet restoring Cape Town after Navis hit</a>
+        <a href="#story-peninsula-energy-lance"><span class="ld high"></span><b>9</b> Lance restarts; controller logic untouched</a>
         <a href="#story-cirrus-link-ignition-mqtt"><span class="ld crit"></span><b>10</b> Ignition MQTT modules: two CVSS 9.8</a>
         <a href="#story-codesys-vde-2026-169"><span class="ld crit"></span><b>11</b> PLC2Shell: ~40 CODESYS flaws</a>
         <a href="#story-equinor-it-attack"><span class="ld high"></span><b>12</b> Equinor hit via Azure APIM flaw</a>
@@ -983,33 +983,33 @@
     <div class="trends-strip">
       <div class="trend">
         <span class="trend-tag">Threat actors</span>
-        <b class="trend-head">Low-skill PLC tooling is now the scale problem</b>
-        <p>Dragos&rsquo; 9&nbsp;December STRUVITE report shows how far simple tooling goes: configuration changes and lockouts on more than 2,000 PLCs at over 100 US water utilities in a single week of July, then TURNTAG, an automated tool that rewrites internet-connected PLCs without exploits or credentials. Dragos lists oil and natural gas among STRUVITE&rsquo;s targets. Unit&nbsp;42&rsquo;s CyberAv3ngers research shows a separate, Iran-linked crew moving to PLC logic and safety values. Both rely on controllers left reachable from the internet, so exposure removal and change alerting beat waiting for a patch (our read; see the top story and Threat Intelligence).</p>
-        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Reuters</a>
+        <b class="trend-head">Alarm-silencing PLC tooling has oil and gas in its sights</b>
+        <p>New detail on STRUVITE&rsquo;s TURNTAG tool (The Hacker News, 9&nbsp;December) shows the aim went beyond lockouts: alarm timers stretched, bypass and shutdown bits forced, limits moved and alarm notifications disabled on internet-exposed Rockwell CompactLogix and MicroLogix PLCs. Oil and gas sites were on the target list, though no oil and gas impact has been disclosed. One practical point stands out: the tool reportedly failed against CompactLogix with CIP Security enabled. Unit&nbsp;42&rsquo;s CyberAv3ngers research shows a separate crew also going after PLC logic and safety values. Exposure removal, controller write protection and alerting on alarm-setting changes matter more than waiting for patches (our read; see the top story and Threat Intelligence).</p>
+        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Maritime</span>
+        <b class="trend-head">Suspected attacks on ships keep growing; attribution does not</b>
+        <p>US officials are now looking at suspected attacks on as many as 50 ships carrying oil, LPG, chemicals and other hazardous cargo, a Holland &amp; Knight alert said on 11&nbsp;December, with reports of OT access including a supertanker&rsquo;s propulsion system. Boardings in August found no operational disruption, and attribution is unsettled: Iran is the reported main suspect, Russia is under review, and an administration official reportedly saw no evidence of Iranian involvement. Coast Guard, MARAD and Marshall Islands advisories all point at internet-facing firewalls and network gear. For terminals and LNG berths, the ship-to-shore link is where a vessel problem becomes a facility problem (our read; see Incidents &amp; Attacks).</p>
+        <a href="https://www.hklaw.com/en/insights/publications/2026/12/suspected-cyberattacks-ships-raise-operational-commercial-risks" class="source-link" target="_blank" rel="noopener">Holland &amp; Knight</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Logistics</span>
+        <b class="trend-head">Terminal and scheduling systems are the soft underbelly</b>
+        <p>Transnet&rsquo;s container terminals restarted on 8&nbsp;December after malware hit their Navis N4 terminal operating system, but Cape Town carriers were still waiting up to three days for stack access on 11&nbsp;December, The Loadstar reported. Brazil&rsquo;s Santos port authority says it has restored more than 90% of systems after an attack that reached about 170 virtual servers. Akira claims the Port of Greater Baton Rouge, which has not commented. In the confirmed cases, equipment kept working while scheduling, gate and dispatch systems stopped. Fuel and chemical terminals run on similar systems, so a tested manual fallback for loading and custody transfer is worth more than a fast rebuild (our read; see Incidents &amp; Attacks).</p>
+        <a href="https://theloadstar.com/transnet-eyes-capetown-port-back-online-monday-as-trucker-anger-grows/" class="source-link" target="_blank" rel="noopener">The Loadstar</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Edge gear</span>
         <b class="trend-head">Perimeter and web servers remain the busiest way in</b>
-        <p>Microsoft shipped an emergency IIS fix on 10&nbsp;December for CVE-2026-105519, already exploited and in CISA&rsquo;s KEV list, two days after the .NET update for NemesIIS, which Huntress now counts on more than 3,000 hosts. Fortinet says a CVSS&nbsp;9.6 FortiManager flaw is being exploited, and Check Point&rsquo;s Caspian Raven campaign sprayed passwords at FortiGate SSL VPNs and webmail at gas, power and mining firms. No oil and gas OT compromise has been tied to any of them. These systems sit between corporate IT and control networks, so patch them first, enforce MFA and hunt for webshells and tunnels (our read; see Critical Advisories and Threat Intelligence).</p>
+        <p>Microsoft&rsquo;s emergency IIS fix for CVE-2026-105519, already exploited and in CISA&rsquo;s KEV list, followed the .NET update for NemesIIS, which Huntress counts on more than 3,000 hosts. Fortinet says a CVSS&nbsp;9.6 FortiManager flaw is being exploited, Check Point&rsquo;s Caspian Raven campaign sprayed passwords at FortiGate SSL VPNs and webmail at gas, power and mining firms, and the tanker probe points to FortiGate entry. CISA&rsquo;s KEV deadlines for the Cisco, .NET and F5 flaws passed on 12&nbsp;December. No oil and gas OT compromise is tied to any of them, but these systems sit between corporate IT and control networks, so patch them first, enforce MFA and hunt for webshells and tunnels (our read; see Critical Advisories).</p>
         <a href="https://cybersecuritynews.com/microsoft-out-of-band-iis-security-update" class="source-link" target="_blank" rel="noopener">Cybersecurity News</a>
       </div>
       <div class="trend">
-        <span class="trend-tag">Ransomware</span>
-        <b class="trend-head">IT-side attacks still cost terminals days; takedowns only slow the groups</b>
-        <p>Transnet&rsquo;s container terminals were all working again from 8&nbsp;December at about 85% capacity, four days after malware hit their terminal operating system, with backlogs still being cleared. Akira claims the Port of Greater Baton Rouge, which has not commented. On the enforcement side, German police dismantled the Chaos ransomware infrastructure and Ukraine arrested four suspects; investigators say the group earlier ran BlackSuit and Royal. In the confirmed cases downtime came from IT systems and precautionary cuts, not controller tampering, so know which loading and transfer steps keep running safely without IT (our read; see Incidents &amp; Attacks).</p>
-        <a href="https://www.sanews.gov.za/node/86262" class="source-link" target="_blank" rel="noopener">SAnews</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">AI</span>
-        <b class="trend-head">AI-assisted attacks are hitting public systems; OT is not yet named</b>
-        <p>At least 17 US states saw attacks on their unemployment systems over six days, AP reported on 10&nbsp;December; at least seven took portals offline and claimants&rsquo; email and bank details were changed. AI use appeared to be involved but is not confirmed, and no utilities were affected. A Linux root flaw now in KEV has been used in LLM-assisted attacks, the FBI has warned about autonomous frameworks such as ARTEX, and PHMSA has raised AI threats with gas and LNG operators. No OT compromise has been tied to AI. Faster attacks shrink the gap between exposure and impact, so close exposure first (our read; see Threat Intelligence).</p>
-        <a href="https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Policy</span>
-        <b class="trend-head">Governments push on reporting and recovery</b>
-        <p>The UK&rsquo;s National Cyber Action Plan bans ransom payments by critical national infrastructure and makes ransomware reporting mandatory for medium and large organisations. In the US, NSPM-19 (11&nbsp;December) gives federal agencies 30 days to inventory internet-facing IT and OT and tells regulators to offer penalty relief for prompt disclosure, building on a 7&nbsp;December memo on voluntary reporting. In Texas, a Railroad Commissioner again urged oil, gas and pipeline operators to prepare for AI-fuelled attacks. Expect more questions about how fast you report and whether you can restore without paying (our read; see Regulation &amp; Policy).</p>
-        <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Nextgov/FCW</a>
+        <span class="trend-tag">Policy &amp; AI</span>
+        <b class="trend-head">Washington turns to legacy OT and AI-speed attacks</b>
+        <p>At a 10&nbsp;December House Homeland Security subcommittee hearing, witnesses said much of today&rsquo;s OT cannot be fixed with routine vendor patches, urged secure-by-design hardware and warned that agentic AI lowers the skill needed to attack. NSPM-19 (11&nbsp;December) gives federal agencies 30 days to inventory internet-facing IT and OT. The UK&rsquo;s National Cyber Action Plan bans ransom payments by critical national infrastructure, and in Texas a Railroad Commissioner urged oil, gas and pipeline operators to prepare for AI-fuelled attacks. No new rule binds oil and gas operators yet, but documented compensating controls for unpatchable assets are becoming the expected answer (our read; see Regulation &amp; Policy).</p>
+        <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">The Washington Times</a>
       </div>
     </div>
   </div>
@@ -1018,21 +1018,21 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
-<div class="card" id="story-transnet-terminals-85" data-published="2026-12-10">
+<div class="card" id="story-transnet-terminals-85" data-published="2026-12-12">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Incident &mdash; Update 10 Dec 2026: Transnet Port Terminals (South Africa) at about 85% capacity after malware in its Navis terminal operating system (found 4 Dec 2026); force majeure (6 Dec) not yet lifted; no attribution; port logistics, oil and gas relevance is editorial assessment</span>
+          <span class="category">Incident &mdash; Update 11&ndash;12 Dec 2026: all five affected Transnet container terminals resumed 8 Dec at about 85% capacity after malware hit the Navis N4 terminal operating system (found 4 Dec 2026); Cape Town carriers waiting up to three days; Transnet aimed to bring Cape Town fully back online 14 Dec; no attribution; oil and gas relevance is editorial assessment</span>
         </div>
-        <h3>Transnet&rsquo;s port terminals are back to about 85% capacity after malware hit their terminal operating system, but force majeure stays in place</h3>
-        <p>South Africa&rsquo;s Department of Transport said on 10&nbsp;December that Transnet Port Terminals is running at about 85% capacity, six days after malware was found in its Navis terminal operating system on 4&nbsp;December. Force majeure, declared on 6&nbsp;December, had not been lifted and will end once all customer links are restored, expected within a few days. Container terminals at Durban Pier&nbsp;1, Cape Town, Ngqura and Port Elizabeth are loading and offloading, and the backlog is being cleared. Transnet says one operating system in one division was affected and no data was compromised; the entry point and root cause are still under investigation and nobody has been named. Fuel and chemical terminals depend on similar scheduling and gate systems (editorial assessment).</p>
+        <h3>Transnet works to bring Cape Town fully back online as carriers wait up to three days after the attack on its terminal operating system</h3>
+        <p>All five Transnet Port Terminals container terminals hit by the 4&nbsp;December malware attack on their Navis N4 terminal operating system resumed work on 8&nbsp;December at about 85% capacity; force majeure was declared on 6&nbsp;December. Cape Town lagged: The Loadstar reported on 11&nbsp;December that carriers were waiting up to three days for stack access and that Transnet aimed to bring the terminal fully back online on Monday 14&nbsp;December, reinstalling with an emphasis on preventing a follow-on attack. Bloomberg, via Daily Investor on 12&nbsp;December, called it the latest in a string of South African incidents, at about 16 attacks a day in November. The entry point and attacker remain undisclosed. Fuel and chemical terminals depend on similar scheduling and gate systems (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed operational disruption, recovering &mdash; <b>Confirmed vs claimed:</b> the 85% figure, the force majeure status and the working terminals are from the Department of Transport via SAnews as reported on 10&nbsp;December; the Navis malware, the single affected system and the absence of data compromise are Transnet&rsquo;s own statements; the entry point and attacker are undisclosed; no group has claimed it; no impact on fuel or liquid-bulk terminals is reported</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed operational disruption, recovering &mdash; <b>Confirmed vs claimed:</b> the 85% figure and terminal restarts are from the Department of Transport via SAnews (10&nbsp;December); the Cape Town waits and the 14&nbsp;December target are The Loadstar&rsquo;s reporting, and full Cape Town restoration had not been confirmed at the time of writing; the Navis malware and the absence of data compromise are Transnet&rsquo;s own statements; the 16-a-day figure is Bloomberg&rsquo;s count for South Africa overall; entry point and attacker undisclosed; no group has claimed it; no impact on fuel or liquid-bulk terminals is reported</span>
             <span class="ops-tag kev-off">No CVE disclosed; not KEV-related</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">Not a patch issue &mdash; terminal operating system resilience</span>
-            <span class="ops-cc"><b>Action:</b> Terminal and marine-loading operators: list which cargo, gate, berth-scheduling and custody-transfer steps depend on a terminal operating system or other IT, and write and test a manual fallback that keeps loading safe and auditable. Keep that system and its vendor connections segmented from loading-arm, tank-gauging and emergency-shutdown systems, and agree in advance how customers are told if you declare force majeure.</span>
+            <span class="ops-cc"><b>Action:</b> Terminal and marine-loading operators: list which cargo, gate, berth-scheduling and custody-transfer steps depend on a terminal operating system or other IT, and write and test a manual fallback that keeps loading safe and auditable. Keep that system and its vendor connections segmented from loading-arm, tank-gauging and emergency-shutdown systems, plan a clean rebuild that checks for persistence before reconnecting, and agree in advance how customers are told if you declare force majeure.</span>
           </div>
           <div class="ops-row ops-assign">
             <span class="ops-sla"><b>Suggested SLA:</b> IT dependency list for cargo operations &mdash; 30 days; manual-operations drill &mdash; 60 days</span>
@@ -1041,11 +1041,11 @@
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://riotimesonline.com/south-africa-ports-85-percent-cyber-attack-december-2026" target="_blank" rel="noopener">The Rio Times</a> (10 Dec 2026, citing the Department of Transport via SAnews); <a href="https://abcnews.com/Technology/wireStory/south-africas-ports-operator-races-restore-container-terminal-138727471" target="_blank" rel="noopener">AP via ABC News</a> (7 Dec 2026); oil and gas relevance is editorial assessment</span>
+          <span><a href="https://theloadstar.com/transnet-eyes-capetown-port-back-online-monday-as-trucker-anger-grows/" target="_blank" rel="noopener">The Loadstar</a> (11 Dec 2026, Cape Town delays and restart target); <a href="https://dailyinvestor.com/south-africa/169871/south-africa-hit-with-16-cyberattacks-every-single-day-in-november/" target="_blank" rel="noopener">Daily Investor</a> (12 Dec 2026, citing Bloomberg); <a href="https://riotimesonline.com/south-africa-ports-85-percent-cyber-attack-december-2026" target="_blank" rel="noopener">The Rio Times</a> (10 Dec 2026, citing the Department of Transport via SAnews); <a href="https://abcnews.com/Technology/wireStory/south-africas-ports-operator-races-restore-container-terminal-138727471" target="_blank" rel="noopener">AP via ABC News</a> (7 Dec 2026); oil and gas relevance is editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>Malware found 4 Dec 2026; force majeure declared 6 Dec 2026; about 85% capacity reported 10 Dec 2026; force majeure not lifted as of 10 Dec 2026; no claim reported</span>
+          <span>Malware found 4 Dec 2026; force majeure declared 6 Dec 2026; terminals resumed 8 Dec 2026; Cape Town full restart targeted 14 Dec 2026; no claim reported</span>
         </div>
-        <a href="https://riotimesonline.com/south-africa-ports-85-percent-cyber-attack-december-2026" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://theloadstar.com/transnet-eyes-capetown-port-back-online-monday-as-trucker-anger-grows/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-peninsula-energy-lance" data-published="2026-12-02">
@@ -1108,21 +1108,21 @@
         <a href="https://breachnews.com/ransomware/akira-claims-port-of-greater-baton-rouge/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-tankers-iran-suspected" data-published="2026-12-02">
+<div class="card" id="story-tankers-iran-suspected" data-published="2026-12-11">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Incident &mdash; Update 2 Dec 2026: investigators reportedly suspect entry through Fortinet FortiGate equipment; Coast Guard teams have helped at least four ships; an LNG carrier reported systems interference; attribution unconfirmed; no shipboard OT impact confirmed</span>
+          <span class="category">Incident &mdash; Update 11 Dec 2026: US officials investigating suspected cyberattacks on up to 50 ships carrying oil, LPG, chemicals and other hazardous cargo; reported IT and OT access including a supertanker&rsquo;s propulsion system; attribution unsettled; no operational disruption found on boarded vessels</span>
         </div>
-        <h3>Tanker cyberattack probe points to Fortinet firewalls as the entry route; an LNG carrier reports interference, but officials see no operational effect</h3>
-        <p>Investigators believe attackers reached tankers through weaknesses in Fortinet FortiGate networking equipment, TechRadar reported on 2&nbsp;December, citing the Wall Street Journal; the Coast Guard and FBI warned in September that state-backed actors were targeting these devices. Coast Guard cyber teams have helped at least four ships approaching US ports. The VL Prosperity, carrying Saudi oil, received a threatening ransom note and was inspected and cleared; the Vivit Africa, carrying US LNG to Italy, reported interference with its systems. US officials name Iran the main suspect and Russia has also been examined, but an administration official says there is no evidence Iran is responsible and called four incidents relatively minor. The &ldquo;up to 50 vessels&rdquo; figure is unconfirmed. LNG berths and export terminals sit at the shore end of these links (editorial assessment).</p>
+        <h3>US officials now probe suspected cyberattacks on up to 50 tankers and hazardous-cargo ships, with reports of access to a supertanker&rsquo;s propulsion system</h3>
+        <p>US officials are investigating suspected cyberattacks on as many as 50 ships carrying oil, LPG, chemicals and other hazardous cargo, law firm Holland &amp; Knight wrote on 11&nbsp;December. Reports describe IT and OT access, including to a supertanker&rsquo;s propulsion system, though for how long and how far is unclear, alongside ransom demands, bomb threats and warnings not to carry US-associated cargo. The Coast Guard and FBI boarded two US-bound vessels in August and found no operational disruption. Earlier reporting pointed to FortiGate firewalls as the entry route. Iran is reported as the main suspect and Russia is under review, but an administration official reportedly said there is no evidence of Iranian involvement and called four attacks minor. Loading berths are the shore end of any compromised ship (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Reported attacks, no formal attribution &mdash; <b>Confirmed vs claimed:</b> the August boardings and the absence of operational disruption, vessel instability, crew danger or environmental impact are confirmed by the Coast Guard and FBI; the FortiGate entry route, the VL Prosperity and Vivit Africa details and the Iran suspicion come from unnamed officials via the Wall Street Journal, relayed by TechRadar; an administration official says there is no evidence Iran is responsible; the &ldquo;up to 50&rdquo; scale is unconfirmed; an IMCA safety flash found key OT systems normal; no ship is reported disabled; Iran denies involvement</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Reported attacks, no formal attribution &mdash; <b>Confirmed vs claimed:</b> the August boardings and the absence of operational disruption are Coast Guard and FBI findings; the up-to-50 count, the propulsion-system access, the ransom demands and the threats are reports summarised by Holland &amp; Knight on 11&nbsp;December and are not confirmed on the record by officials; the FortiGate entry route came from unnamed officials via the Wall Street Journal, relayed by TechRadar on 2&nbsp;December; attribution is unsettled, with Iran the reported main suspect, Russia under review and an administration official reportedly seeing no evidence of Iranian involvement; Iran denies involvement; no ship is reported disabled</span>
             <span class="ops-tag kev-off">No CVE confirmed as the entry route; FortiGate devices reportedly involved &mdash; check Fortinet advisories and CISA KEV</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-no">No single patch &mdash; patch and lock down FortiGate and other vessel and terminal edge firewalls; verify ship-shore links</span>
-            <span class="ops-cc"><b>Action:</b> Terminal, LNG and tanker operators: patch every FortiGate and other internet-facing firewall or VPN at terminals and on chartered vessels, check them for unknown admin accounts and configuration changes, and require MFA for shore-to-ship remote access. List every ship-to-shore connection &mdash; loading-arm and emergency-shutdown links, custody-transfer metering, vendor remote monitoring &mdash; and confirm each is documented, segmented and monitored. Add a facility-security-plan step for a vessel that reports a ransom note or cyber anomaly before or while alongside.</span>
+            <span class="ops-tag patch-no">No single patch &mdash; patch and lock down vessel and terminal edge firewalls; verify ship-shore links</span>
+            <span class="ops-cc"><b>Action:</b> Terminal, LNG and tanker operators: read USCG Maritime Cyber Alert 02-26 (nation-state exploitation of vessel and facility firewalls), MARAD Advisory 2026-014 (foreign-made port equipment) and Marshall Islands Ship Security Advisory 08-26 (internet-facing shipboard network gear). Patch every FortiGate and other internet-facing firewall or VPN at terminals and on chartered vessels, check for unknown admin accounts and configuration changes, and require MFA for shore-to-ship remote access. List every ship-to-shore connection &mdash; loading-arm and emergency-shutdown links, custody-transfer metering, vendor remote monitoring &mdash; and confirm each is segmented and monitored. Add a berthing-procedure step for a vessel that reports a ransom note, threat or cyber anomaly.</span>
           </div>
           <div class="ops-row ops-assign">
             <span class="ops-sla"><b>Suggested SLA:</b> FortiGate and terminal edge patching and admin-account check &mdash; 72 hours; MFA on shore-to-ship access and berthing procedure &mdash; 7 days; ship-shore connection inventory &mdash; 30 days</span>
@@ -1131,11 +1131,11 @@
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://www.yahoo.com/news/us/articles/us-coast-guard-investigates-wave-010500659.html" target="_blank" rel="noopener">TechRadar, via Yahoo News</a> (2 Dec 2026, citing the Wall Street Journal); <a href="https://www.telegraph.co.uk/business/2026/11/29/shipping-firms-on-alert-as-cyber-attacks-hit-gas-tankers/" target="_blank" rel="noopener">The Telegraph</a> (29 Nov 2026); <a href="https://www.npr.org/2026/11/24/nx-s1-6052994/hack-commercial-vessels-iran" target="_blank" rel="noopener">NPR</a> (24 Nov 2026); <a href="https://www.usnews.com/news/world/articles/2026-11-23/us-eyes-iran-as-possible-culprit-in-dozens-of-new-cyberattacks-against-ships-wsj-reports" target="_blank" rel="noopener">Reuters, via US News</a> (23 Nov 2026); terminal relevance is editorial assessment</span>
+          <span><a href="https://www.hklaw.com/en/insights/publications/2026/12/suspected-cyberattacks-ships-raise-operational-commercial-risks" target="_blank" rel="noopener">Holland &amp; Knight</a> (11 Dec 2026, up-to-50 count, propulsion report, advisories and attribution status); <a href="https://www.yahoo.com/news/us/articles/us-coast-guard-investigates-wave-010500659.html" target="_blank" rel="noopener">TechRadar, via Yahoo News</a> (2 Dec 2026, citing the Wall Street Journal); <a href="https://www.telegraph.co.uk/business/2026/11/29/shipping-firms-on-alert-as-cyber-attacks-hit-gas-tankers/" target="_blank" rel="noopener">The Telegraph</a> (29 Nov 2026); <a href="https://www.npr.org/2026/11/24/nx-s1-6052994/hack-commercial-vessels-iran" target="_blank" rel="noopener">NPR</a> (24 Nov 2026); terminal relevance is editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>Boardings 21 and 24 Aug 2026; Coast Guard&ndash;FBI maritime alert on FortiGate targeting 4 Sep 2026; WSJ reports Nov 2026; Telegraph follow-up 29 Nov 2026; FortiGate entry-route and Vivit Africa report 2 Dec 2026; no formal US attribution</span>
+          <span>Boardings Aug 2026; USCG Maritime Cyber Alert 02-26 4 Sep 2026; WSJ reports Nov 2026; FortiGate entry-route report 2 Dec 2026; Holland &amp; Knight alert 11 Dec 2026; no formal US attribution</span>
         </div>
-        <a href="https://www.yahoo.com/news/us/articles/us-coast-guard-investigates-wave-010500659.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.hklaw.com/en/insights/publications/2026/12/suspected-cyberattacks-ships-raise-operational-commercial-risks" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-equinor-it-attack" data-published="2026-11-23">
@@ -1293,36 +1293,6 @@
           <span>BACS statement reported 26 Nov 2026; twelve reports recorded by 6 Dec 2026; attacks in the preceding days; victims and attribution not released</span>
         </div>
         <a href="https://www.globalbankingandfinance.com/ai-agents-used-five-cyber-attacks-switzerland-government/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-chaos-ransomware-takedown" data-published="2026-12-11">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Law enforcement &mdash; German authorities dismantle Chaos ransomware infrastructure (announced 8 Dec 2026); four suspects arrested in Ukraine; investigators link Chaos to BlackSuit and Royal; cross-sector item, oil and gas relevance is editorial assessment</span>
-        </div>
-        <h3>Police take down the Chaos ransomware operation, which investigators say is the same group that ran BlackSuit and Royal against energy and industrial firms</h3>
-        <p>German police and prosecutors announced on 8&nbsp;December that they had dismantled the online infrastructure of the Chaos ransomware operation, and Ukrainian cyber police arrested four suspected members. Investigators say the same group previously operated as BlackSuit and, before that, Royal, brands that hit manufacturing, energy and other critical infrastructure. Chaos emerged in early 2025, and some of its leak sites were already seized in April 2026. SecurityWeek reported the takedown again on 11&nbsp;December. No oil and gas victims were named in the announcement. Takedowns disrupt a group, but members often regroup under a new name, so detection for its tooling still matters (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Law-enforcement action &mdash; <b>Confirmed vs claimed:</b> the takedown and the four arrests are from German and Ukrainian authorities as reported by The Record; the link to BlackSuit and Royal is the investigators&rsquo; assessment; whether the group is fully out of action is not known</span>
-            <span class="ops-tag kev-off">No CVE &mdash; law-enforcement action</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; detection and recovery readiness</span>
-            <span class="ops-cc"><b>Action:</b> Check that EDR and network monitoring cover the published Royal, BlackSuit and Chaos techniques, including abused remote-management tools and bulk data exfiltration, and confirm offline, tested backups exist for the IT systems that production planning, scheduling and custody transfer depend on. Watch threat feeds for rebranded successors.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Detection coverage check &mdash; 30 days; backup restore test &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-chaos-ransomware-takedown" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="og-chaos-ransomware-takedown">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span><a href="https://therecord.media/germany-ransomware-blacksuit-chaos" target="_blank" rel="noopener">The Record</a> (8 Dec 2026); SecurityWeek (11 Dec 2026); cross-sector item &mdash; oil and gas relevance is editorial assessment</span>
-          <span class="dot">&bull;</span>
-          <span>Takedown announced 8 Dec 2026; reported 11 Dec 2026</span>
-        </div>
-        <a href="https://therecord.media/germany-ransomware-blacksuit-chaos" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
       </div>
@@ -1637,6 +1607,36 @@
           <span>Signed 11 Dec 2026; first deadlines late Dec 2026 to Mar 2027; end-of-life replacement by Dec 2027, subject to funding</span>
         </div>
         <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+<div class="card" id="story-house-legacy-ot-hearing" data-published="2026-12-10">
+        <div class="card-header">
+          <span class="severity sev-info">Info</span>
+          <span class="category">Policy &mdash; US House Homeland Security Subcommittee on Cybersecurity and Infrastructure Protection hearing on legacy OT (10 Dec 2026); witnesses from Dragos, the OT Cybersecurity Coalition and the Institute for Security and Technology; no bill named; no CVE</span>
+        </div>
+        <h3>House hearing told that legacy OT leaves utilities exposed and that agentic AI is lowering the skill needed to attack it</h3>
+        <p>A House Homeland Security subcommittee heard on 10&nbsp;December from Robert M. Lee (Dragos), Tatyana Bolton (OT Cybersecurity Coalition) and Nick Leiserson (Institute for Security and Technology) on outdated operational technology at power, water and other utilities. Lee warned that a cyberattack could cause physical damage, such as an explosion or knock-on effects across a regional grid. Bolton said about 70% of OT cannot be fixed with weekly vendor patches and urged secure-by-design hardware and cyber-informed engineering. Leiserson said agentic AI lowers the skill needed to attack and described legacy infrastructure as technical debt. No specific bill was named. The &ldquo;cannot patch&rdquo; framing points toward documented compensating controls as the expected answer for old field equipment (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-info"><span class="d"></span>Congressional testimony &mdash; <b>Confirmed vs claimed:</b> the witnesses and their points are as reported by The Washington Times on 10&nbsp;December; the 70% figure is a witness estimate, not an official statistic; no legislation or regulatory action has followed; oil and gas was not singled out in the reporting</span>
+            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch applies &mdash; legacy-asset planning</span>
+            <span class="ops-cc"><b>Action:</b> List the controllers, HMIs, safety systems and RTUs at production, pipeline and terminal sites that cannot be patched on a routine cycle, and record the compensating controls for each: segmentation, no internet exposure, controller write protection and monitoring. Where equipment is due for replacement, add secure-by-design and cyber-informed engineering requirements, such as authenticated protocols and manual safety backstops, to procurement specifications.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Unpatchable-asset list with compensating controls &mdash; 30 days; procurement requirement update &mdash; 90 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-house-legacy-ot-hearing" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="og-house-legacy-ot-hearing">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span><a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" target="_blank" rel="noopener">The Washington Times</a> (10 Dec 2026); oil and gas relevance is editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>Hearing 10 Dec 2026; no bill named</span>
+        </div>
+        <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-texas-rrc-ai-warning" data-published="2026-12-03">

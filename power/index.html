@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Sunday, 13 Dec 2026, 9:05 AM ET</span>
+        <span>Generated Monday, 14 Dec 2026, 3:06 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Power Generation &amp; Transmission</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:65.0%"></span></div>
-      <div class="tl-why"><b>Why 6.5 (Medium):</b> One confirmed power-sector OT disruption (Huatacondo) holds upper Medium; no second power operator has confirmed OT impact.<br><b>Top threat:</b> STRUVITE&rsquo;s TURNTAG, which rewrites settings on internet-exposed PLCs without exploits; electric utilities are in its targeting.<br><b>Confirmed OT attack:</b> Huatacondo, Chile (offline since 27&nbsp;Aug); Lance, Wyoming (contained, phased restart).<br><b>Also watching:</b> exploited IIS and FortiManager flaws; Cirrus Link Ignition 9.8 flaws; Caspian Raven energy espionage; UKAEA IT incident (contained); NSPM-19 exposure deadlines.<br><b>What would raise it:</b> Confirmed OT disruption at more than one power operator, or TURNTAG-style activity confirmed in grid control systems.</div>
+      <div class="tl-why"><b>Why 6.5 (Medium):</b> One confirmed power-sector OT disruption (Huatacondo) holds upper Medium; no second power operator has confirmed OT impact.<br><b>Top threat:</b> STRUVITE&rsquo;s TURNTAG, which silences alarms and moves limits on exposed Rockwell PLCs; electric utilities are in its targeting.<br><b>Confirmed OT attack:</b> Huatacondo, Chile (offline since 27&nbsp;Aug); Lance, Wyoming (contained, phased restart).<br><b>Also watching:</b> exploited IIS and FortiManager flaws; Cirrus Link Ignition 9.8 flaws; Caspian Raven energy espionage; Origin 1Bill intrusion (IT-side).<br><b>What would raise it:</b> Confirmed OT disruption at more than one power operator, or TURNTAG-style activity confirmed in grid control systems.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -890,16 +890,16 @@
 
     <div class="top-story" id="story-turntag-struvite" data-published="2026-12-11">
         <span class="top-story-pill">Top Story</span>
-        <h2>Dragos names STRUVITE and TURNTAG, a simple tool that locked operators out of 2,000+ PLCs this summer; the group also targets electric utilities</h2>
-        <p>Dragos disclosed on 9&nbsp;December a new group it calls STRUVITE and its malware TURNTAG, the tenth known ICS-specific malware by Dragos&rsquo; count. TURNTAG is an automated, low-sophistication tool that needs no exploits or stolen credentials; an 11&nbsp;December briefing describes it reading and writing Rockwell controller tags through native CIP functions. Between 26 and 31&nbsp;July the group altered configurations and locked operators out of more than 2,000 PLCs at more than 100 US water utilities, and NPR reports the water hacks were more widespread than first thought. Its targeting also covers electric and oil and gas organisations in more than two dozen countries, mostly in the US. Dragos says it is distinct from CyberAv3ngers and has not tied it to any country. No power-sector disruption is reported. Any internet-reachable generation or substation controller is in scope (editorial assessment).</p>
+        <h2>Dragos&rsquo; TURNTAG silenced alarms and rewrote limits on 2,000+ exposed Rockwell PLCs; CIP Security blunted it, and electric utilities are also targeted</h2>
+        <p>Dragos disclosed on 9&nbsp;December a new group, STRUVITE, and its malware TURNTAG, the tenth known ICS-specific malware by Dragos&rsquo; count. TURNTAG is a small Python tool that reads and writes Rockwell controller values through native CIP functions, with no exploit or stolen credentials. Follow-up reporting says it aimed to silence alarms and push equipment toward operating limits: alarm timers extended, bypass and shutdown bits forced, limits moved out of range, alarm notifications disabled. Between 26 and 31&nbsp;July it altered about 1,800 MicroLogix and 300 CompactLogix PLCs, locking out operators at more than 100 US water utilities, and it reportedly failed against CompactLogix units with CIP Security enabled. Dragos says the group also targets electric organisations; no power-sector disruption is reported and no nation is named. Any internet-reachable generation or substation controller is in scope (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption in water; electric sector targeted &mdash; <b>Confirmed vs claimed:</b> the group name, TURNTAG, the July lockouts of more than 2,000 PLCs at more than 100 utilities and the sector and country scope come from Dragos as reported by Reuters (9&nbsp;Dec) and SecurityWeek (10&nbsp;Dec); counts for a second wave said to rewrite pump, valve and alarm settings on more than 300 exposed Rockwell PLCs come from secondary reporting and conflict between sources; Dragos does not attribute STRUVITE to any nation, and press reports of Iranian involvement or AI-written code are claims, not Dragos findings; the native-CIP detail comes from an 11&nbsp;Dec CSA briefing summarising the research; no impact on electric utilities is reported</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption in water; electric sector targeted &mdash; <b>Confirmed vs claimed:</b> the group name, TURNTAG, the July lockouts at more than 100 utilities and the sector and country scope come from Dragos as reported by Reuters (9&nbsp;Dec) and SecurityWeek (10&nbsp;Dec); the alarm-silencing behaviour, the wave counts (about 1,800 MicroLogix, 300 CompactLogix) and the CIP Security failure come from The Hacker News (9&nbsp;Dec) summarising Dragos; The Hacker News reports an overlap with the CyberAv3ngers/BAUXITE persona while other reports say Dragos called STRUVITE distinct, so sources differ; Dragos names no nation and suspects LLM-written configurations only with low confidence; no impact on electric utilities is reported</span>
             <span class="ops-tag kev-off">No CVE &mdash; TURNTAG needs no exploit; not a CISA KEV item</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">No patch &mdash; remove internet exposure and lock controller settings</span>
-            <span class="ops-cc"><b>Action:</b> Find every PLC, RTU and inverter or battery controller at generation, substation and renewable sites that answers from the internet (run your own external scan and check Shodan/Censys) and take it off, or put it behind a VPN with MFA. Lock configuration changes with keyswitch run mode or controller passwords, keep offline copies of logic and setpoints, and alert on any program or configuration download. Ask your OT monitoring vendor for TURNTAG and STRUVITE detections.</span>
+            <span class="ops-cc"><b>Action:</b> Find every PLC, RTU and inverter or battery controller at generation, substation and renewable sites that answers from the internet (run your own external scan and check Shodan/Censys) and take it off, or put it behind a VPN with MFA. Enable CIP Security on Rockwell controllers that support it, lock configuration changes with keyswitch run mode or controller passwords, keep offline copies of logic and setpoints, and alert on any change to alarm timers, bypass bits or limits.</span>
           </div>
           <div class="ops-row ops-assign">
             <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposure sweep of controllers &mdash; 7 days; configuration-change alerting and offline logic backups &mdash; 30 days</span>
@@ -908,7 +908,7 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>Industrial Cyber (11 Dec 2026); CSA CISO briefing (11 Dec 2026); NPR via OPB (9 Dec 2026); SecurityWeek (10 Dec 2026); Reuters via Yahoo News (9 Dec 2026, citing Dragos); OT Ecosystem (secondary, Dec 2026)</span>
+          <span>The Hacker News (9 Dec 2026); Industrial Cyber (11 Dec 2026); CSA CISO briefing (11 Dec 2026); NPR via OPB (9 Dec 2026); SecurityWeek (10 Dec 2026); Reuters via Yahoo News (9 Dec 2026, citing Dragos)</span>
           <span class="dot">&bull;</span>
           <span>Updated 11 Dec 2026 (follow-up coverage); Dragos disclosure 9 Dec 2026; campaign 26&ndash;31 Jul 2026; group tracked since Mar 2026</span>
         </div>
@@ -947,25 +947,23 @@
         <a href="#story-cirrus-link-ignition-icsa-26-344-01"><circle class="blip crit" cx="137.5" cy="253.6" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="137.5" y="256.9">4</text></a>
         <a href="#story-siemens-dec-patch-day"><circle class="blip crit" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">5</text></a>
         <a href="#story-codesys-vde-2026-169"><circle class="blip crit" cx="254.8" cy="67.6" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="254.8" y="70.3">6</text></a>
-        <a href="#story-php2shell-grid-control"><circle class="blip crit" cx="291.0" cy="103.2" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="291.0" y="105.8">7</text></a>
-        <a href="#story-iis-cve-2026-105519"><circle class="blip high" cx="311.5" cy="149.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="311.5" y="152.1">8</text></a>
-        <a href="#story-kev-f5-dotnet"><circle class="blip high" cx="313.5" cy="200.3" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="313.5" y="202.7">9</text></a>
-        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="296.5" cy="248.2" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="296.5" y="250.4">10</text></a>
-        <a href="#story-peninsula-energy-lance"><circle class="blip high" cx="263.1" cy="286.4" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="263.1" y="288.4">11</text></a>
+        <a href="#story-iis-cve-2026-105519"><circle class="blip high" cx="291.0" cy="103.2" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="291.0" y="105.8">7</text></a>
+        <a href="#story-kev-f5-dotnet"><circle class="blip high" cx="311.5" cy="149.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="311.5" y="152.1">8</text></a>
+        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="313.5" cy="200.3" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="313.5" y="202.7">9</text></a>
+        <a href="#story-peninsula-energy-lance"><circle class="blip high" cx="296.5" cy="248.2" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="296.5" y="250.4">10</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-turntag-struvite"><span class="ld crit"></span><b>1</b> Dragos: TURNTAG locked 2,000+ PLCs; electric targeted</a>
+        <a href="#story-turntag-struvite"><span class="ld crit"></span><b>1</b> TURNTAG silenced alarms on 2,000+ PLCs; power targeted</a>
         <a href="#story-huatacondo-chile-solar"><span class="ld crit"></span><b>2</b> Chile solar-and-battery plant still offline</a>
         <a href="#story-fortimanager-cve-2026-147577"><span class="ld crit"></span><b>3</b> FortiManager CVSS 9.6 flaw exploited</a>
         <a href="#story-cirrus-link-ignition-icsa-26-344-01"><span class="ld crit"></span><b>4</b> Cirrus Link Ignition modules: two CVSS 9.8 flaws</a>
         <a href="#story-siemens-dec-patch-day"><span class="ld crit"></span><b>5</b> SICAM FCM 9.8 unfixed; SENTRON, PowerLogic</a>
         <a href="#story-codesys-vde-2026-169"><span class="ld crit"></span><b>6</b> PLC2Shell: ~40 CODESYS flaws, 9.8 runtime bug</a>
-        <a href="#story-php2shell-grid-control"><span class="ld crit"></span><b>7</b> PHP2Shell: Siemens metering gateways added</a>
-        <a href="#story-iis-cve-2026-105519"><span class="ld high"></span><b>8</b> IIS access-bypass flaw exploited; in KEV</a>
-        <a href="#story-kev-f5-dotnet"><span class="ld high"></span><b>9</b> NemesIIS exploitation passes 3,000 hosts</a>
-        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>10</b> CyberAv3ngers now tampering with safety logic</a>
-        <a href="#story-peninsula-energy-lance"><span class="ld high"></span><b>11</b> Lance uranium: contained, phased restart</a>
+        <a href="#story-iis-cve-2026-105519"><span class="ld high"></span><b>7</b> IIS access-bypass flaw exploited; in KEV</a>
+        <a href="#story-kev-f5-dotnet"><span class="ld high"></span><b>8</b> NemesIIS exploitation passes 3,000 hosts</a>
+        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>9</b> CyberAv3ngers now tampering with safety logic</a>
+        <a href="#story-peninsula-energy-lance"><span class="ld high"></span><b>10</b> Lance uranium: contained, phased restart</a>
       </div>
     </div>
 
@@ -978,20 +976,20 @@
     <div class="trends-strip">
 <div class="trend">
         <span class="trend-tag">Exposed Controllers</span>
-        <b class="trend-head">A low-skill tool rewrites exposed PLCs through their own protocol, and its makers also target electric utilities</b>
-        <p>Follow-up coverage of Dragos&rsquo; STRUVITE disclosure on 11&nbsp;December adds that TURNTAG reads and writes Rockwell controller tags through native CIP functions, so it needs no exploit or credentials, only an internet-reachable PLC. It locked operators out of more than 2,000 controllers at more than 100 US water utilities in July, and Dragos says the group also targets electric utilities. Unit&nbsp;42 separately reports Iran-linked CyberAv3ngers tampering with PLC safety logic, and CISA&rsquo;s 10&nbsp;December Cirrus Link advisory shows how an Ignition MQTT module with an empty database password exposes SCADA servers to anyone who can reach the port (see Top Story, Threat Intelligence &amp; Research and Critical Advisories). Exposure, not zero-days, is the common thread. Closing internet-facing engineering ports remains the first job (editorial assessment).</p>
-        <a href="https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
+        <b class="trend-head">TURNTAG shows what a low-skill tool does to exposed PLCs: silenced alarms and moved limits</b>
+        <p>New detail on Dragos&rsquo; TURNTAG shows what it did to exposed Rockwell PLCs: it extended alarm and fault timers, forced bypass and shutdown bits, moved limits out of range and disabled alarm notifications, all through the controller&rsquo;s own CIP functions with no exploit. It reportedly failed against CompactLogix units with CIP Security enabled. Dragos says the group also targets electric utilities, Forescout counted 4,407 devices exposing EtherNet/IP port 44818 in August, and CISA&rsquo;s Cirrus Link advisory shows Ignition SCADA servers exposed by an empty database password (see Top Story and Critical Advisories). Exposure, not zero-days, is the common thread; controller-level authentication is now a proven control (editorial assessment).</p>
+        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">The Hacker News</a>
       </div>
 <div class="trend">
         <span class="trend-tag">Incidents &amp; Recovery</span>
-        <b class="trend-head">No new grid-control incident; the latest power-company breaches stayed on the IT side</b>
-        <p>No new confirmed OT incident at a power operator was reported to 12&nbsp;December; Chile&rsquo;s Huatacondo plant remains the one confirmed power-sector OT disruption on this page, and Peninsula Energy is restarting its Wyoming uranium site in phases. LADWP&rsquo;s customer portal is still offline after attempted malicious activity, NRG Energy told the SEC an intruder took customer data, and LG Energy Solution has all 15 battery plants back. Outside power, Transnet says all its container terminals resumed on 8&nbsp;December at about 85% capacity after malware hit their terminal operating system, and the UK Atomic Energy Authority contained an IT incident on 12&nbsp;December with its sites reported safe. In each case business systems, not controllers, took the damage (see Incidents &amp; Attacks). Test a 48-hour manual-operations scenario before you need one (editorial assessment).</p>
-        <a href="https://breachnews.com/breaches/nrg-energy-customer-data-breach/" class="source-link" target="_blank" rel="noopener">Breach News</a>
+        <b class="trend-head">No new grid-control incident; the latest energy-company breaches stayed on the IT side</b>
+        <p>No new confirmed OT incident at a power operator was reported to 14&nbsp;December; Chile&rsquo;s Huatacondo plant remains the one confirmed power-sector OT disruption on this page, and Peninsula Energy is restarting its Wyoming uranium site in phases. The newest energy-company incidents hit business systems: Origin Energy took its 1Bill billing subsidiary offline after an intrusion, LADWP&rsquo;s customer portal is still offline, NRG Energy reported stolen customer data, and the UK Atomic Energy Authority contained an IT incident on 12&nbsp;December (see Incidents &amp; Attacks). Outside power, Transnet&rsquo;s port terminals are still working around an attack on their terminal operating system. Test a 48-hour manual-operations scenario before you need one (editorial assessment).</p>
+        <a href="https://cyberpress.org/origin-energy-1bill-cyberattack" class="source-link" target="_blank" rel="noopener">Cyber Press</a>
       </div>
 <div class="trend">
         <span class="trend-tag">AI-Speed Attacks</span>
         <b class="trend-head">AI tools are speeding up attacks on critical infrastructure, though control systems have not been hit</b>
-        <p>Australia&rsquo;s CI-ISAC raised its threat level from Guarded to Elevated on 11&nbsp;December, citing a sharp rise in confirmed incidents since mid-November, AI tools such as ARTEX and social engineering, and it lists Peninsula Energy&rsquo;s uranium-site OT incident among them. The FBI warned on 5&nbsp;December that autonomous frameworks, mostly ARTEX, have been used against critical infrastructure, CISA has added a Linux kernel root flaw targeted in LLM-assisted attacks to KEV, and Switzerland counts 12 AI-agent attack reports, with electricity providers among the first confirmed targets (see Incidents &amp; Attacks and Critical Advisories). None describes AI driving a control-system compromise; the gain is speed against old weaknesses. Default passwords, unpatched edge devices and vendor portals now need weekly review, not yearly (editorial assessment).</p>
+        <p>Australia&rsquo;s CI-ISAC raised its threat level to Elevated on 11&nbsp;December, citing more confirmed incidents, AI tools such as ARTEX and social engineering, and listing Peninsula Energy&rsquo;s uranium-site OT incident. The FBI warned on 5&nbsp;December that autonomous frameworks, mostly ARTEX, have been used against critical infrastructure; Switzerland counts 12 AI-agent attack reports, with electricity providers among the first targets; and a witness at a 10&nbsp;December House hearing said agentic AI lowers the skill bar (see Incidents &amp; Attacks and Regulation &amp; Policy). Dragos suspects, with low confidence, that an LLM helped produce TURNTAG&rsquo;s target values. None describes AI driving a control-system compromise; the gain is speed against old weaknesses (editorial assessment).</p>
         <a href="https://industrialcyber.co/critical-infrastructure/ci-isac-warns-of-escalating-cyberattacks-on-australian-critical-infrastructure-as-ai-tools-boost-breaches-ransomware-threats/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
       </div>
 <div class="trend">
@@ -1002,9 +1000,9 @@
       </div>
 <div class="trend">
         <span class="trend-tag">Policy &amp; Workforce</span>
-        <b class="trend-head">Washington orders federal agencies to inventory internet-facing IT and OT; the UK bans ransom payments</b>
-        <p>NSPM-19, signed 11&nbsp;December, gives US federal civilian agencies 30&nbsp;days to inventory internet-facing IT and OT, 90&nbsp;days to assess the risk and 12&nbsp;months to remove end-of-life systems, subject to funding, and asks regulators to offer civil-penalty relief for prompt disclosure; it follows a 7&nbsp;December memo encouraging voluntary reporting. The UK&rsquo;s National Cyber Action Plan sets a ransom-payment ban for critical infrastructure including power stations, and the Security Minister said Iranian state actors &ldquo;highly likely&rdquo; carried out a July attack on industrial devices. IST&rsquo;s Fragile Foundations report calls many operators &ldquo;target-rich, cyber-poor&rdquo; (see Regulation &amp; Policy). EU ambassadors also approved sanctions on Iranian hacking groups on 9&nbsp;December. A 30-day exposure inventory is worth doing whether or not a rule requires it (editorial assessment).</p>
-        <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Nextgov/FCW</a>
+        <b class="trend-head">Washington orders an IT/OT exposure inventory and hears legacy-OT warnings; the UK bans ransom payments</b>
+        <p>NSPM-19, signed 11&nbsp;December, gives US federal civilian agencies 30&nbsp;days to inventory internet-facing IT and OT, 90&nbsp;days to assess the risk and 12&nbsp;months to remove end-of-life systems, subject to funding. At a 10&nbsp;December House Homeland Security hearing, Dragos&rsquo; Robert M. Lee warned that attacks on legacy OT could cause physical damage, including knock-on effects across a regional grid, and the OT Cybersecurity Coalition said about 70% of OT cannot be fixed with weekly patches. The UK&rsquo;s National Cyber Action Plan bans ransom payments by critical infrastructure including power stations (see Regulation &amp; Policy). A 30-day exposure inventory is worth doing whether or not a rule requires it (editorial assessment).</p>
+        <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">The Washington Times</a>
       </div>
 
     </div>
@@ -1133,6 +1131,36 @@
           <span>Updated 10 Dec 2026; attack detected 6 Dec 2026; 14 plants restarted by 8 Dec, the 15th on 9 Dec 2026; formal police investigation reported 9 Dec 2026</span>
         </div>
         <a href="https://securityboulevard.com/2026/12/daily-ot-security-news-december-10-2026/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
+      <div class="card" id="story-origin-energy-1bill" data-published="2026-12-14">
+        <div class="card-header">
+          <span class="severity sev-medium">Medium</span>
+          <span class="category">Incident &mdash; Origin Energy (Australia): intrusion at wholly owned 1Bill bill-management and utility-connection subsidiary, disclosed 14 Dec 2026; 1Bill app and systems offline; ACSC notified; data loss, vector and actor not established; IT-side retail incident, no OT impact reported; secondary-source reporting</span>
+        </div>
+        <h3>Origin Energy takes its 1Bill billing subsidiary offline after an intrusion; no effect on its own systems or generation is reported</h3>
+        <p>Australian energy retailer and generator Origin Energy has disclosed an intrusion at 1Bill, its wholly owned household bill-management and utility-connection subsidiary, according to a 14&nbsp;December Cyber Press report citing Cybersecurity News. Origin says it found the intrusion through its own security testing, took the 1Bill app and underlying systems offline and notified the Australian Cyber Security Centre, and that it has no current evidence of a specific threat to its own systems. Whether data was taken, how the attacker got in and who was behind it have not been established. The incident is separate from Origin&rsquo;s July 2026 breach affecting about 900,000 customers, and no technical link has been reported. No generation or OT impact is reported. Subsidiaries and acquired app platforms are a common side door into utility groups (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-none"><span class="d"></span>Intrusion confirmed by the company, systems taken offline &mdash; <b>Confirmed vs claimed:</b> the intrusion, the shutdown of 1Bill systems, the ACSC notification and the &ldquo;no current evidence&rdquo; statement are Origin&rsquo;s disclosure as reported by Cyber Press (secondary outlet); no ASX filing was located; data exfiltration, entry route and attacker are not established; no operational impact is reported</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; not linked to a CISA KEV entry</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; subsidiary and third-party segmentation</span>
+            <span class="ops-cc"><b>Action:</b> List subsidiaries, acquired platforms and billing partners that hold accounts, VPN access or data feeds into your corporate or OT networks; confirm none share identity stores or credentials with plant or SCADA systems; review their access logs; and warn customers about phishing that often follows a retail breach.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Subsidiary and partner access review &mdash; 30 days; customer phishing warning &mdash; 7 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="pd-origin-energy-1bill" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="pd-origin-energy-1bill">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Cyber Press (14 Dec 2026, citing Cybersecurity News; secondary reporting of Origin disclosure)</span>
+          <span class="dot">&bull;</span>
+          <span>Disclosed 14 Dec 2026; investigation ongoing</span>
+        </div>
+        <a href="https://cyberpress.org/origin-energy-1bill-cyberattack" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
       <div class="card" id="story-nrg-energy-8k" data-published="2026-12-04">
@@ -1417,36 +1445,6 @@
         </div>
         <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-
-      <div class="card" id="story-php2shell-grid-control" data-published="2026-11-18">
-        <div class="card-header">
-          <span class="severity sev-critical">Critical</span>
-          <span class="category">Advisory &mdash; Exploited PHP flaws CVE-2026-109618 and CVE-2026-109619 (CISA KEV) in Siemens grid-control, metering and energy products; SSA-166980 V1.5, 18 Nov 2026; ABB and Schneider Electric OT products also listed</span>
-        </div>
-        <h3>Siemens adds WTV676 and WTV776 metering gateways to its PHP2Shell advisory, while parts of Spectrum Power still have no fix</h3>
-        <p>Siemens revised SSA-166980 on 16 and 18&nbsp;November to add its WTV676 and WTV776 metering gateways to the products affected by PHP2Shell (CVE-2026-109618 and CVE-2026-109619, both in CISA KEV); WTV676-HB6035 is fixed in firmware FW6.9.22-3.4, while WTV776-HB6035 has no fix. Grid-control parts also remain unfixed: Spectrum Power&nbsp;4 with Nagios or Zabbix, Web Office Portal V3.0 to V3.2, HISViews V1.0, AMIS TS and two blueplanet 360 NX3 M6 models; Energy Engage V2.0SP9 will get no fix. Spectrum Power&nbsp;3, 7 and TG and Energy Engage V3.1SP1 take PHP updates. ABB lists Netcontrol RTUs and ASPECT gateways, Schneider a Foxboro DCS server. No vendor product is reported exploited, but the same flaws have rooted PAN-OS and Check Point gateways (see Incidents &amp; Attacks), so an exposed web front end next to grid control is a real foothold (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Exploited (PHP) &mdash; <b>Confirmed vs claimed:</b> both flaws are in KEV and were used against PAN-OS and Check Point gateways; the affected-product lists are Siemens&rsquo;, ABB&rsquo;s and Schneider&rsquo;s own advisories; no exploitation of any Siemens, ABB or Schneider product is reported</span>
-            <span class="ops-tag kev-on">In CISA KEV &mdash; CVE-2026-109618 and -109619 added 26 Oct 2026 (federal deadline 29 Oct, passed)</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-no">Partly patched &mdash; WTV676-HB6035 FW6.9.22-3.4; Spectrum Power 3 and 7 via Red Hat PHP patches; Spectrum Power TG PHP 8.5.12; Energy Engage V3.1SP1 PHP 8.1.34 release 6. No fix: WTV776-HB6035, Spectrum Power 4 components, AMIS TS, blueplanet 360; none planned for Energy Engage V2.0SP9</span>
-            <span class="ops-cc"><b>Action:</b> Update WTV676 gateways to FW6.9.22-3.4 and apply the Red Hat or PHP updates Siemens lists for Spectrum Power 3, 7 and TG and Energy Engage V3.1SP1. For WTV776 and the unfixed Spectrum Power 4, AMIS TS and blueplanet components, allow their web interfaces only from named control-centre or metering hosts, never from corporate networks or the internet, and watch their web logs. Re-check SSA-166980 each week: it has changed five times since 26 October.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Access restriction for unfixed products &mdash; 72 hours; WTV676 firmware and PHP or Red Hat updates &mdash; 7 days (KEV deadline passed)</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="pd-php2shell-grid-control" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="pd-php2shell-grid-control">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Siemens ProductCERT SSA-166980 V1.5 (18 Nov 2026; V1.4 16 Nov, V1.2 29 Oct) (primary); CISA KEV (26 Oct 2026); ABB and Schneider Electric advisories (29&ndash;30 Oct 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>First published 26 Oct 2026; metering gateways added 16 Nov 2026; WTV676 fix 18 Nov 2026</span>
-        </div>
-        <a href="https://cert-portal.siemens.com/productcert/html/ssa-166980.html" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 <div class="card" id="story-siemens-dec-patch-day" data-published="2026-12-09">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
@@ -1635,34 +1633,34 @@
         <a href="https://industrialcyber.co/regulation-standards-and-compliance/uk-unveils-national-cyber-action-plan-to-counter-state-backed-cyberattacks-ransomware-and-emerging-ai-enabled-threats/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-      <div class="card" id="story-ist-fragile-foundations" data-published="2026-12-10">
+      <div class="card" id="story-house-legacy-ot-hearing" data-published="2026-12-10">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; Institute for Security and Technology &ldquo;Fragile Foundations&rdquo; report (released 9&ndash;10 Dec 2026; 100-day sprint, 90+ experts, 33 recommendations); recommendations only, not law; no CVE</span>
+          <span class="category">Policy &mdash; US House Homeland Security Subcommittee on Cybersecurity and Infrastructure Protection hearing on legacy OT (10 Dec 2026); testimony only, no bill named; no CVE</span>
         </div>
-        <h3>IST&rsquo;s Fragile Foundations report proposes &ldquo;Life Safety Critical Functions&rdquo; and calls many utilities target-rich, cyber-poor</h3>
-        <p>The Institute for Security and Technology released its Fragile Foundations report on 9&ndash;10&nbsp;December after a 100-day sprint with more than 90 experts. Its 33 recommendations centre on &ldquo;Life Safety Critical Functions&rdquo;, services whose loss within 48 hours could contribute to mass loss of life, and it describes many operators as &ldquo;target-rich, cyber-poor&rdquo;. It proposes a &ldquo;Systemically Important Products&rdquo; category, asks Congress to empower EPA to set a water-sector cyber duty of care and fund regional assistance, assesses an isolated &ldquo;OT Overlay Network&rdquo;, and finds that traditional mitigations beat novel ideas such as hacking back. These are recommendations, not law. Electric power is a life-safety function for hospitals, water and communications, and small utilities and co-ops fit the target-rich, cyber-poor profile (editorial assessment).</p>
+        <h3>House hearing on legacy OT hears that outdated grid and utility controls could suffer physical damage, and that most OT cannot be patched weekly</h3>
+        <p>The House Homeland Security Subcommittee on Cybersecurity and Infrastructure Protection held a hearing on 10&nbsp;December on legacy operational technology in critical infrastructure. Witnesses were Dragos CEO Robert M. Lee, Tatyana Bolton of the OT Cybersecurity Coalition and Nick Leiserson of the Institute for Security and Technology. Lee warned that an attack on outdated OT could cause physical damage, such as an explosion or knock-on effects across a regional grid. Bolton said about 70% of OT cannot be fixed with weekly vendor patches and urged secure-by-design hardware and cyber-informed engineering. Leiserson said agentic AI lowers the skill needed to attack and described legacy infrastructure as technical debt. No bill was named. Testimony is not policy, but it signals where oversight questions to utilities may go (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Think-tank recommendations &mdash; <b>Confirmed vs claimed:</b> the sprint, participant count, 33 recommendations and the named concepts are from IST&rsquo;s own release and a Security Boulevard summary (10&nbsp;Dec); nothing is adopted policy; how any recommendation would apply to electric utilities is editorial assessment</span>
+            <span class="ops-tag ex-info"><span class="d"></span>Congressional testimony &mdash; <b>Confirmed vs claimed:</b> the hearing date, subcommittee, witnesses and their points are as reported by The Washington Times (10&nbsp;Dec); the 70% figure and the physical-damage scenario are witness statements, not findings; no legislation or regulatory action has followed</span>
             <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">No patch applies &mdash; planning and prioritisation</span>
-            <span class="ops-cc"><b>Action:</b> Use the &ldquo;Life Safety Critical Functions&rdquo; test on your own system: list the generation, transmission and distribution functions whose loss within 48 hours would put lives at risk (hospitals, water pumping, emergency services), confirm they can run manually, and put basic mitigations (MFA, exposure removal, offline backups) on those first.</span>
+            <span class="ops-cc"><b>Action:</b> List generation, substation and control-centre assets that cannot take routine patches; record the compensating controls for each (segmentation, allow-listing, monitoring, manual fallback); and use cyber-informed engineering reviews so protection schemes can limit physical damage if a controller is misused.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Life-safety function list &mdash; 60 days; manual-operation check for those functions &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="pd-ist-fragile-foundations" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="pd-ist-fragile-foundations">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Unpatchable-asset list with compensating controls &mdash; 60 days; first cyber-informed engineering review &mdash; 90 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="pd-house-legacy-ot-hearing" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="pd-house-legacy-ot-hearing">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Institute for Security and Technology (9&ndash;10 Dec 2026); Security Boulevard daily OT security news (10 Dec 2026)</span>
+          <span>The Washington Times (10 Dec 2026)</span>
           <span class="dot">&bull;</span>
-          <span>Released 9&ndash;10 Dec 2026</span>
+          <span>Hearing held 10 Dec 2026</span>
         </div>
-        <a href="https://securityandtechnology.org/fragile-foundations-sprint/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 
