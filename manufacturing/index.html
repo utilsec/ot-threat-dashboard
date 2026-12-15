@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Monday, 14 Dec 2026, 3:06 AM ET</span>
+        <span>Generated Tuesday, 15 Dec 2026, 3:05 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Manufacturing</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:58.0%"></span></div>
-      <div class="tl-why"><b>Why 5.8 (Medium):</b> LG Energy Solution, AGCO and Osaki halted plants and Suntory stopped shipping, but each began in IT with no confirmed control-system tampering, so the level drops below upper Medium.<br><b>Top threat:</b> Intrusions that idle plants or dispatch through IT and network isolation.<br><b>Confirmed OT attack:</b> None in manufacturing; TURNTAG altered PLCs in water and also targeted manufacturing sites.<br><b>Also watching:</b> exploited IIS and FortiManager flaws; Ignition MQTT 9.8 flaws; CODESYS fixes pending.<br><b>What would raise it:</b> Confirmed tampering with factory PLCs, a TURNTAG-style hit on a manufacturer, or new halts at several manufacturers.</div>
+      <div class="tl-why"><b>Why 5.8 (Medium):</b> LG Energy Solution, AGCO and Osaki halted plants and Atlas Copco has an incident under way, but each began in IT with no confirmed control-system tampering at a manufacturer.<br><b>Top threat:</b> Intrusions that idle plants or cut supplier services through IT and network isolation.<br><b>Confirmed OT attack:</b> None in manufacturing; the EU confirmed Iran&rsquo;s Shahid Kaveh sabotaged refrigeration and hydro controllers in October.<br><b>Also watching:</b> NemesIIS ransomware use; exploited FortiManager flaw; TURNTAG; Ignition MQTT 9.8 flaws.<br><b>What would raise it:</b> Confirmed tampering with factory PLCs, Atlas Copco impact on customer equipment, or new halts at several manufacturers.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -888,31 +888,31 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-lg-energy-solution-mf" data-published="2026-12-10">
+    <div class="top-story" id="story-atlas-copco-incident-mfg" data-published="2026-12-14">
         <span class="top-story-pill">Top Story</span>
-        <h2>LG Energy Solution has all 15 battery plants running again as Korean police open a formal investigation into the cyberattack</h2>
-        <p>EV and energy-storage battery maker LG Energy Solution detected suspicious activity at its Ochang site early on 6&nbsp;December and halted all 15 of its plants in Korea, the US, Canada, China and Poland as a precaution. Fourteen were running again by the evening of 8&nbsp;December and the last, in China, restarted on 9&nbsp;December. Korea&rsquo;s police Cyber Terror Investigation Unit has opened a formal investigation. The company says there was no direct damage, no theft of technology or information and no loss of control over its plants; its filing values the suspended production at 7.66&nbsp;trillion won of sales. Ransomware is suspected in reports but not confirmed, and the entry point, and whether OT was reached, are unknown. Cutting the network, not the malware, is what stopped the lines (editorial assessment).</p>
+        <h2>Atlas Copco, the compressor, vacuum and industrial-tools maker, takes its internet-facing applications offline during an ongoing cyber incident</h2>
+        <p>Swedish industrial group Atlas Copco said early on 14&nbsp;December that it had detected an ongoing cyber security incident, started remediation and was temporarily disconnecting its internet-facing applications, which will come back in a controlled way once their function and integrity are confirmed. Relevant authorities have been informed. The company has not said which systems were hit, how attackers got in, whether data was taken or whether production is affected, and no ransomware group has claimed it. Atlas Copco equipment (compressors, vacuum pumps including Edwards and Leybold, gas generation, assembly tools and dewatering pumps) sits in plants across almost every manufacturing sector, often with remote monitoring and service portals. For manufacturers this is a supplier incident first: the risk is in the vendor connections into your plant and in lures that use the incident, not in the machines themselves (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed global production halt; all 15 plants restarted &mdash; <b>Confirmed vs claimed:</b> the 6&nbsp;December detection, the precautionary halt, the restart (14 plants by the evening of 8&nbsp;December, the China plant on 9&nbsp;December) and the absence of direct damage, data theft or loss of plant control come from the company as reported by Seoul Economic Daily and Security Boulevard; the formal police investigation is reported by Seoul Economic Daily (9&nbsp;Dec); the 7.66-trillion-won figure is the value of suspended production in its DART filing, not a loss; ransomware is suspected in reports, not confirmed by the company, and unclaimed; the entry point and whether OT was reached are unknown</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed incident at a major industrial OEM; no production or OT impact reported &mdash; <b>Confirmed vs claimed:</b> the detection, remediation, disconnection of internet-facing applications and notice to authorities come from Atlas Copco&rsquo;s own 14&nbsp;December statement, as also reported by The Next Web; the company has not described affected systems, data theft or plant impact; no attacker is named and no group has claimed it; a ransomware claim by the 0apt group against Atlas Copco in February 2026 is unrelated and was never confirmed</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; not linked to a CISA KEV entry</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; incident response and IT/OT separation</span>
-            <span class="ops-cc"><b>Action:</b> List which plant functions (MES, recipe and batch servers, historians, label and shipping systems) stop if corporate IT is cut, and document how each line keeps running or stops safely without them. Make sure plant networks can be isolated from IT at a single, tested choke point, and rehearse a site-by-site restart from clean, offline backups, measuring how long it really takes. If LG Energy Solution is a supplier, confirm delivery schedules in writing and treat unexpected support or remote-access requests in its name with caution until its investigation is published.</span>
+            <span class="ops-tag patch-na">Not a patch issue &mdash; supplier incident; review vendor remote-access and monitoring links</span>
+            <span class="ops-cc"><b>Action:</b> List every Atlas Copco remote-monitoring gateway, cloud connection and service-engineer access path into your sites (compressor rooms, vacuum systems, smart tightening tools and their controllers) and confirm none can reach the control network. Consider pausing inbound vendor access until Atlas Copco says which systems were affected. Expect phishing and fake service or invoice requests using the incident, and confirm any change of contact, bank or software-update details by phone.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Supplier delivery and remote-access check &mdash; 7 days; IT-dependency map for plant operations &mdash; 30 days; tested IT/OT isolation and restart drill &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-lg-energy-solution" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-lg-energy-solution">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Vendor-connection inventory and isolation check &mdash; 7 days; phishing warning to purchasing and maintenance &mdash; 3 days; review on each Atlas Copco update</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-atlas-copco-incident-mfg" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-atlas-copco-incident-mfg">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>Security Boulevard daily OT roundup (10 Dec 2026); Seoul Economic Daily (9 Dec 2026, police investigation); company DART filing</span>
+          <span>Atlas Copco Group press release (14 Dec 2026, 07:00 CET); The Next Web (14 Dec 2026)</span>
           <span class="dot">&bull;</span>
-          <span>Attack detected 6 Dec 2026; 14 plants restarted by 8 Dec evening; China plant restarted 9 Dec; formal police investigation reported 9 Dec 2026</span>
+          <span>Incident disclosed 14 Dec 2026; investigation ongoing</span>
         </div>
-        <a href="https://securityboulevard.com/2026/12/daily-ot-security-news-december-10-2026/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.atlascopcogroup.com/en/media/press-releases/2026/20261214-cyber" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
     <!-- RADAR -->
@@ -941,33 +941,33 @@
         <circle cx="180" cy="180" r="3" fill="#8b949e"/>
         <text class="ring-label" x="180" y="127">Critical</text>
         <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-lg-energy-solution-mf"><circle class="blip high" cx="230.0" cy="111.2" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="230.0" y="115.9">1</text></a>
-        <a href="#story-agco-ptx-intrusion-mfg"><circle class="blip high" cx="260.8" cy="206.3" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="260.8" y="210.6">2</text></a>
-        <a href="#story-dragos-turntag-struvite-mfg"><circle class="blip high" cx="180.0" cy="265.0" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="180.0" y="268.8">3</text></a>
-        <a href="#story-cisa-kev-nemesiis-mfg"><circle class="blip crit" cx="99.2" cy="206.3" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="99.2" y="209.6">4</text></a>
-        <a href="#story-fortimanager-cve-2026-147577-mfg"><circle class="blip crit" cx="130.0" cy="111.2" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="130.0" y="114.0">5</text></a>
-        <a href="#story-osaki-electric-ransomware-mfg"><circle class="blip high" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">6</text></a>
-        <a href="#story-cyberav3ngers-plc-tampering-mfg"><circle class="blip high" cx="259.4" cy="70.8" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="259.4" y="73.5">7</text></a>
-        <a href="#story-cirrus-link-ignition-mqtt-mfg"><circle class="blip crit" cx="296.9" cy="112.5" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="296.9" y="115.1">8</text></a>
-        <a href="#story-cairn-ai-intrusions-mfg"><circle class="blip high" cx="314.3" cy="165.9" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="314.3" y="168.4">9</text></a>
-        <a href="#story-ics-patch-tuesday-dec-mfg"><circle class="blip crit" cx="308.4" cy="221.7" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="308.4" y="224.0">10</text></a>
-        <a href="#story-codesys-control-rce-mfg"><circle class="blip crit" cx="280.3" cy="270.3" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="280.3" y="272.5">11</text></a>
-        <a href="#story-siemens-industrial-edge-nginx2root-mfg"><circle class="blip crit" cx="234.9" cy="303.3" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="234.9" y="305.4">12</text></a>
+        <a href="#story-atlas-copco-incident-mfg"><circle class="blip high" cx="230.0" cy="111.2" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="230.0" y="115.9">1</text></a>
+        <a href="#story-lg-energy-solution-mf"><circle class="blip high" cx="260.8" cy="206.3" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="260.8" y="210.6">2</text></a>
+        <a href="#story-agco-ptx-intrusion-mfg"><circle class="blip high" cx="180.0" cy="265.0" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="180.0" y="268.8">3</text></a>
+        <a href="#story-eu-shahid-kaveh-mfg"><circle class="blip crit" cx="99.2" cy="206.3" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="99.2" y="209.6">4</text></a>
+        <a href="#story-dragos-turntag-struvite-mfg"><circle class="blip high" cx="130.0" cy="111.2" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="130.0" y="114.0">5</text></a>
+        <a href="#story-cisa-kev-nemesiis-mfg"><circle class="blip crit" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">6</text></a>
+        <a href="#story-fortimanager-cve-2026-147577-mfg"><circle class="blip crit" cx="259.4" cy="70.8" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="259.4" y="73.5">7</text></a>
+        <a href="#story-osaki-electric-ransomware-mfg"><circle class="blip high" cx="296.9" cy="112.5" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="296.9" y="115.1">8</text></a>
+        <a href="#story-cyberav3ngers-plc-tampering-mfg"><circle class="blip high" cx="314.3" cy="165.9" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="314.3" y="168.4">9</text></a>
+        <a href="#story-cirrus-link-ignition-mqtt-mfg"><circle class="blip crit" cx="308.4" cy="221.7" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="308.4" y="224.0">10</text></a>
+        <a href="#story-cairn-ai-intrusions-mfg"><circle class="blip high" cx="280.3" cy="270.3" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="280.3" y="272.5">11</text></a>
+        <a href="#story-ics-patch-tuesday-dec-mfg"><circle class="blip crit" cx="234.9" cy="303.3" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="234.9" y="305.4">12</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-lg-energy-solution-mf"><span class="ld high"></span><b>1</b> LG Energy Solution: 15 plants back; police probe</a>
-        <a href="#story-agco-ptx-intrusion-mfg"><span class="ld high"></span><b>2</b> AGCO PTx sites offline after intrusion</a>
-        <a href="#story-dragos-turntag-struvite-mfg"><span class="ld high"></span><b>3</b> TURNTAG: exposed Rockwell PLCs; factories targeted</a>
-        <a href="#story-cisa-kev-nemesiis-mfg"><span class="ld crit"></span><b>4</b> IIS CVE-2026-105519 and NemesIIS exploited</a>
-        <a href="#story-fortimanager-cve-2026-147577-mfg"><span class="ld crit"></span><b>5</b> FortiManager 9.6 flaw exploited</a>
-        <a href="#story-osaki-electric-ransomware-mfg"><span class="ld high"></span><b>6</b> Osaki: three plants halted, staged restart</a>
-        <a href="#story-cyberav3ngers-plc-tampering-mfg"><span class="ld high"></span><b>7</b> CyberAv3ngers overrode PLC safety logic</a>
-        <a href="#story-cirrus-link-ignition-mqtt-mfg"><span class="ld crit"></span><b>8</b> Ignition MQTT modules: two 9.8 flaws</a>
-        <a href="#story-cairn-ai-intrusions-mfg"><span class="ld high"></span><b>9</b> AI-run intrusions hit automation maker</a>
-        <a href="#story-ics-patch-tuesday-dec-mfg"><span class="ld crit"></span><b>10</b> Patch Tuesday: S7-1500, SICAM, SENTRON</a>
-        <a href="#story-codesys-control-rce-mfg"><span class="ld crit"></span><b>11</b> PLC2Shell: CODESYS 9.8 RCE, fixes pending</a>
-        <a href="#story-siemens-industrial-edge-nginx2root-mfg"><span class="ld crit"></span><b>12</b> NGINX2Root and Java4Shell: no fix yet</a>
+        <a href="#story-atlas-copco-incident-mfg"><span class="ld high"></span><b>1</b> Atlas Copco: ongoing incident, apps offline</a>
+        <a href="#story-lg-energy-solution-mf"><span class="ld high"></span><b>2</b> LG Energy Solution: 15 plants back; Akira named</a>
+        <a href="#story-agco-ptx-intrusion-mfg"><span class="ld high"></span><b>3</b> AGCO PTx sites offline after intrusion</a>
+        <a href="#story-eu-shahid-kaveh-mfg"><span class="ld crit"></span><b>4</b> EU sanctions Iran unit for controller sabotage</a>
+        <a href="#story-dragos-turntag-struvite-mfg"><span class="ld high"></span><b>5</b> TURNTAG: exposed Rockwell PLCs; factories targeted</a>
+        <a href="#story-cisa-kev-nemesiis-mfg"><span class="ld crit"></span><b>6</b> NemesIIS now used by ransomware gangs</a>
+        <a href="#story-fortimanager-cve-2026-147577-mfg"><span class="ld crit"></span><b>7</b> FortiManager 9.6 flaw exploited</a>
+        <a href="#story-osaki-electric-ransomware-mfg"><span class="ld high"></span><b>8</b> Osaki: three plants halted, staged restart</a>
+        <a href="#story-cyberav3ngers-plc-tampering-mfg"><span class="ld high"></span><b>9</b> CyberAv3ngers overrode PLC safety logic</a>
+        <a href="#story-cirrus-link-ignition-mqtt-mfg"><span class="ld crit"></span><b>10</b> Ignition MQTT modules: two 9.8 flaws</a>
+        <a href="#story-cairn-ai-intrusions-mfg"><span class="ld high"></span><b>11</b> AI-run intrusions hit automation maker</a>
+        <a href="#story-ics-patch-tuesday-dec-mfg"><span class="ld crit"></span><b>12</b> Patch Tuesday: S7-1500, SICAM, SENTRON</a>
       </div>
     </div>
 
@@ -979,22 +979,22 @@
     <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
     <div class="trends-strip">
       <div class="trend">
-        <span class="trend-tag">Logistics</span>
-        <b class="trend-head">Plants keep running while dispatch and order systems go dark</b>
-        <p>Suntory suspended domestic shipments of drinks and food in Japan for a day on 11&nbsp;December after a cyberattack on its shipping systems, while its factories kept producing. McPherson&rsquo;s told the ASX an intrusion detected on 9&nbsp;December stopped it fulfilling orders. Woolworths&rsquo; automated distribution centres in Australia reverted to manual work, and port terminal systems at Transnet and Santos are still recovering. LG Energy Solution and AGCO show the same pattern inside the plant: production halted by IT isolation, not by tampering with controllers. Map which shipping, labelling and order systems a line needs to deliver product, and test the manual fallback (see Incidents &amp; Attacks; editorial assessment).</p>
-        <a href="https://www.just-drinks.com/news/cyberattack-hits-suntorys-shipments-japan/" class="source-link" target="_blank" rel="noopener">Just Drinks</a>
+        <span class="trend-tag">Supplier Risk</span>
+        <b class="trend-head">Plants stop through IT isolation, and now a major equipment supplier is hit</b>
+        <p>Atlas Copco disconnected its internet-facing applications on 14&nbsp;December during an ongoing cyber incident; it has not said what was affected. Its compressors, vacuum systems and assembly tools sit in most factories, often with remote monitoring and service portals. LG Energy Solution stopped all 15 battery plants by cutting its network on 6&nbsp;December and had them back by 9&ndash;10&nbsp;December, and AGCO says an intrusion at its PTx unit idled some facilities. In each case production stopped because networks were isolated, not because controllers were tampered with. Inventory vendor connections into your plants and test how each line runs or stops safely when corporate IT or a supplier portal goes dark (see Incidents &amp; Attacks; editorial assessment).</p>
+        <a href="https://thenextweb.com/news/atlas-copco-cyberattack-apps-offline" class="source-link" target="_blank" rel="noopener">The Next Web</a>
       </div>
       <div class="trend">
-        <span class="trend-tag">PLC Tampering</span>
-        <b class="trend-head">TURNTAG shows what an attacker does with an exposed PLC</b>
-        <p>The Hacker News reports that TURNTAG, the Python tool Dragos ties to STRUVITE, rewrites Rockwell CompactLogix and MicroLogix configuration values the way an operator would: stretching alarm and fault timers, forcing bypass and shutdown bits, moving limits out of range and redirecting alarm notifications. Targets included internet-exposed controllers at manufacturing sites as well as water, wastewater and oil and gas. It reportedly failed against CompactLogix with CIP Security enabled. Forescout counted 4,407 devices exposing EtherNet/IP port 44818 in early August. No manufacturer with confirmed process impact has been named. Take controllers off the internet and check where CIP Security is available (see Threat Intelligence &amp; Research; editorial assessment).</p>
-        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">The Hacker News</a>
+        <span class="trend-tag">Ransomware</span>
+        <b class="trend-head">Akira loses its servers as NemesIIS joins the ransomware toolkit</b>
+        <p>Police in 12 countries took down about 300 Akira servers and domains on 9&nbsp;December, announced on 14&nbsp;December, and arrested an affiliate in Romania. Akira has hit many industrial firms, and The Record lists LG Energy Solution among its victims. At the same time, CISA flagged the NemesIIS IIS flaw as used in ransomware on 12&nbsp;December, with Huntress counting about 3,400 compromised servers and the Weaxor and Sorry strains using it. Takedowns rarely end a gang&rsquo;s affiliates; they move to other brands. Use the lull to enforce MFA on VPNs and patch IIS servers that bridge to MES and historians (see Incidents &amp; Attacks and Critical Advisories; editorial assessment).</p>
+        <a href="https://therecord.media/akira-ransomware-takedown" class="source-link" target="_blank" rel="noopener">The Record</a>
       </div>
       <div class="trend">
-        <span class="trend-tag">Edge &amp; Web Servers</span>
-        <b class="trend-head">Two exploited IIS flaws in a week keep the patch clock short</b>
-        <p>Microsoft shipped an emergency IIS fix on 10&nbsp;December for CVE-2026-105519, exploited and added to CISA KEV the same day, and the earlier .NET update for NemesIIS does not cover it; Huntress now sees NemesIIS exploitation on 3,157 hosts. Fortinet says CVE-2026-147577, a CVSS&nbsp;9.6 flaw, is being exploited on FortiManager, the console that pushes policy to firewalls often found at the IT/OT boundary. Many MES and historian portals run on IIS. Patch internet-facing IIS and management consoles first and keep them away from controllers (see Critical Advisories; editorial assessment).</p>
-        <a href="https://cybersecuritynews.com/microsoft-out-of-band-iis-security-update" class="source-link" target="_blank" rel="noopener">Cybersecurity News</a>
+        <span class="trend-tag">State Sabotage</span>
+        <b class="trend-head">Governments now name the units changing exposed controllers</b>
+        <p>The EU sanctioned Iran&rsquo;s Shahid Kaveh unit on 14&nbsp;December for October attacks on refrigeration controllers at about 700 French supermarkets and on small hydro plants, which caused stock losses and at least 15 fires; food-processing plants were among the victims. Unit&nbsp;42 says CyberAv3ngers has moved to overriding PLC safety logic, and Dragos&rsquo; TURNTAG altered alarms and limits on exposed Rockwell controllers, including at manufacturing sites. None needed a software exploit, only internet access to the device. Take controllers, HMIs and building systems off the internet and log every remote write (see Threat Intelligence &amp; Research; editorial assessment).</p>
+        <a href="https://therecord.media/iran-cyberattacks-france-eu" class="source-link" target="_blank" rel="noopener">The Record</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Plant-Floor Software</span>
@@ -1005,7 +1005,7 @@
       <div class="trend">
         <span class="trend-tag">Policy</span>
         <b class="trend-head">Legacy OT moves up the policy agenda</b>
-        <p>At a House Homeland Security subcommittee hearing on 10&nbsp;December, Dragos CEO Robert M. Lee warned that attacks on outdated OT could cause physical damage, Tatyana Bolton of the OT Cybersecurity Coalition said about 70% of OT cannot be fixed with routine vendor patches, and Nick Leiserson of IST said agentic AI lowers the skill needed to attack; no bill was named. NSPM-19 gives federal civilian agencies 30&nbsp;days to inventory internet-facing IT and OT and 12&nbsp;months to replace end-of-life systems. The UK&rsquo;s National Cyber Action Plan bans ransomware payments for the public sector and critical national infrastructure. Keep a replace-or-isolate decision for every unpatchable plant asset (see Regulation &amp; Policy; editorial assessment).</p>
+        <p>At a House Homeland Security subcommittee hearing on 10&nbsp;December, Dragos CEO Robert M. Lee warned that attacks on outdated OT could cause physical damage, and Tatyana Bolton of the OT Cybersecurity Coalition said about 70% of OT cannot be fixed with routine vendor patches. NSPM-19 gives federal civilian agencies 30&nbsp;days to inventory internet-facing IT and OT and 12&nbsp;months to replace end-of-life systems; federal suppliers should expect the same questions. Keep a replace-or-isolate decision for every unpatchable plant asset (see Regulation &amp; Policy; editorial assessment).</p>
         <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">The Washington Times</a>
       </div>
     </div>
@@ -1015,6 +1015,36 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
+<div class="card" id="story-lg-energy-solution-mf" data-published="2026-12-14">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Incident &mdash; Updated 14 Dec 2026: LG Energy Solution filings and statements (7&ndash;9 Dec): external cyberattack detected 6 Dec; all 15 plants stopped by a precautionary network shutdown and restarted by 9&ndash;10 Dec; formal Korean police investigation; The Record&rsquo;s 14 Dec Akira takedown report lists the company among Akira victims; no CVE</span>
+        </div>
+        <h3>LG Energy Solution has all 15 battery plants running again as Korean police open a formal investigation into the cyberattack</h3>
+        <p>EV and energy-storage battery maker LG Energy Solution detected suspicious activity at its Ochang site early on 6&nbsp;December and halted all 15 of its plants in Korea, the US, Canada, China and Poland as a precaution. Fourteen were running again by the evening of 8&nbsp;December and the last, in China, restarted on 9&nbsp;December. Korea&rsquo;s police Cyber Terror Investigation Unit has opened a formal investigation. The company says there was no direct damage, no theft of technology or information and no loss of control over its plants; its filing values the suspended production at 7.66&nbsp;trillion won of sales. Ransomware is suspected but not confirmed by the company; The Record&rsquo;s report on the 14&nbsp;December Akira takedown lists it among that gang&rsquo;s victims. The entry point, and whether OT was reached, are unknown. Cutting the network, not the malware, is what stopped the lines (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed global production halt; all 15 plants restarted &mdash; <b>Confirmed vs claimed:</b> the 6&nbsp;December detection, the precautionary halt, the restart (14 plants by the evening of 8&nbsp;December, the China plant on 9&nbsp;December) and the absence of direct damage, data theft or loss of plant control come from the company as reported by Seoul Economic Daily and Security Boulevard; the formal police investigation is reported by Seoul Economic Daily (9&nbsp;Dec); the 7.66-trillion-won figure is the value of suspended production in its DART filing, not a loss; ransomware is suspected in reports and not confirmed by the company; The Record&rsquo;s 14&nbsp;December report on the Akira takedown lists LG Energy Solution among the gang&rsquo;s victims, but the company has not named an attacker; the entry point and whether OT was reached are unknown</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; incident response and IT/OT separation</span>
+            <span class="ops-cc"><b>Action:</b> List which plant functions (MES, recipe and batch servers, historians, label and shipping systems) stop if corporate IT is cut, and document how each line keeps running or stops safely without them. Make sure plant networks can be isolated from IT at a single, tested choke point, and rehearse a site-by-site restart from clean, offline backups, measuring how long it really takes. If LG Energy Solution is a supplier, confirm delivery schedules in writing and treat unexpected support or remote-access requests in its name with caution until its investigation is published.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Supplier delivery and remote-access check &mdash; 7 days; IT-dependency map for plant operations &mdash; 30 days; tested IT/OT isolation and restart drill &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-lg-energy-solution" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-lg-energy-solution">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Security Boulevard daily OT roundup (10 Dec 2026); Seoul Economic Daily (9 Dec 2026, police investigation); company DART filing; The Record (14 Dec 2026, Akira takedown)</span>
+          <span class="dot">&bull;</span>
+          <span>Attack detected 6 Dec 2026; 14 plants restarted by 8 Dec evening; China plant restarted 9 Dec; formal police investigation reported 9 Dec 2026; listed as an Akira victim by The Record 14 Dec 2026</span>
+        </div>
+        <a href="https://securityboulevard.com/2026/12/daily-ot-security-news-december-10-2026/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-columbus-mckinnon-8k-mfg" data-published="2026-12-10">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1075,6 +1105,36 @@
         <a href="https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
+      <div class="card" id="story-akira-takedown-mfg" data-published="2026-12-14">
+        <div class="card-header">
+          <span class="severity sev-medium">Medium</span>
+          <span class="category">Law-enforcement disruption &mdash; Akira ransomware infrastructure takedown (operation 9 Dec, announced 14 Dec 2026); DOJ/FBI, Europol, NCA and 12 countries; no CVE; manufacturing relevance is editorial assessment</span>
+        </div>
+        <h3>Police in 12 countries take down about 300 Akira ransomware servers, one of the gangs that has hit manufacturers hardest</h3>
+        <p>The US Justice Department, Europol and the UK&rsquo;s National Crime Agency said on 14&nbsp;December that an operation on 9&nbsp;December seized or disrupted about 300 servers and domains used by the Akira ransomware gang, and that a Ukrainian affiliate accused of supplying bulletproof hosting was arrested in Romania. Internet providers received about 600 notices on other servers, more than $3&nbsp;million in cryptocurrency was seized, and the FBI warned over 1,000 potential victims, letting dozens avoid encryption. Europol puts Akira&rsquo;s takings above $381&nbsp;million from more than 12,000 attacks. Akira has been among the most active gangs against industrial companies, and The Record lists LG Energy Solution among its victims. With one arrest, its operators may simply regroup under a new name (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-info"><span class="d"></span>Disruption, not a new attack &mdash; <b>Confirmed vs claimed:</b> the operation date, server and domain count, the Romanian arrest, the seizure and the victim warnings come from the DOJ, FBI, Europol and NCA as reported by The Record on 14&nbsp;December; the $381&nbsp;million figure is Europol&rsquo;s; the victim list is The Record&rsquo;s; no decryptor was announced; whether Akira&rsquo;s core operators were affected is not known</span>
+            <span class="ops-tag kev-off">No CVE &mdash; Akira affiliates have typically entered through VPNs without MFA and unpatched edge devices</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; use the lull to close common ransomware entry points</span>
+            <span class="ops-cc"><b>Action:</b> Enforce MFA on every VPN and remote-access account, including vendor and integrator accounts, and remove stale ones. Patch internet-facing firewalls and VPN gateways first. Check that hypervisors hosting HMI, historian or MES virtual machines are not reachable from the corporate network and that their backups are offline and restore-tested. Watch for FBI or CISA victim notifications and indicators from the operation.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> VPN MFA and stale-account review &mdash; 7 days; hypervisor isolation and offline-backup test &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-akira-takedown-mfg" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-akira-takedown-mfg">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>The Record (14 Dec 2026, DOJ, FBI, Europol and NCA statements)</span>
+          <span class="dot">&bull;</span>
+          <span>Operation 9 Dec 2026; announced 14 Dec 2026</span>
+        </div>
+        <a href="https://therecord.media/akira-ransomware-takedown" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-suntory-shipping-mfg" data-published="2026-12-11">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1103,36 +1163,6 @@
           <span>Issue found 10 Dec 2026; shipments suspended 11 Dec; restart planned 12 Dec 2026</span>
         </div>
         <a href="https://www.just-drinks.com/news/cyberattack-hits-suntorys-shipments-japan/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-mcphersons-order-fulfilment-mfg" data-published="2026-12-10">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Incident &mdash; McPherson&rsquo;s (Australia, ASX:MCP) ASX announcement 10 Dec 2026: unauthorised access to IT systems detected 9 Dec; unable to fulfil orders placed from that date; contained and restoring; data and financial impact not yet determined; no claim</span>
-        </div>
-        <h3>McPherson&rsquo;s tells the ASX an intrusion detected on 9 December stopped it fulfilling customer orders</h3>
-        <p>McPherson&rsquo;s, the Sydney-based supplier of health and beauty brands including Manicare and Swisspers, told the ASX on 10&nbsp;December that it had detected unauthorised access to its IT systems on 9&nbsp;December. The incident stopped it fulfilling orders placed from that date. The company activated its incident-response plan, brought in external forensic specialists and said that by the morning of 10&nbsp;December the identified incident was contained and systems were being restored. It has not said whether customer, supplier or employee data was accessed, has not quantified any financial impact and has named no attacker; no group has claimed it. It joins several Australian consumer-goods and retail incidents this month that stopped order flow rather than production (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed order-fulfilment disruption &mdash; <b>Confirmed vs claimed:</b> the 9&nbsp;December detection, the halt to fulfilling orders and the containment are from the company&rsquo;s ASX announcement of 10&nbsp;December; whether data was taken, the financial impact, the entry point and the attacker are not disclosed; no group has claimed it; no production or OT impact has been reported</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; order and fulfilment continuity</span>
-            <span class="ops-cc"><b>Action:</b> Confirm that order intake, warehouse and despatch systems can be isolated without taking plant systems down with them, and keep an offline way to see open orders and stock. If McPherson&rsquo;s is a customer or supplier, confirm order status and payment details by phone with known contacts before acting on emailed changes.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Supplier and customer verification &mdash; 7 days; fulfilment continuity plan reviewed &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-mcphersons-order-fulfilment" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-mcphersons-order-fulfilment">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>McPherson&rsquo;s ASX announcement (10 Dec 2026); Kalkine (10 Dec 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Incident detected 9 Dec 2026; disclosed 10 Dec 2026</span>
-        </div>
-        <a href="https://announcements.asx.com.au/asxpdf/20261210/pdf/077pjg7zpnkhzy.pdf" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-nestle-emperador-claim-mfg" data-published="2026-12-10">
@@ -1233,6 +1263,36 @@
   <div class="section">
     <div class="section-title">Threat Intelligence &amp; Research</div>
     <div class="card-grid">
+<div class="card" id="story-eu-shahid-kaveh-mfg" data-published="2026-12-14">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Nation-state sabotage &mdash; Council of the EU sanctions on Iran&rsquo;s IRGC Shahid Kaveh unit (14 Dec 2026) over October 2026 attacks on refrigeration and small-hydro controllers in France; French attribution Nov 2026; no CVE; cross-sector item, manufacturing relevance is editorial assessment</span>
+        </div>
+        <h3>EU sanctions Iran&rsquo;s Shahid Kaveh unit for sabotaging refrigeration and hydro-plant controllers in France, confirming state attacks on exposed industrial gear</h3>
+        <p>On 14&nbsp;December the Council of the EU sanctioned Shahid Kaveh, an offensive cyber unit of Iran&rsquo;s Revolutionary Guard, commanders Mahdi Lashgarian and Reza Salarvand, and Hamid Reza Lashgarian, head of the IRGC Electronic and Cyber Center, with asset freezes and travel bans. The Council says the unit ran sabotage campaigns against industrial control systems, disrupting refrigeration at about 700 French supermarkets in October and attacking small hydroelectric plants, causing heavy stock losses and at least 15 fires. Victims also included a slaughterhouse and cooperative food-processing plants. France&rsquo;s cyber agency ANSSI says the hydro attacks hit Schneider Electric equipment, with moderate disruption. The lesson for factories is the same as TURNTAG&rsquo;s: internet-reachable controllers and building systems are being changed on purpose by state units (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT sabotage, government-attributed (outside manufacturing) &mdash; <b>Confirmed vs claimed:</b> the listings, sanctions, the roughly 700 supermarkets, the small-hydro attacks and the &ldquo;at least 15 fires&rdquo; come from the Council decision as reported by The Record on 14&nbsp;December; the Schneider Electric detail is ANSSI&rsquo;s; reports that outdated refrigeration-controller firmware was abused come from Reuters and are not in the Council text; France attributed the attacks in November; Iran routinely denies such operations; no manufacturing plant outside food processing is reported hit</span>
+            <span class="ops-tag kev-off">No CVE &mdash; abuse of internet-exposed controllers, not a disclosed product flaw</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; remove internet exposure of plant, refrigeration and building controllers</span>
+            <span class="ops-cc"><b>Action:</b> Find every refrigeration, cold-store, HVAC, utility and line controller or HMI reachable from the internet, including through vendor cloud portals and cellular modems, and put it behind a VPN with MFA or disconnect it. Replace default and vendor-shared passwords, update controller firmware where the vendor supports it, make sure temperature and trip alarms reach a person out of hours, and log every remote write to controllers.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposure removal &mdash; 72 hours; password, firmware and alarm-routing check &mdash; 14 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-eu-shahid-kaveh-mfg" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="mf-eu-shahid-kaveh-mfg">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>The Record (14 Dec 2026, Council of the EU decision and ANSSI); Council of the EU press release (14 Dec 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Sanctions adopted 14 Dec 2026; French attribution Nov 2026; attacks Oct 2026</span>
+        </div>
+        <a href="https://therecord.media/iran-cyberattacks-france-eu" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+
 <div class="card" id="story-dragos-turntag-struvite-mfg" data-published="2026-12-09">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1321,36 +1381,6 @@
           <span>Activity Aug&ndash;Sep 2026; Unit&nbsp;42 report 12 Nov; CISA alert 30 Nov; FBI Countershift reported 1 Dec; FBI autonomous-AI warning 5 Dec 2026</span>
         </div>
         <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-rasotec-pentest-findings-mfg" data-published="2026-12-11">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Research &mdash; Industrial Cyber (11 Dec 2026): penetration-testing firm rasotec on recurring weaknesses in manufacturers&rsquo; networks (legacy OT on flat networks, exposed remote access, Active Directory and Certificate Services misconfigurations); Black Kite data cited: manufacturers 22% of ransomware victims, Apr 2025&ndash;Mar 2026; no CVE</span>
-        </div>
-        <h3>Manufacturing pen tests keep finding the same gaps: unpatchable machines on flat office networks and weak Active Directory</h3>
-        <p>Austin-based rasotec, which runs internal network, OT and ICS penetration tests for manufacturers, told Industrial Cyber on 11&nbsp;December that its tests keep finding CNC machines, finishing lines and warehouse systems on outdated Windows or unsupported controllers, sharing a flat network with office laptops and no firewall between them. Attackers usually get in through phishing or an exposed remote-access tool. Active Directory is often weak: security features left off by default, Certificate Services misconfigured so an ordinary account can obtain a domain-administrator certificate, reused passwords, open file shares and default passwords on management software. The article cites Black Kite data putting manufacturers at 22% of ransomware victims from April 2025 to March 2026. These gaps turn an IT intrusion into a plant shutdown (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Practitioner findings &mdash; <b>Confirmed vs claimed:</b> the weaknesses are rasotec&rsquo;s own observations, with no engagement count or percentages published; the 22% victim share is Black Kite&rsquo;s figure as cited in the article; no specific company is named</span>
-            <span class="ops-tag kev-off">No CVE &mdash; configuration and architecture weaknesses</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; segmentation and identity hygiene</span>
-            <span class="ops-cc"><b>Action:</b> Work through rasotec&rsquo;s five questions: can office PCs reach machine controllers directly; which floor systems no longer get updates (document and isolate them); which systems, especially vendor remote-access tools, are reachable from the internet (require MFA or disable them); when Active Directory was last tested for default settings, certificate misconfigurations and reused or default passwords; and how long a restore of machine programs from offline backup really takes.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposed remote-access check &mdash; 7 days; AD Certificate Services review &mdash; 30 days; IT/OT segmentation plan &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-rasotec-pentest-findings" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-rasotec-pentest-findings">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Industrial Cyber (11 Dec 2026), interview with rasotec; Black Kite ransomware data as cited</span>
-          <span class="dot">&bull;</span>
-          <span>Published 11 Dec 2026</span>
-        </div>
-        <a href="https://industrialcyber.co/news/rasotec-warns-legacy-ot-systems-flat-networks-active-directory-weaknesses-raise-manufacturing-ransomware-risks/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 </div>
@@ -1510,16 +1540,16 @@
         <a href="https://www.cisa.gov/news-events/ics-advisories" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-cisa-kev-nemesiis-mfg" data-published="2026-12-11">
+<div class="card" id="story-cisa-kev-nemesiis-mfg" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
-          <span class="category">KEV &mdash; Updated 11 Dec 2026: Microsoft out-of-band IIS update for CVE-2026-105519 (CVSS&nbsp;8.1, rated Critical by Microsoft, exploited; added to CISA KEV 10 Dec, federal due date 13 Dec); NemesIIS .NET CVE-2026-142748 (CVSS&nbsp;9.8) exploitation seen on 3,157 hosts at 2,863 organisations (Huntress); the 8 Dec .NET update does not fix the IIS flaw; manufacturing relevance is editorial assessment</span>
+          <span class="category">KEV &mdash; Updated 14 Dec 2026: CISA flagged NemesIIS as used in ransomware on 12 Dec; Huntress counts at least 3,395 compromised servers at 3,066 organisations (SecurityWeek, 14 Dec); Microsoft out-of-band IIS update for CVE-2026-105519 (CVSS&nbsp;8.1, rated Critical by Microsoft, exploited; added to CISA KEV 10 Dec, federal due date 13 Dec); NemesIIS .NET CVE-2026-142748 (CVSS&nbsp;9.8) exploitation seen on 3,157 hosts at 2,863 organisations (Huntress); the 8 Dec .NET update does not fix the IIS flaw; manufacturing relevance is editorial assessment</span>
         </div>
-        <h3>A second exploited IIS flaw in a week: Microsoft ships an emergency fix for CVE-2026-105519 as NemesIIS exploitation passes 3,000 hosts</h3>
-        <p>On 10&nbsp;December Microsoft released an out-of-band IIS update for CVE-2026-105519 (CVSS&nbsp;8.1, rated Critical), a path-equivalence flaw that lets an unauthenticated attacker bypass access restrictions in ASP.NET apps using Forms authentication with configuration-based protection. Depending on setup it can expose data, cause denial of service or, at worst, allow code execution. Microsoft says it was publicly disclosed and exploited, and CISA added it to KEV the same day. Fixes cover Windows 10 and 11 and Windows Server 2016 to 2025 and need a restart. It is separate from NemesIIS (CVE-2026-142748, CVSS&nbsp;9.8): the 8&nbsp;December .NET fix does not cover it, and Huntress now sees NemesIIS exploitation on 3,157 hosts at 2,863 organisations. Many MES and historian portals run on IIS (editorial assessment).</p>
+        <h3>Ransomware gangs now use NemesIIS on about 3,400 compromised IIS servers, and a second exploited IIS flaw, CVE-2026-105519, needs its own emergency fix</h3>
+        <p>On 10&nbsp;December Microsoft released an out-of-band IIS update for CVE-2026-105519 (CVSS&nbsp;8.1, rated Critical), a path-equivalence flaw that lets an unauthenticated attacker bypass access restrictions in ASP.NET apps using Forms authentication with configuration-based protection. Depending on setup it can expose data, cause denial of service or, at worst, allow code execution. Microsoft says it was publicly disclosed and exploited, and CISA added it to KEV the same day. Fixes cover Windows 10 and 11 and Windows Server 2016 to 2025 and need a restart. It is separate from NemesIIS (CVE-2026-142748, CVSS&nbsp;9.8): the 8&nbsp;December .NET fix does not cover it, and on 12&nbsp;December CISA marked NemesIIS as used in ransomware attacks. Huntress now counts at least 3,395 compromised servers at 3,066 organisations, and Sophos and Huntress have seen the Weaxor and Sorry ransomware strains use it. Many MES and historian portals run on IIS (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild (CISA KEV) &mdash; <b>Confirmed vs claimed:</b> exploitation of CVE-2026-105519 is Microsoft&rsquo;s statement and the KEV listing is CISA&rsquo;s (the 13&nbsp;December due date is from Tenable, as cited by Security Boulevard); the NemesIIS host count reflects Huntress&rsquo; own visibility, not an internet-wide total; Bitdefender earlier reported NemesIIS ransomware deployment attempts; no OT or manufacturing victim is reported; the MES and historian link is editorial assessment</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild (CISA KEV) &mdash; <b>Confirmed vs claimed:</b> exploitation of CVE-2026-105519 is Microsoft&rsquo;s statement and the KEV listing is CISA&rsquo;s (the 13&nbsp;December due date is from Tenable, as cited by Security Boulevard); the NemesIIS ransomware flag is CISA&rsquo;s and the compromised-server count reflects Huntress&rsquo; own visibility, as reported by SecurityWeek on 14&nbsp;December, not an internet-wide total; Bitdefender earlier reported NemesIIS ransomware deployment attempts; no OT or manufacturing victim is reported; the MES and historian link is editorial assessment</span>
             <span class="ops-tag kev-on"><span class="d"></span>In CISA KEV &mdash; IIS CVE-2026-105519 (10 Dec), NemesIIS CVE-2026-142748 (9 Dec)</span>
           </div>
           <div class="ops-row">
@@ -1533,11 +1563,11 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>Cybersecurity News (11 Dec 2026, Microsoft out-of-band update); Security Boulevard daily OT roundup (11 Dec 2026, citing Reuters, MSRC and Tenable); SecurityWeek (10 Dec 2026, NemesIIS surge)</span>
+          <span>Cybersecurity News (11 Dec 2026, Microsoft out-of-band update); Security Boulevard daily OT roundup (11 Dec 2026, citing Reuters, MSRC and Tenable); SecurityWeek (10 and 14 Dec 2026, NemesIIS surge and ransomware use)</span>
           <span class="dot">&bull;</span>
-          <span>IIS fix and KEV listing 10 Dec 2026; Huntress NemesIIS update 10 Dec 2026</span>
+          <span>IIS fix and KEV listing 10 Dec 2026; CISA ransomware flag 12 Dec 2026; SecurityWeek update 14 Dec 2026</span>
         </div>
-        <a href="https://cybersecuritynews.com/microsoft-out-of-band-iis-security-update" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-codesys-control-rce-mfg" data-published="2026-12-09">
@@ -1635,36 +1665,6 @@
           <span>Hearing held 10 Dec 2026</span>
         </div>
         <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-uk-cyber-action-plan-mfg" data-published="2026-12-10">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; Updated 10 Dec 2026: UK National Cyber Action Plan, 40+ commitments by 2028, incl. a ransomware payment ban for the public sector and CNI and mandatory ransomware reporting for medium and large organisations; minister says Iranian state actors &ldquo;highly likely&rdquo; behind a July 2026 attack on industrial devices</span>
-        </div>
-        <h3>UK action plan bans ransomware payments for CNI and mandates reporting, as the government says Iran was &ldquo;highly likely&rdquo; behind a July attack on industrial devices</h3>
-        <p>The UK&rsquo;s National Cyber Action Plan, published on 9&ndash;10&nbsp;December, sets more than 40 commitments to deliver by 2028. They include a ransomware payment ban for the public sector and critical national infrastructure, mandatory reporting of ransomware attacks and payments for medium and large organisations, and Computer Misuse Act reform with a statutory defence for security testers. The NCSC says Russia, Iran, China and their proxies were behind 75% of more than 200 major incidents between June 2025 and May 2026. In a 9&nbsp;December written statement, Security Minister Dan Jarvis said Iranian state actors were &ldquo;highly likely&rdquo; behind a July 2026 attack on industrial devices worldwide that disrupted a UK company; neither the company nor the devices were named. UK manufacturers should prepare for mandatory reporting (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-none"><span class="d"></span>Policy announcement &mdash; <b>Confirmed vs claimed:</b> the commitments and the NCSC incident figure are as reported by Industrial Cyber (10&nbsp;Dec); the Iran attribution is the minister&rsquo;s written statement to Parliament, with no technical report published; the Guardian linked it to a Telegraph report of a small UK power plant shut for four days in July, which the government has not confirmed; the earlier remarks about cars stuck on production lines were reported by UPI (9&nbsp;Dec)</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; governance and reporting</span>
-            <span class="ops-cc"><b>Action:</b> If you operate or supply plants in the UK, check whether mandatory ransomware and payment reporting will apply to you as a medium or large organisation, name who reports and within what time, and confirm you could recover without paying, since CNI operators will be barred from it. Ask OT monitoring vendors for indicators tied to the July industrial-device attack once any are published.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Reporting owner named &mdash; 30 days; no-payment recovery plan review &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="mf-uk-cyber-action-plan" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="mf-uk-cyber-action-plan">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Industrial Cyber (10 Dec 2026); Hansard written statement (9 Dec 2026); UPI (9 Dec 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Plan published 9&ndash;10 Dec 2026; commitments due by 2028</span>
-        </div>
-        <a href="https://industrialcyber.co/regulation-standards-and-compliance/uk-unveils-national-cyber-action-plan-to-counter-state-backed-cyberattacks-ransomware-and-emerging-ai-enabled-threats/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 
