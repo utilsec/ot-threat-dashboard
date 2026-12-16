@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Tuesday, 15 Dec 2026, 3:04 AM ET</span>
+        <span>Generated Wednesday, 16 Dec 2026, 3:06 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Oil &amp; Gas</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:59.0%"></span></div>
-      <div class="tl-why"><b>Why 5.9 (Medium):</b> No oil and gas operator has a confirmed OT compromise, so the level holds at the 5.9 cap while state actors and PLC-targeting tools keep pressure high.<br><b>Top threat:</b> STRUVITE&rsquo;s TURNTAG, which silenced alarms on exposed Rockwell PLCs and listed oil and gas sites as targets.<br><b>Confirmed OT attack:</b> None in oil and gas; the UK-attributed FSB attack on a UK energy firm had limited impact and no OT detail.<br><b>Also watching:</b> up to 50 ships probed; NemesIIS now used by ransomware; exploited IIS and FortiManager flaws; Caspian Raven at gas firms; Atlas Copco incident.<br><b>What would raise it:</b> A confirmed compromise of an oil and gas operator&rsquo;s control, terminal or pipeline systems, or confirmed tampering with tanker OT.</div>
+      <div class="tl-why"><b>Why 5.9 (Medium):</b> No oil and gas operator has a confirmed OT compromise, so the level holds at the 5.9 cap while state units and PLC-tampering tools keep up pressure.<br><b>Top threat:</b> Russia&rsquo;s FSB Centre&nbsp;16, which the UK says attacked a British energy organisation in June; OT reach undisclosed.<br><b>Confirmed OT attack:</b> None in oil and gas; TURNTAG&rsquo;s alarm tampering was confirmed at US water utilities, with oil and gas only on its target list.<br><b>Also watching:</b> NemesIIS in FactoryTalk servers; NetScaler SVM bypass; DEUTZ SerDia updater; up to 50 ships probed; Atlas Copco incident.<br><b>What would raise it:</b> A confirmed compromise of an oil and gas operator&rsquo;s control, terminal or pipeline systems, or confirmed tampering with tanker OT.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -888,31 +888,31 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-struvite-turntag" data-published="2026-12-09">
+    <div class="top-story" id="story-uk-fsb-energy-attack" data-published="2026-12-14">
         <span class="top-story-pill">Top Story</span>
-        <h2>STRUVITE&rsquo;s TURNTAG tool silenced alarms and forced shutdown bits on exposed Rockwell PLCs, and oil and gas sites were on its target list</h2>
-        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE which locked operators out of more than 2,000 PLCs at over 100 US water utilities in late July. Its TURNTAG tool, a small Python script, reads and writes controller values like an operator: it extended alarm and fault timers, forced bypass and shutdown bits, moved limits out of range and disabled or redirected alarm notifications. The Hacker News reports it targeted internet-exposed Rockwell CompactLogix and MicroLogix PLCs at water, wastewater, oil and gas and manufacturing sites, altered about 97% of controllers hit, and failed against CompactLogix with CIP Security enabled. No oil and gas impact is disclosed; no nation is named. Silenced alarms at a compressor station or tank farm are a safety problem, not just downtime (editorial assessment).</p>
+        <h2>UK says Russia&rsquo;s FSB was &ldquo;almost certainly&rdquo; behind a June attack on a British energy organisation and sanctions the unit</h2>
+        <p>The UK government said on 14&nbsp;December that the FSB&rsquo;s Centre&nbsp;16, Russia&rsquo;s signals-intelligence arm, was &ldquo;almost certainly&rdquo; behind a June 2026 cyberattack on an unnamed British energy-sector organisation, and sanctioned the unit. Officials called the impact limited, said it &ldquo;at no point threatened Britain&rsquo;s energy supply&rdquo; and called it the first known attack of its kind by the Russian state against the UK, without explaining what that means. The energy department, the NCSC and Ofgem briefed energy chief executives. The announcement came alongside Poland, whose December 2025 grid attack CERT Polska attributes to the same unit. Russia denies involvement. No detail on control systems has been released, so treat this as a state actor with proven willingness to hit energy targets, not as a confirmed OT compromise (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (US water, July 2026); oil and gas targeting reported, no oil and gas impact disclosed &mdash; <b>Confirmed vs claimed:</b> the group, the July lockouts and the 2,000-PLC and 100-utility counts are Dragos findings as reported by Reuters on 9&nbsp;December; the TURNTAG behaviour, the two waves (about 1,800 MicroLogix, then about 300 CompactLogix), the 97% figure, the oil and gas targeting and the CIP Security failure come from The Hacker News&rsquo; 9&nbsp;December report on Dragos&rsquo; research; The Hacker News reports an overlap with the CyberAv3ngers/BAUXITE persona while Reuters reported Dragos calling STRUVITE distinct, so sources differ; Dragos&rsquo; suspicion that an LLM produced target values is low confidence; no oil and gas victim is named and there is no state attribution</span>
-            <span class="ops-tag kev-off">No CVE &mdash; abuses exposed, unauthenticated PLC access; not KEV-related</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed attack, government attribution; OT impact not disclosed &mdash; <b>Confirmed vs claimed:</b> the June attack, the &ldquo;almost certainly&rdquo; FSB Centre&nbsp;16 attribution, the limited-impact statement and the sanctions are from the UK government as reported by The Record on 14&nbsp;December; the victim, its sub-sector, how long the intrusion lasted and whether any control system was reached have not been disclosed; Russia denies involvement</span>
+            <span class="ops-tag kev-off">No CVE disclosed; not KEV-related</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">No patch &mdash; exposure and configuration issue</span>
-            <span class="ops-cc"><b>Action:</b> Find and remove every PLC, HMI and gateway reachable from the internet (EtherNet/IP on port 44818 in particular) at well sites, compressor and pump stations, gas plants and terminals, including those behind cellular modems and vendor gateways; put any needed remote access behind a VPN with MFA. On CompactLogix, enable CIP Security where the platform supports it, which reportedly stopped TURNTAG; elsewhere use run/program key switches or controller passwords. Alert on configuration writes, mode changes and changes to alarm timers, bypass bits and limits, and keep known-good copies of programs, setpoints and alarm settings so changes can be reversed. Ask your OT monitoring vendor for TURNTAG detection content.</span>
+            <span class="ops-tag patch-na">No patch &mdash; threat-actor activity</span>
+            <span class="ops-cc"><b>Action:</b> UK and European gas, oil and LNG operators: ask the NCSC/Ofgem briefing contacts or your ISAC for indicators tied to this activity and run them against VPN, firewall and remote-access logs back to May. Re-check that the IT/OT boundary at terminals, compressor stations and gas plants has no direct paths and that remote vendor access uses MFA and is logged. Review the CERT Polska report on the December 2025 Polish attack, which showed this unit reaching field devices through edge gear.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Internet exposure sweep &mdash; 72 hours; controller write protection, CIP Security review and change alerting &mdash; 14 days; restore-from-known-good drill &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-struvite-turntag" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="og-struvite-turntag">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Indicator sweep and remote-access log review &mdash; 7 days; IT/OT boundary review &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-uk-fsb-energy-attack" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="og-uk-fsb-energy-attack">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" target="_blank" rel="noopener">The Hacker News</a> (9 Dec 2026, TURNTAG behaviour, targets and CIP Security detail); <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" target="_blank" rel="noopener">Reuters via Yahoo News</a> (9 Dec 2026, Dragos disclosure); <a href="https://otecosystem.com/turntag-malware-struvite-water-utilities-plc/" target="_blank" rel="noopener">OT Ecosystem</a> (secondary; wave counts differ between sources); site examples are editorial assessment</span>
+          <span><a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" target="_blank" rel="noopener">The Record</a> (14 Dec 2026); <a href="https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain" target="_blank" rel="noopener">GOV.UK</a> (14 Dec 2026, sanctions announcement); oil and gas relevance is editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>Activity tracked since Mar 2026; waves 26&ndash;27 Jul and 28&ndash;31 Jul 2026; Dragos disclosure and THN detail 9 Dec 2026</span>
+          <span>Attack June 2026; attribution and sanctions announced 14 Dec 2026</span>
         </div>
-        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
     <!-- RADAR -->
@@ -941,34 +941,30 @@
         <circle cx="180" cy="180" r="3" fill="#8b949e"/>
         <text class="ring-label" x="180" y="127">Critical</text>
         <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-struvite-turntag"><circle class="blip high" cx="202.2" cy="46.8" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="202.2" y="51.5">1</text></a>
-        <a href="#story-uk-fsb-energy-attack"><circle class="blip high" cx="216.9" cy="103.4" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="216.9" y="107.6">2</text></a>
-        <a href="#story-iis-cve-2026-105519"><circle class="blip crit" cx="262.9" cy="161.1" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="262.9" y="164.9">3</text></a>
-        <a href="#story-kev-f5-nemesiis"><circle class="blip crit" cx="244.3" cy="61.3" r="10.5"/><text class="blip-num" style="font-size:10.0px" x="244.3" y="64.6">4</text></a>
-        <a href="#story-fortimanager-exploited"><circle class="blip crit" cx="246.5" cy="233.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="246.5" y="235.8">5</text></a>
-        <a href="#story-tankers-iran-suspected"><circle class="blip high" cx="279.3" cy="88.6" r="8.6"/><text class="blip-num" style="font-size:8.2px" x="279.3" y="91.3">6</text></a>
-        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="303.6" cy="125.8" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="303.6" y="128.4">7</text></a>
-        <a href="#story-caspian-raven-gas"><circle class="blip high" cx="310.9" cy="213.1" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="310.9" y="215.4">8</text></a>
-        <a href="#story-transnet-terminals-85"><circle class="blip high" cx="293.0" cy="253.8" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="293.0" y="256.0">9</text></a>
-        <a href="#story-cirrus-link-ignition-mqtt"><circle class="blip crit" cx="262.9" cy="286.5" r="6.6"/><text class="blip-num" style="font-size:6.3px" x="262.9" y="288.6">10</text></a>
-        <a href="#story-codesys-vde-2026-169"><circle class="blip crit" cx="224.6" cy="304.2" r="6.2"/><text class="blip-num" style="font-size:5.9px" x="224.6" y="306.1">11</text></a>
-        <a href="#story-equinor-it-attack"><circle class="blip high" cx="184.0" cy="312.0" r="5.8"/><text class="blip-num" style="font-size:5.5px" x="184.0" y="313.8">12</text></a>
+        <a href="#story-uk-fsb-energy-attack"><circle class="blip high" cx="222.5" cy="106.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="222.5" y="111.1">1</text></a>
+        <a href="#story-struvite-turntag"><circle class="blip high" cx="265.0" cy="180.0" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="265.0" y="184.2">2</text></a>
+        <a href="#story-kev-f5-nemesiis"><circle class="blip crit" cx="222.5" cy="253.6" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="222.5" y="257.4">3</text></a>
+        <a href="#story-citrix-netscaler-svm"><circle class="blip crit" cx="137.5" cy="253.6" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="137.5" y="256.9">4</text></a>
+        <a href="#story-iis-cve-2026-105519"><circle class="blip crit" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">5</text></a>
+        <a href="#story-deutz-serdia-supply-chain"><circle class="blip high" cx="254.8" cy="67.6" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="254.8" y="70.3">6</text></a>
+        <a href="#story-fortimanager-exploited"><circle class="blip crit" cx="291.0" cy="103.2" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="291.0" y="105.8">7</text></a>
+        <a href="#story-tankers-iran-suspected"><circle class="blip high" cx="311.5" cy="149.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="311.5" y="152.1">8</text></a>
+        <a href="#story-atlas-copco-incident"><circle class="blip high" cx="313.5" cy="200.3" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="313.5" y="202.7">9</text></a>
+        <a href="#story-cyberav3ngers-plc-logic"><circle class="blip high" cx="296.5" cy="248.2" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="296.5" y="250.4">10</text></a>
       </svg>
 
       <div class="radar-legend">
-        <a href="#story-struvite-turntag"><span class="ld high"></span><b>1</b> STRUVITE&rsquo;s TURNTAG silences PLC alarms</a>
-        <a href="#story-uk-fsb-energy-attack"><span class="ld high"></span><b>2</b> UK blames FSB for energy attack</a>
-        <a href="#story-iis-cve-2026-105519"><span class="ld crit"></span><b>3</b> IIS emergency fix: exploited, in KEV</a>
-        <a href="#story-kev-f5-nemesiis"><span class="ld crit"></span><b>4</b> NemesIIS goes ransomware: 3,395+ hosts; KEV</a>
-        <a href="#story-fortimanager-exploited"><span class="ld crit"></span><b>5</b> FortiManager flaw exploited in the wild</a>
-        <a href="#story-tankers-iran-suspected"><span class="ld high"></span><b>6</b> Up to 50 ships probed; propulsion access reported</a>
-        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>7</b> CyberAv3ngers targets safety logic</a>
-        <a href="#story-caspian-raven-gas"><span class="ld high"></span><b>8</b> Caspian Raven hits gas firms via VPNs</a>
-        <a href="#story-transnet-terminals-85"><span class="ld high"></span><b>9</b> Transnet restoring Cape Town after Navis hit</a>
-        <a href="#story-cirrus-link-ignition-mqtt"><span class="ld crit"></span><b>10</b> Ignition MQTT modules: two CVSS 9.8</a>
-        <a href="#story-codesys-vde-2026-169"><span class="ld crit"></span><b>11</b> PLC2Shell: ~40 CODESYS flaws</a>
-        <a href="#story-equinor-it-attack"><span class="ld high"></span><b>12</b> Equinor hit via Azure APIM flaw</a>
-        </div>
+        <a href="#story-uk-fsb-energy-attack"><span class="ld high"></span><b>1</b> UK blames FSB Centre 16 for energy attack</a>
+        <a href="#story-struvite-turntag"><span class="ld high"></span><b>2</b> TURNTAG silenced alarms on exposed PLCs</a>
+        <a href="#story-kev-f5-nemesiis"><span class="ld crit"></span><b>3</b> NemesIIS reaches FactoryTalk servers; worm</a>
+        <a href="#story-citrix-netscaler-svm"><span class="ld crit"></span><b>4</b> NetScaler SVM 9.4 bypass; use reported</a>
+        <a href="#story-iis-cve-2026-105519"><span class="ld crit"></span><b>5</b> IIS emergency fix: exploited, in KEV</a>
+        <a href="#story-deutz-serdia-supply-chain"><span class="ld high"></span><b>6</b> DEUTZ SerDia updater pushed a stealer</a>
+        <a href="#story-fortimanager-exploited"><span class="ld crit"></span><b>7</b> FortiManager flaw exploited in the wild</a>
+        <a href="#story-tankers-iran-suspected"><span class="ld high"></span><b>8</b> Up to 50 ships probed; propulsion access reported</a>
+        <a href="#story-atlas-copco-incident"><span class="ld high"></span><b>9</b> Atlas Copco compressor maker incident</a>
+        <a href="#story-cyberav3ngers-plc-logic"><span class="ld high"></span><b>10</b> CyberAv3ngers targets safety logic</a>
+      </div>
     </div>
 
   </div>
@@ -984,7 +980,7 @@
       <div class="trend">
         <span class="trend-tag">Threat actors</span>
         <b class="trend-head">Alarm-silencing PLC tooling has oil and gas in its sights</b>
-        <p>New detail on STRUVITE&rsquo;s TURNTAG tool (The Hacker News, 9&nbsp;December) shows the aim went beyond lockouts: alarm timers stretched, bypass and shutdown bits forced, limits moved and alarm notifications disabled on internet-exposed Rockwell CompactLogix and MicroLogix PLCs. Oil and gas sites were on the target list, though no oil and gas impact has been disclosed. One practical point stands out: the tool reportedly failed against CompactLogix with CIP Security enabled. Unit&nbsp;42&rsquo;s CyberAv3ngers research shows a separate crew also going after PLC logic and safety values. Exposure removal, controller write protection and alerting on alarm-setting changes matter more than waiting for patches (our read; see the top story and Threat Intelligence).</p>
+        <p>New detail on STRUVITE&rsquo;s TURNTAG tool (The Hacker News, 9&nbsp;December) shows the aim went beyond lockouts: alarm timers stretched, bypass and shutdown bits forced, limits moved and alarm notifications disabled on internet-exposed Rockwell CompactLogix and MicroLogix PLCs. Oil and gas sites were on the target list, though no oil and gas impact has been disclosed. One practical point stands out: the tool reportedly failed against CompactLogix with CIP Security enabled. Unit&nbsp;42&rsquo;s CyberAv3ngers research shows a separate crew also going after PLC logic and safety values. Exposure removal, controller write protection and alerting on alarm-setting changes matter more than waiting for patches (our read; see Threat Intelligence &amp; Research).</p>
         <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">The Hacker News</a>
       </div>
       <div class="trend">
@@ -996,19 +992,19 @@
       <div class="trend">
         <span class="trend-tag">Logistics</span>
         <b class="trend-head">Terminal and scheduling systems are the soft underbelly</b>
-        <p>Transnet&rsquo;s container terminals restarted on 8&nbsp;December after malware hit their Navis N4 terminal operating system, but Cape Town carriers were still waiting up to three days for stack access on 11&nbsp;December, The Loadstar reported. Brazil&rsquo;s Santos port authority says it has restored more than 90% of systems after an attack that reached about 170 virtual servers. Akira claims the Port of Greater Baton Rouge, which has not commented. In the confirmed cases, equipment kept working while scheduling, gate and dispatch systems stopped. Fuel and chemical terminals run on similar systems, so a tested manual fallback for loading and custody transfer is worth more than a fast rebuild (our read; see Incidents &amp; Attacks).</p>
+        <p>Transnet&rsquo;s container terminals restarted on 8&nbsp;December after malware hit their Navis N4 terminal operating system, but Cape Town carriers were still waiting up to three days for stack access on 11&nbsp;December, The Loadstar reported. At Brazil&rsquo;s Port of Santos, industry sources now put losses above BRL&nbsp;100&nbsp;million (unaudited, 12&nbsp;December); the port authority says more than 90% is restored, which terminal operators dispute. Akira claims the Port of Greater Baton Rouge, which has not commented. In the confirmed cases, equipment kept working while scheduling, gate and dispatch systems stopped. Fuel and chemical terminals run on similar systems, so a tested manual fallback for loading and custody transfer is worth more than a fast rebuild (our read; see Incidents &amp; Attacks).</p>
         <a href="https://theloadstar.com/transnet-eyes-capetown-port-back-online-monday-as-trucker-anger-grows/" class="source-link" target="_blank" rel="noopener">The Loadstar</a>
       </div>
       <div class="trend">
         <span class="trend-tag">Edge gear</span>
         <b class="trend-head">Perimeter and web servers remain the busiest way in</b>
-        <p>NemesIIS, the .NET flaw on IIS, has moved from webshells to ransomware: Huntress counts more than 3,300 compromised servers, Sorry and Weaxor operators now use it, and web shells turned up on 81 US government servers (SecurityWeek, 14&nbsp;December). Microsoft&rsquo;s emergency IIS fix for CVE-2026-105519 is also exploited and in KEV, and Fortinet says a FortiManager flaw is under attack. Caspian Raven sprayed FortiGate VPNs at gas firms, and the tanker probe points to FortiGate entry. No oil and gas OT compromise is tied to any of them, but these systems sit between corporate IT and control networks: patch them first, enforce MFA and hunt for webshells and tunnels (our read; see Critical Advisories).</p>
-        <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
+        <p>NemesIIS has reached OT vendor software: Rockwell&rsquo;s SD1803 lists FactoryTalk View SE and AssetCentre servers as exposed (apply Microsoft&rsquo;s .NET fix and restart), Siemens lists SiPass and Siveillance Video, and ESET reported a self-spreading worm on 14&nbsp;December on top of ransomware use. Citrix&rsquo;s NetScaler bulletins of 10&ndash;11&nbsp;December include a CVSS&nbsp;9.4 SVM authentication bypass with public exploit code and one reported AI-driven attack. Microsoft&rsquo;s IIS fix for CVE-2026-105519 and a FortiManager flaw are also exploited. No oil and gas OT compromise is tied to any of them, but these systems sit between corporate IT and control networks: patch them first, enforce MFA and hunt for webshells (our read; see Critical Advisories).</p>
+        <a href="https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1803.html" class="source-link" target="_blank" rel="noopener">Rockwell Automation</a>
       </div>
       <div class="trend">
         <span class="trend-tag">State actors</span>
         <b class="trend-head">Governments start naming the units behind energy attacks</b>
-        <p>On 14&nbsp;December the UK said Russia&rsquo;s FSB Centre&nbsp;16 was &ldquo;almost certainly&rdquo; behind a June attack on a British energy organisation, with limited impact, and sanctioned the unit; the same day the EU sanctioned Iran&rsquo;s IRGC-linked Shahid Kaveh unit over October sabotage of refrigeration controllers and small hydro sites in France. On 9&nbsp;December the UK said Iran was &ldquo;highly likely&rdquo; behind a July attack on industrial devices that disrupted a UK company. Naming and sanctions do not stop the activity, but they confirm that energy operators in Europe are live targets for two state services. NSPM-19 and the House legacy-OT hearing point the same way: inventory what is exposed and document compensating controls (our read; see Incidents &amp; Attacks and Regulation &amp; Policy).</p>
+        <p>On 14&nbsp;December the UK said Russia&rsquo;s FSB Centre&nbsp;16 was &ldquo;almost certainly&rdquo; behind a June attack on a British energy organisation, with limited impact, and sanctioned the unit; the same day the EU sanctioned Iran&rsquo;s IRGC-linked Shahid Kaveh unit over October sabotage of refrigeration controllers and small hydro sites in France. On 9&nbsp;December the UK said Iran was &ldquo;highly likely&rdquo; behind a July attack on industrial devices that disrupted a UK company. Naming and sanctions do not stop the activity, but they confirm that energy operators in Europe are live targets for two state services. NSPM-19 points the same way: inventory what is exposed and document compensating controls (our read; see Top Story and Regulation &amp; Policy).</p>
         <a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" class="source-link" target="_blank" rel="noopener">The Record</a>
       </div>
     </div>
@@ -1018,35 +1014,6 @@
   <div class="section">
     <div class="section-title">Incidents &amp; Attacks</div>
     <div class="card-grid">
-<div class="card" id="story-uk-fsb-energy-attack" data-published="2026-12-14">
-        <div class="card-header">
-          <span class="severity sev-high">High</span>
-          <span class="category">State-attributed attack &mdash; UK names Russia&rsquo;s FSB Centre&nbsp;16 for a June 2026 cyberattack on an unnamed UK energy-sector organisation, 14 Dec 2026; impact described as limited; no OT detail released; oil and gas relevance is editorial assessment</span>
-        </div>
-        <h3>UK says Russia&rsquo;s FSB was &ldquo;almost certainly&rdquo; behind a June attack on a British energy organisation and sanctions the unit</h3>
-        <p>The UK government said on 14&nbsp;December that the FSB&rsquo;s Centre&nbsp;16, Russia&rsquo;s signals-intelligence arm, was &ldquo;almost certainly&rdquo; behind a June 2026 cyberattack on an unnamed British energy-sector organisation, and sanctioned the unit. Officials called the impact limited, said it &ldquo;at no point threatened Britain&rsquo;s energy supply&rdquo; and called it the first known attack of its kind by the Russian state against the UK, without explaining what that means. The energy department, the NCSC and Ofgem briefed energy chief executives. The announcement came alongside Poland, whose December 2025 grid attack CERT Polska attributes to the same unit. Russia denies involvement. No detail on control systems has been released, so treat this as a state actor with proven willingness to hit energy targets, not as a confirmed OT compromise (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed attack, government attribution; OT impact not disclosed &mdash; <b>Confirmed vs claimed:</b> the June attack, the &ldquo;almost certainly&rdquo; FSB Centre&nbsp;16 attribution, the limited-impact statement and the sanctions are from the UK government as reported by The Record on 14&nbsp;December; the victim, its sub-sector, how long the intrusion lasted and whether any control system was reached have not been disclosed; Russia denies involvement</span>
-            <span class="ops-tag kev-off">No CVE disclosed; not KEV-related</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch &mdash; threat-actor activity</span>
-            <span class="ops-cc"><b>Action:</b> UK and European gas, oil and LNG operators: ask the NCSC/Ofgem briefing contacts or your ISAC for indicators tied to this activity and run them against VPN, firewall and remote-access logs back to May. Re-check that the IT/OT boundary at terminals, compressor stations and gas plants has no direct paths and that remote vendor access uses MFA and is logged. Review the CERT Polska report on the December 2025 Polish attack, which showed this unit reaching field devices through edge gear.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Indicator sweep and remote-access log review &mdash; 7 days; IT/OT boundary review &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-uk-fsb-energy-attack" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="og-uk-fsb-energy-attack">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span><a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" target="_blank" rel="noopener">The Record</a> (14 Dec 2026); <a href="https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain" target="_blank" rel="noopener">GOV.UK</a> (14 Dec 2026, sanctions announcement); oil and gas relevance is editorial assessment</span>
-          <span class="dot">&bull;</span>
-          <span>Attack June 2026; attribution and sanctions announced 14 Dec 2026</span>
-        </div>
-        <a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
 <div class="card" id="story-atlas-copco-incident" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
@@ -1139,13 +1106,13 @@
 <div class="card" id="story-akira-port-baton-rouge" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
-          <span class="category">Ransomware claim + law-enforcement action &mdash; Akira lists the Port of Greater Baton Rouge (10 Dec 2026, unverified, port silent, no disruption reported); police in 12 countries disrupt ~300 Akira servers and domains (announced 14 Dec 2026); oil and gas relevance is editorial assessment</span>
+          <span class="category">Ransomware claim + law-enforcement action &mdash; Akira lists the Port of Greater Baton Rouge (10 Dec 2026, unverified, port silent, no disruption reported); Europol/DOJ operation of 9 Dec seized 300+ servers and domains (announced 14 Dec 2026); leak site reportedly still online; oil and gas relevance is editorial assessment</span>
         </div>
-        <h3>Akira claims the Port of Greater Baton Rouge as police in 12 countries take down about 300 of the gang&rsquo;s servers</h3>
-        <p>The Akira ransomware group added the Port of Greater Baton Rouge to its leak site on 10&nbsp;December, claiming financial records, personal files and customer data. The port has made no statement, no operational impact has been reported and the claim is unverified. On 14&nbsp;December the US Justice Department said it worked with 12 countries to seize or disrupt about 300 Akira servers and domains on 9&nbsp;December; one affiliate was arrested in Romania. Akira is linked to more than 12,000 attacks. No decryptor was announced, and takedowns of this kind rarely end a group&rsquo;s operations for long. The port sits among Louisiana&rsquo;s refining and petrochemical plants, so terminal operators and shippers there should treat the claim as a warning sign (editorial assessment).</p>
+        <h3>Akira claims the Port of Greater Baton Rouge as a 12-country operation seizes 300-plus of its servers, though its leak site stays online</h3>
+        <p>The Akira ransomware group added the Port of Greater Baton Rouge to its leak site on 10&nbsp;December, claiming financial records, personal files and customer data; the port has made no statement and no operational impact is reported. On 14&nbsp;December Europol and the US Justice Department announced a 9&nbsp;December operation that seized more than 300 servers and domains and over &euro;3&nbsp;million, with one arrest in Romania tied to bulletproof hosting. Europol links Akira to more than 12,000 victims and &euro;355&nbsp;million extorted; the DOJ counts at least 1,830 US attacks. BleepingComputer reports the leak site is still online. The port sits among Louisiana&rsquo;s refineries and petrochemical plants, so terminal operators and shippers should treat the claim as a warning sign (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Unverified ransomware claim; takedown confirmed &mdash; <b>Confirmed vs claimed:</b> CLAIM only for the port &mdash; the listing and claimed data types come from Akira&rsquo;s leak site as reported by Breach News; the port has not confirmed an incident and no operational impact is reported; the takedown, server count, arrest and 12,000-attack figure are from the US Justice Department, FBI and Europol as reported by The Record on 14&nbsp;December; the port&rsquo;s energy role is editorial assessment</span>
+            <span class="ops-tag ex-info"><span class="d"></span>Unverified ransomware claim; takedown confirmed &mdash; <b>Confirmed vs claimed:</b> CLAIM only for the port &mdash; the listing and claimed data types come from Akira&rsquo;s leak site as reported by Breach News; the port has not confirmed an incident and no operational impact is reported; the operation, seizures, arrest and victim and ransom figures are from Europol and the US Justice Department (14&nbsp;December); that the leak site remains online is BleepingComputer&rsquo;s report; the port&rsquo;s energy role is editorial assessment</span>
             <span class="ops-tag kev-off">No CVE disclosed; not KEV-related</span>
           </div>
           <div class="ops-row">
@@ -1159,14 +1126,43 @@
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://breachnews.com/ransomware/akira-claims-port-of-greater-baton-rouge/" target="_blank" rel="noopener">Breach News</a> (10 Dec 2026, Akira leak-site listing); <a href="https://therecord.media/akira-ransomware-takedown" target="_blank" rel="noopener">The Record</a> (14 Dec 2026, takedown); oil and gas relevance is editorial assessment</span>
+          <span><a href="https://breachnews.com/ransomware/akira-claims-port-of-greater-baton-rouge/" target="_blank" rel="noopener">Breach News</a> (10 Dec 2026, leak-site listing); <a href="https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation" target="_blank" rel="noopener">Europol</a> and <a href="https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks" target="_blank" rel="noopener">US Justice Department</a> (14 Dec 2026); <a href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/" target="_blank" rel="noopener">BleepingComputer</a>; oil and gas relevance is editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>Leak-site listing 10 Dec 2026; takedown 9 Dec 2026, announced 14 Dec 2026; no statement from the port as of 14 Dec 2026</span>
+          <span>Leak-site listing 10 Dec 2026; operation 9 Dec 2026, announced 14 Dec 2026; no statement from the port as of 14 Dec 2026</span>
         </div>
-        <a href="https://therecord.media/akira-ransomware-takedown" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-tankers-iran-suspected" data-published="2026-12-11">
+<div class="card" id="story-deutz-serdia-supply-chain" data-published="2026-12-14">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Software supply-chain attack &mdash; DEUTZ SerDia engine-diagnostic updater; Microsoft Threat Intelligence analysis (14 Dec 2026), first reported by Field Effect; malicious updates 2&ndash;3 Dec 2026; no CVE; oil and gas relevance (DEUTZ engines on pumps, compressors, gensets and well-service equipment) is editorial assessment</span>
+        </div>
+        <h3>Hackers turned the updater for DEUTZ&rsquo;s SerDia engine-diagnostic software into a credential stealer, reaching 1,000+ devices at hundreds of firms</h3>
+        <p>Microsoft said on 14&nbsp;December that attackers breached the hosting service behind deutz-diagnose.de, the update channel for SerDia, the official diagnostic software for engines made by Germany&rsquo;s DEUTZ AG. From 2&nbsp;December the official updater began installing beacons, and early on 3&nbsp;December it pushed credential-stealing scripts at scale, reaching more than a thousand devices across hundreds of organizations. The scripts go after saved browser logins, Windows credentials, SSH keys, cloud and Git tokens, and VPN and remote-access settings. Microsoft says an AI-driven attack framework, possibly derived from ARTEX, rewrote the script seven times in under two hours. SerDia runs on the service laptops technicians plug into engines in generators, pumps, vehicles and machinery, so stolen remote-access settings could open a path to plant networks (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed supply-chain compromise, credential theft &mdash; <b>Confirmed vs claimed:</b> the breach of the update-hosting service, the 2&ndash;3&nbsp;December timeline, the scale (&ldquo;over a thousand devices across hundreds of enterprises&rdquo;), the credential types the scripts target and the agentic-framework assessment come from Microsoft Threat Intelligence (14&nbsp;December); Microsoft holds lower confidence in the ARTEX link and notes ARTEX is used by several unrelated actors; it says the official installer origin serdia.deutz.com is not confirmed as affected and it could not confirm the exact update script was modified; the target list describes what the scripts could collect, not a confirmed inventory of stolen data; affected sectors are not named and no engine-control or OT impact has been reported; DEUTZ has said the attack used an external service provider&rsquo;s infrastructure (as reported)</span>
+            <span class="ops-tag kev-off">No CVE &mdash; a compromised vendor update channel, not a product flaw</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; block the updater, hunt, rebuild and rotate credentials</span>
+            <span class="ops-cc"><b>Action:</b> Oil and gas operators and contractors that service DEUTZ engines on pumps, compressors, generator sets, drilling and well-service equipment: block or disable the DEUTZ update tool until DEUTZ publishes verified guidance; hunt for files named zz9911* in Startup, staging and Group Policy startup paths and for traffic to deutz-diagnose[.]de since 2&nbsp;December; rebuild affected laptops; and rotate VPN, remote-access, cloud, Git, SSH and browser-stored credentials from a clean device. Treat diagnostic and service laptops as OT-connected assets and let them reach plant networks only through a controlled jump host.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Updater block and indicator hunt &mdash; 72 hours; credential rotation &mdash; 7 days; service-laptop access policy &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-deutz-serdia-supply-chain" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="og-deutz-serdia-supply-chain">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Microsoft Threat Intelligence (14 Dec 2026); <a href="https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz" target="_blank" rel="noopener">Field Effect</a> (first report); SecurityWeek (15 Dec 2026); oil and gas relevance is editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>Microsoft analysis 14 Dec 2026; malicious updates 2&ndash;3 Dec 2026</span>
+        </div>
+        <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+      <div class="card" id="story-tankers-iran-suspected" data-published="2026-12-11">
         <div class="card-header">
           <span class="severity sev-high">High</span>
           <span class="category">Incident &mdash; Update 11 Dec 2026: US officials investigating suspected cyberattacks on up to 50 ships carrying oil, LPG, chemicals and other hazardous cargo; reported IT and OT access including a supertanker&rsquo;s propulsion system; attribution unsettled; no operational disruption found on boarded vessels</span>
@@ -1233,7 +1229,36 @@
   <div class="section">
     <div class="section-title">Threat Intelligence &amp; Research</div>
     <div class="card-grid">
-<div class="card" id="story-caspian-raven-gas" data-published="2026-12-11">
+<div class="card" id="story-struvite-turntag" data-published="2026-12-09">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Threat research &mdash; Dragos: STRUVITE&rsquo;s TURNTAG tool rewrote alarm timers, bypass bits and limits on exposed Rockwell PLCs (waves 26&ndash;31 Jul 2026, disclosed 9 Dec 2026); confirmed lockouts at US water utilities; oil and gas sites on the target list, no oil and gas impact disclosed; no CVE</span>
+        </div>
+        <h3>STRUVITE&rsquo;s TURNTAG tool silenced alarms and forced shutdown bits on exposed Rockwell PLCs, and oil and gas sites were on its target list</h3>
+        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE which locked operators out of more than 2,000 PLCs at over 100 US water utilities in late July. Its TURNTAG tool, a small Python script, reads and writes controller values like an operator: it extended alarm and fault timers, forced bypass and shutdown bits, moved limits out of range and disabled or redirected alarm notifications. The Hacker News reports it targeted internet-exposed Rockwell CompactLogix and MicroLogix PLCs at water, wastewater, oil and gas and manufacturing sites, altered about 97% of controllers hit, and failed against CompactLogix with CIP Security enabled. No oil and gas impact is disclosed; no nation is named. Silenced alarms at a compressor station or tank farm are a safety problem, not just downtime (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (US water, July 2026); oil and gas targeting reported, no oil and gas impact disclosed &mdash; <b>Confirmed vs claimed:</b> the group, the July lockouts and the 2,000-PLC and 100-utility counts are Dragos findings as reported by Reuters on 9&nbsp;December; the TURNTAG behaviour, the two waves (about 1,800 MicroLogix, then about 300 CompactLogix), the 97% figure, the oil and gas targeting and the CIP Security failure come from The Hacker News&rsquo; 9&nbsp;December report on Dragos&rsquo; research; The Hacker News reports an overlap with the CyberAv3ngers/BAUXITE persona while Reuters reported Dragos calling STRUVITE distinct, so sources differ; Dragos&rsquo; suspicion that an LLM produced target values is low confidence; no oil and gas victim is named and there is no state attribution</span>
+            <span class="ops-tag kev-off">No CVE &mdash; abuses exposed, unauthenticated PLC access; not KEV-related</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch &mdash; exposure and configuration issue</span>
+            <span class="ops-cc"><b>Action:</b> Find and remove every PLC, HMI and gateway reachable from the internet (EtherNet/IP on port 44818 in particular) at well sites, compressor and pump stations, gas plants and terminals, including those behind cellular modems and vendor gateways; put any needed remote access behind a VPN with MFA. On CompactLogix, enable CIP Security where the platform supports it, which reportedly stopped TURNTAG; elsewhere use run/program key switches or controller passwords. Alert on configuration writes, mode changes and changes to alarm timers, bypass bits and limits, and keep known-good copies of programs, setpoints and alarm settings so changes can be reversed. Ask your OT monitoring vendor for TURNTAG detection content.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet exposure sweep &mdash; 72 hours; controller write protection, CIP Security review and change alerting &mdash; 14 days; restore-from-known-good drill &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-struvite-turntag" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="og-struvite-turntag">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span><a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" target="_blank" rel="noopener">The Hacker News</a> (9 Dec 2026, TURNTAG behaviour, targets and CIP Security detail); <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" target="_blank" rel="noopener">Reuters via Yahoo News</a> (9 Dec 2026, Dragos disclosure); <a href="https://otecosystem.com/turntag-malware-struvite-water-utilities-plc/" target="_blank" rel="noopener">OT Ecosystem</a> (secondary; wave counts differ between sources); site examples are editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>Activity tracked since Mar 2026; waves 26&ndash;27 Jul and 28&ndash;31 Jul 2026; Dragos disclosure and THN detail 9 Dec 2026</span>
+        </div>
+        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+      <div class="card" id="story-caspian-raven-gas" data-published="2026-12-11">
         <div class="card-header">
           <span class="severity sev-high">High</span>
           <span class="category">Threat intelligence &mdash; Check Point &ldquo;Caspian Raven&rdquo; espionage campaign (reported 11 Dec 2026): government, energy, defense, aviation and mining targets in Central Asia and the Caucasus; gas companies stood out; FortiGate SSL VPN and Outlook Web Access targeting; no ICS disruption reported</span>
@@ -1333,34 +1358,63 @@
 <div class="card" id="story-kev-f5-nemesiis" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
-          <span class="category">Active exploitation &mdash; Update 14 Dec 2026: NemesIIS .NET Framework CVE-2026-142748 (CVSS 9.8) now used by ransomware gangs; 3,395+ servers at 3,066 organisations compromised; 81 US government servers web-shelled; CISA KEV also lists F5 BIG-IP APM CVE-2026-145717 and Linux kernel CVE-2026-52910 (9 Dec); IT/edge items, oil and gas relevance is editorial assessment</span>
+          <span class="category">Active exploitation &mdash; Update: NemesIIS, ASP.NET/.NET Framework on IIS CVE-2026-142748 (CVSS 9.8; fixed 8 Dec 2026; CISA KEV 9 Dec; CISA alert revised 14 Dec); Rockwell SD1803 lists FactoryTalk View SE and AssetCentre; Siemens SSA-774070 lists SiPass and Siveillance Video; ESET reports a self-spreading worm; no confirmed plant-device compromise</span>
         </div>
-        <h3>NemesIIS moves to ransomware with more than 3,300 IIS servers compromised, while CISA&rsquo;s KEV list also flags an F5 remote-access bug and a Linux root flaw</h3>
-        <p>Exploitation of NemesIIS, CVE-2026-142748, a CVSS&nbsp;9.8 unauthenticated code-execution flaw in .NET Framework on IIS, keeps growing: Huntress counted at least 3,395 compromised servers at 3,066 organisations by 12&nbsp;December, up from about 2,261 two days earlier. SecurityWeek reported on 14&nbsp;December that the Sorry and Weaxor ransomware gangs now use it, CISA flagged ransomware use on 12&nbsp;December, and Infrawatch found web shells on 81 US government servers, attributed to a Chinese-speaking actor likely using the ARTEX AI pentest framework. December Patch Tuesday fixes it. CISA&rsquo;s 9&nbsp;December KEV additions also cover F5 BIG-IP APM CVE-2026-145717 and Linux kernel CVE-2026-52910. IIS hosts many historian, MES and SCADA web clients (editorial assessment).</p>
+        <h3>NemesIIS reaches control-room software: Rockwell says FactoryTalk View SE and AssetCentre servers are exposed as a self-spreading worm joins ransomware gangs</h3>
+        <p>NemesIIS, CVE-2026-142748, is a CVSS&nbsp;9.8 unauthenticated code-execution flaw in ASP.NET on .NET Framework served by IIS. Microsoft fixed it on 8&nbsp;December, CISA added it to KEV on 9&nbsp;December and revised its alert on 14&nbsp;December. Rockwell&rsquo;s advisory SD1803 lists FactoryTalk View SE and FactoryTalk AssetCentre (all released versions) and FactoryTalk Services Platform 6.60 and 17.00 with optional components; no Rockwell update is needed, only Microsoft&rsquo;s .NET update and a restart. Siemens SSA-774070 covers SiPass and Siveillance Video. Huntress counted 3,395 compromised servers at about 3,066 organisations by 12&nbsp;December, ransomware gangs now use the flaw, and ESET reported a self-spreading worm on 14&nbsp;December. The exposure is in vendor software on Windows servers; no plant-device compromise is confirmed.</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Actively exploited (KEV), ransomware use &mdash; <b>Confirmed vs claimed:</b> the compromise counts are Huntress figures, the ransomware use is from Huntress, Palo Alto Networks, Sophos and CISA, and the government-server count and actor description are Infrawatch findings, all as reported by SecurityWeek on 14&nbsp;December; the KEV listings are from CISA&rsquo;s 9&nbsp;December alert; no OT or oil and gas victim is reported; plant exposure is editorial assessment</span>
-            <span class="ops-tag kev-on">NemesIIS, F5 APM and Linux kernel flaws in CISA KEV</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Actively exploited (KEV), ransomware and worm use &mdash; <b>Confirmed vs claimed:</b> the CVE, score, fix and KEV dates are from Microsoft and CISA (alert of 10&nbsp;December, revised 14&nbsp;December); the affected Rockwell products and the &ldquo;apply the .NET update and restart&rdquo; guidance are from Rockwell SD1803; SiPass and Siveillance Video are from Siemens SSA-774070; compromise counts are Huntress figures and ransomware use was reported by SecurityWeek on 14&nbsp;December; the worm is ESET&rsquo;s finding as reported by NeoTeo; no oil and gas victim or controller compromise is reported, and plant exposure is editorial assessment</span>
+            <span class="ops-tag kev-on">CVE-2026-142748 in CISA KEV (9 Dec 2026); F5 BIG-IP APM CVE-2026-145717 also added 9 Dec</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-yes">Fixes available &mdash; .NET (December Patch Tuesday), HTTP.sys (8 Dec), F5, Linux kernel</span>
-            <span class="ops-cc"><b>Action:</b> Patch .NET Framework and the IIS2Bleed HTTP.sys fix on every IIS server that hosts HMI web clients, historian portals, MES or reporting in the DMZ or OT, starting with anything reachable from corporate IT or the internet. Where compromise is possible, hunt for webshells and new accounts, rotate ASP.NET machine keys, and check that backups of OT servers are offline. Patch any BIG-IP APM that brokers remote access to plants or terminals, and schedule the Linux kernel fix on Linux-based OT servers and gateways.</span>
+            <span class="ops-tag patch-yes">Fix available &mdash; Microsoft .NET Framework update; no Rockwell product update needed</span>
+            <span class="ops-cc"><b>Action:</b> Install the .NET Framework update on every FactoryTalk View SE, AssetCentre and Services Platform server and restart as Rockwell directs, starting with servers reachable from corporate IT. Do the same on historian, MES and HMI web servers running IIS in the DMZ and OT network, and on SiPass or Siveillance servers at plants and terminals. Where compromise is possible, hunt for webshells and new accounts, rotate ASP.NET machine keys and confirm OT server backups are offline. Patch any BIG-IP APM that brokers remote access to sites.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> IIS/.NET and BIG-IP APM reachable from IT or the internet &mdash; 48 hours; webshell hunt and machine-key rotation &mdash; 7 days; Linux kernel &mdash; 30 days</span>
+            <span class="ops-sla"><b>Suggested SLA:</b> FactoryTalk and IIS servers reachable from IT or the internet &mdash; 48 hours; all other OT IIS/.NET servers &mdash; 7 days; webshell hunt and key rotation &mdash; 7 days</span>
             <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-kev-f5-nemesiis" data-placeholder="Assign&hellip;"></span></span>
             <button class="status-pill st-open" data-key="og-kev-f5-nemesiis">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span><a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener">SecurityWeek</a> (14 Dec 2026, ransomware use and government servers); <a href="https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/" target="_blank" rel="noopener">SecurityWeek</a> (10 Dec 2026, NemesIIS surge); <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV alert</a> (9 Dec 2026); cross-sector item &mdash; oil and gas relevance is editorial assessment</span>
+          <span><a href="https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1803.html" target="_blank" rel="noopener">Rockwell Automation SD1803</a>; <a href="https://cert-portal.siemens.com/productcert/html/ssa-774070.html" target="_blank" rel="noopener">Siemens SSA-774070</a>; <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching" target="_blank" rel="noopener">CISA alert</a> (10 Dec 2026, revised 14 Dec); <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener">SecurityWeek</a> (14 Dec 2026); <a href="https://www.neoteo.com/en/eset-reports-a-self-spreading-nemesiis-worm" target="_blank" rel="noopener">NeoTeo</a> (ESET worm report); cross-sector item &mdash; oil and gas relevance is editorial assessment</span>
           <span class="dot">&bull;</span>
-          <span>KEV additions 9 Dec 2026; Huntress count as of 12 Dec 2026; ransomware use and government intrusions reported 14 Dec 2026</span>
+          <span>Fix 8 Dec 2026; KEV 9 Dec 2026; CISA alert revision, ransomware and worm reports 14 Dec 2026</span>
         </div>
-        <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1803.html" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-fortimanager-exploited" data-published="2026-12-10">
+<div class="card" id="story-citrix-netscaler-svm" data-published="2026-12-15">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Edge/remote-access advisory &mdash; Citrix bulletins CTX697390 and CTX697402 (10&ndash;11 Dec 2026): 14 flaws, six critical (CVSS 4.0 9.3&ndash;9.4) in NetScaler ADC, Gateway, SVM and Console; CVE-2026-141110 SVM authentication bypass (9.4); public proof of concept since 13 Dec; exploitation reported by one vendor 15 Dec; oil and gas relevance is editorial assessment</span>
+        </div>
+        <h3>Citrix NetScaler fixes six critical flaws, and a public exploit for the SVM authentication bypass is already reported in use</h3>
+        <p>Citrix published bulletins CTX697390 and CTX697402 on 10&ndash;11&nbsp;December covering 14 flaws in NetScaler ADC, NetScaler Gateway, the SDX management service VM (SVM) and NetScaler Console; six are rated critical at CVSS&nbsp;4.0 scores of 9.3&ndash;9.4. The most urgent, CVE-2026-141110, is a 9.4 authentication bypass in the SVM that needs network reach to its management IP. Proof-of-concept code has been public since 13&nbsp;December, and on 15&nbsp;December Defused Cyber reported a suspected AI agent exploiting the SVM flaw and stealing configurations in an attack of about six hours. Fixes are in 14.1-73.64 and 13.1-64.43, and Console 14.1-74.36. NetScaler Gateway is a common remote-access front door for refinery, pipeline and terminal engineers, so stolen configurations can map the way in (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Exploitation reported (single vendor); proof of concept public &mdash; <b>Confirmed vs claimed:</b> the bulletins, flaw count, severities, the SVM bypass and fixed versions come from Citrix&rsquo;s bulletins as summarised by Orca Security and Rescana; the public proof of concept dates from 13&nbsp;December; the AI-agent exploitation is one firm&rsquo;s report (Defused Cyber, via The Hacker News, 15&nbsp;December) and is not independently confirmed; no oil and gas victim is reported</span>
+            <span class="ops-tag kev-off">CVE-2026-141110 &mdash; no CISA KEV listing found for this edition</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-yes">Fixed &mdash; NetScaler 14.1-73.64 / 13.1-64.43; Console 14.1-74.36</span>
+            <span class="ops-cc"><b>Action:</b> Upgrade NetScaler ADC, Gateway, SDX/SVM and Console to the fixed builds, starting with appliances that front remote access to plants, pipelines and terminals. Make sure SVM and Console management addresses are reachable only from a management network, never from the internet or general corporate IT. After patching, review appliance configurations and admin accounts for changes since 13&nbsp;December and rotate any credentials or keys stored in them.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet-facing Gateway/ADC and any reachable SVM &mdash; 48 hours; remaining appliances &mdash; 7 days; configuration and credential review &mdash; 7 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-citrix-netscaler-svm" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="og-citrix-netscaler-svm">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span><a href="https://orca.security/resources/blog/six-critical-citrix-netscaler-vulnerabilities-enable-unauthenticated-rce-and-authentication-bypass/" target="_blank" rel="noopener">Orca Security</a> (bulletin analysis); <a href="https://rescana.com/post/citrix-netscaler-ctx697390-flaws-need-no-login-to-crash-appliances-or-possibly-run-code-update-now" target="_blank" rel="noopener">Rescana</a>; Defused Cyber via The Hacker News (15 Dec 2026); cross-sector item &mdash; oil and gas relevance is editorial assessment</span>
+          <span class="dot">&bull;</span>
+          <span>Bulletins 10&ndash;11 Dec 2026; proof of concept 13 Dec 2026; exploitation report 15 Dec 2026</span>
+        </div>
+        <a href="https://orca.security/resources/blog/six-critical-citrix-netscaler-vulnerabilities-enable-unauthenticated-rce-and-authentication-bypass/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+      <div class="card" id="story-fortimanager-exploited" data-published="2026-12-10">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
           <span class="category">Active exploitation &mdash; Fortinet FortiManager / FortiAnalyzer CVE-2026-147577 (CVSS 9.6), exploited in the wild on FortiManager, disclosed 10 Dec 2026; fixed in 8.0.3 and 7.6.9; KEV status not stated; cross-sector item, oil and gas relevance is editorial assessment</span>
@@ -1486,7 +1540,7 @@
           <span class="category">Advisory &mdash; ICS Patch Tuesday (9 Dec 2026): Siemens 13 advisories (about 30 flaws), Schneider PowerLogic Engineering Suite plus Node2Shell and PLC2Shell impact advisories, ABB and Phoenix Contact notices; no exploitation reported</span>
         </div>
         <h3>December ICS Patch Tuesday: Siemens lists critical flaws in SENTRON and SICAM tools, and Schneider flags exposed database credentials in PowerLogic Engineering Suite</h3>
-        <p>Siemens published 13 new advisories covering about 30 vulnerabilities on 9&nbsp;December. SecurityWeek lists critical code-execution flaws in the SICAM FCM Configurator and the SENTRON 7KT PAC1261 Data Manager, and high-severity issues in SIMATIC S7-1500 controllers, SIMATIC PCS, COMOS, Polarion and others; some fixes are not yet released, and Siemens&rsquo; advisory for the SICAM tool still lists no fix (see the NGINX2Root card). Schneider Electric issued a high-severity advisory on PowerLogic Engineering Suite exposing database credentials, plus impact advisories for Node2Shell and the CODESYS PLC2Shell flaws; ABB covered Node2Shell and products including APROL, and Phoenix Contact covered PHP2Shell. No exploitation is reported. S7-1500, PCS and APROL all run in gas plants and refineries (editorial assessment).</p>
+        <p>Siemens published 13 new advisories covering about 30 vulnerabilities on 9&nbsp;December. SecurityWeek lists critical code-execution flaws in the SICAM FCM Configurator and the SENTRON 7KT PAC1261 Data Manager, and high-severity issues in SIMATIC S7-1500 controllers, SIMATIC PCS, COMOS, Polarion and others; some fixes are not yet released, and Siemens&rsquo; advisory for the SICAM tool still lists no fix. Schneider Electric issued a high-severity advisory on PowerLogic Engineering Suite exposing database credentials, plus impact advisories for Node2Shell and the CODESYS PLC2Shell flaws; ABB covered Node2Shell and products including APROL, and Phoenix Contact covered PHP2Shell. No exploitation is reported. S7-1500, PCS and APROL all run in gas plants and refineries (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
             <span class="ops-tag ex-none"><span class="d"></span>No exploitation reported &mdash; <b>Confirmed vs claimed:</b> advisory counts, products and severities are from SecurityWeek&rsquo;s 9&nbsp;December roundup of the vendor advisories; CVE IDs and per-product fix status sit in the vendor advisories, which were not each reviewed here; the SICAM FCM Configurator no-fix status is from Siemens SSA-924499; no attacks reported</span>
@@ -1510,37 +1564,7 @@
         <a href="https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
-<div class="card" id="story-teamviewer-cve-2026-125690" data-published="2026-12-07">
-        <div class="card-header">
-          <span class="severity sev-high">High</span>
-          <span class="category">Vendor PSIRT &mdash; TeamViewer security bulletin (7 Dec 2026); CVE-2026-125690, CVSS 10.0; TeamViewer Remote, Tensor and ONE affected; cross-sector item, oil and gas relevance is editorial assessment</span>
-        </div>
-        <h3>TeamViewer fixes a CVSS&nbsp;10.0 code-execution chain in its clients, a common remote-access route onto pipeline and refinery control networks</h3>
-        <p>TeamViewer published a bulletin on 7&nbsp;December for CVE-2026-125690, a vulnerability chain rated CVSS&nbsp;10.0 that could let a network attacker run code on TeamViewer Remote, Tensor and ONE clients; DEX, Frontline and Engage are not affected. A researcher reported it through the bug-bounty program on 4&nbsp;December, details are being withheld, and TeamViewer has seen no exploitation. watchTowr says it reproduced the issue and that some preconditions apply. As a stopgap, affected clients now accept connections only from partners they have connected to before; if you cannot update, stop TeamViewer services. TeamViewer often sits on pipeline control-room HMIs, compressor-station workstations and contractor laptops at refineries and terminals, so an unpatched client can be a direct path into the control network (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>No exploitation reported &mdash; <b>Confirmed vs claimed:</b> the CVE, the CVSS&nbsp;10.0 rating, the affected products, the remote code-execution impact, the interim connection restriction and the absence of known exploitation come from TeamViewer&rsquo;s bulletin as reported by The Hacker News and Security Affairs; the reproduction and preconditions are watchTowr&rsquo;s own statement; technical details and exact fixed versions are withheld beyond &ldquo;the latest version&rdquo;</span>
-            <span class="ops-tag kev-off">CVE-2026-125690 &mdash; not in CISA KEV</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-yes">Patch available &mdash; latest TeamViewer Remote, Tensor and ONE clients</span>
-            <span class="ops-cc"><b>Action:</b> Inventory every TeamViewer install in OT &mdash; control-room HMIs, engineering workstations, SCADA servers, jump hosts and contractor laptops used at terminals and stations &mdash; and update it now; stop the service where you cannot. Remove it where it is not needed. Where it stays, allow-list accounts, require MFA and on-site approval of each session, and log sessions; watchTowr suggests blocking TeamViewer DNS and port 5938 on networks that do not use it. Prefer a brokered remote-access path into OT.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Inventory and update of TeamViewer clients in OT &mdash; 7 days; remove or restrict unmanaged remote-access tools &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-teamviewer-cve-2026-125690" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="og-teamviewer-cve-2026-125690">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener">The Hacker News</a> (Dec 2026); <a href="https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html" target="_blank" rel="noopener">Security Affairs</a> (8 Dec 2026); TeamViewer security bulletin (7 Dec 2026); cross-sector item &mdash; oil and gas relevance is editorial assessment</span>
-          <span class="dot">&bull;</span>
-          <span>Reported to TeamViewer 4 Dec 2026; bulletin published 7 Dec 2026</span>
-        </div>
-        <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-      </div>
+</div>
   </div>
 
   <!-- SECTION: Regulation &amp; Policy -->
@@ -1605,36 +1629,6 @@
           <span>Signed 11 Dec 2026; first deadlines late Dec 2026 to Mar 2027; end-of-life replacement by Dec 2027, subject to funding</span>
         </div>
         <a href="https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-
-<div class="card" id="story-house-legacy-ot-hearing" data-published="2026-12-10">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Policy &mdash; US House Homeland Security Subcommittee on Cybersecurity and Infrastructure Protection hearing on legacy OT (10 Dec 2026); witnesses from Dragos, the OT Cybersecurity Coalition and the Institute for Security and Technology; no bill named; no CVE</span>
-        </div>
-        <h3>House hearing told that legacy OT leaves utilities exposed and that agentic AI is lowering the skill needed to attack it</h3>
-        <p>A House Homeland Security subcommittee heard on 10&nbsp;December from Robert M. Lee (Dragos), Tatyana Bolton (OT Cybersecurity Coalition) and Nick Leiserson (Institute for Security and Technology) on outdated operational technology at power, water and other utilities. Lee warned that a cyberattack could cause physical damage, such as an explosion or knock-on effects across a regional grid. Bolton said about 70% of OT cannot be fixed with weekly vendor patches and urged secure-by-design hardware and cyber-informed engineering. Leiserson said agentic AI lowers the skill needed to attack and described legacy infrastructure as technical debt. No specific bill was named. The &ldquo;cannot patch&rdquo; framing points toward documented compensating controls as the expected answer for old field equipment (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Congressional testimony &mdash; <b>Confirmed vs claimed:</b> the witnesses and their points are as reported by The Washington Times on 10&nbsp;December; the 70% figure is a witness estimate, not an official statistic; no legislation or regulatory action has followed; oil and gas was not singled out in the reporting</span>
-            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; legacy-asset planning</span>
-            <span class="ops-cc"><b>Action:</b> List the controllers, HMIs, safety systems and RTUs at production, pipeline and terminal sites that cannot be patched on a routine cycle, and record the compensating controls for each: segmentation, no internet exposure, controller write protection and monitoring. Where equipment is due for replacement, add secure-by-design and cyber-informed engineering requirements, such as authenticated protocols and manual safety backstops, to procurement specifications.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Unpatchable-asset list with compensating controls &mdash; 30 days; procurement requirement update &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="og-house-legacy-ot-hearing" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="og-house-legacy-ot-hearing">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span><a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" target="_blank" rel="noopener">The Washington Times</a> (10 Dec 2026); oil and gas relevance is editorial assessment</span>
-          <span class="dot">&bull;</span>
-          <span>Hearing 10 Dec 2026; no bill named</span>
-        </div>
-        <a href="https://www.washingtontimes.com/news/2026/dec/10/outdated-tech-exposes-critical-infrastructure-cyberattacks-key/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
 
 <div class="card" id="story-texas-rrc-ai-warning" data-published="2026-12-03">
