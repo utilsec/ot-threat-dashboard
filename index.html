@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Fri, 25 Dec 2026, 4:14 PM ET</span>
+        <span>Generated Fri, 25 Dec 2026, 10:19 PM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: All Critical Infrastructure</span>
       </div>
@@ -844,7 +844,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:55.0%;"></span></div>
-      <div class="tl-why"><b>Why 5.5 (Medium):</b> One attack on control systems is confirmed, with full recovery not yet confirmed; no new plant or grid disruption.<br><b>Top threat:</b> ZeroTier breach: intruders may have reached keys to customer networks, some linked to industrial sites. No misuse is reported.<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium plant (20&nbsp;November); staged restart announced 30&nbsp;November.<br><b>Also watching:</b> CAREL refrigeration supervisors, exploited in November; Poland&rsquo;s energy firms; exploited firewalls; NemesIIS ransomware; PLC2Shell fixes; PaperCut, no patch until 28&nbsp;December.<br><b>What would raise it:</b> ZeroTier access used against a plant, or a confirmed attack disrupting control systems in more than one sector.</div>
+      <div class="tl-why"><b>Why 5.5 (Medium):</b> One attack on control systems is confirmed, with full recovery not yet confirmed; no new plant or grid shutdown.<br><b>Top threat:</b> ZeroTier breach: intruders may have reached keys to customer networks, some linked to industrial sites. No misuse is reported.<br><b>Confirmed OT attack:</b> Peninsula Energy&rsquo;s Wyoming uranium plant (20&nbsp;November); staged restart announced 30&nbsp;November.<br><b>Also watching:</b> French water operators, one of which lost its site data feed; Teltonika routers; CAREL cooling supervisors; Poland&rsquo;s energy firms; exploited firewalls; NemesIIS; PLC2Shell.<br><b>What would raise it:</b> ZeroTier access used against a plant, or a confirmed attack disrupting control systems in more than one sector.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -893,12 +893,12 @@
         <p>ZeroTier, whose software joins remote sites into one private network, said late on 24&nbsp;December (US Eastern time) that intruders were inside its systems from 18 to 22&nbsp;December. It cannot rule out that they reached the keys controlling the networks it hosts for customers. Someone holding those keys could add their own device to a customer&rsquo;s network. ZeroTier has no evidence that this happened and says traffic stays encrypted end to end, but it is telling users to build new networks and move every device across. This matters in plants because ZeroTier runs on Teltonika and MikroTik routers and some Advantech models, and published guides show it being used to reach PLCs and building controllers. An unknown device on such a network could sit one step from a controller. Find out today whether any of your sites or integrators use it (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed breach of a remote-access provider; no customer network reported misused &mdash; <b>Confirmed vs claimed:</b> the 18&ndash;22&nbsp;December access window, detection on 21&nbsp;December, the access to ZeroTier&rsquo;s internal network, databases and limited billing data (and potentially code repositories) and the possible exposure of ZeroTier-hosted controller keys are ZeroTier&rsquo;s own preliminary findings, read for this edition through copies of its customer notice and press reports because its status page could not be opened directly; account data that may have been accessed includes administrator names and email addresses, network and device names and IDs, and hashed passwords; ZeroTier says it cannot confirm whether the keys were accessed; ZeroTier says it has since rotated its own credentials and keys and patched flaws, and will bring in outside forensics experts; no further update was found by the afternoon of 25&nbsp;December; the entry route, the attacker and the number of customers affected have not been disclosed; the notice speaks only of ZeroTier-hosted keys and does not explicitly clear self-hosted controllers; no industrial victim has been reported, and the plant risk is this dashboard&rsquo;s assessment</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed breach of a remote-access provider; no customer network reported misused &mdash; <b>Confirmed vs claimed:</b> the 18&ndash;22&nbsp;December access window, detection on 21&nbsp;December, the access to ZeroTier&rsquo;s internal network, databases and limited billing data (and potentially code repositories) and the possible exposure of ZeroTier-hosted controller keys are ZeroTier&rsquo;s own preliminary findings, read for this edition through copies of its customer notice and press reports because its status page could not be opened directly; account data that may have been accessed includes administrator names and email addresses, network and device names and IDs, and hashed passwords; ZeroTier says it cannot confirm whether the keys were accessed; ZeroTier says it has since rotated its own credentials and keys and patched flaws, and will bring in outside forensics experts; its status page listed one update as of 25&nbsp;December (Rescana) and no newer statement was found that evening; the affected services it lists are both dashboards, the controller pool and identity management; the entry route, the attacker and the number of customers affected have not been disclosed; the notice speaks only of ZeroTier-hosted keys and does not explicitly clear self-hosted controllers; no industrial victim has been reported, and the plant risk is this dashboard&rsquo;s assessment</span>
             <span class="ops-tag kev-off">No CVE for the breach &mdash; a separate medium-severity client flaw, CVE-2026-155976 (CVSS 5.3), has no listed fix and no known exploitation</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">Not a patch issue &mdash; recreate ZeroTier-hosted networks; those created after ZeroTier&rsquo;s notice (8:00 PM ET, 24&nbsp;December) use new keys</span>
-            <span class="ops-cc"><b>Action:</b> Ask every site, integrator and machine builder whether ZeroTier runs on a cellular router, gateway, engineering laptop or HMI that can reach OT. Open the member list of each network and remove any device, administrator or route you cannot match to a real owner. Block the ZeroTier path into OT until that is done. Before moving a remote site, confirm a second way in, test on a bench router, then create the new network, migrate in small batches and delete the old one. Reset the account password, remove and re-enroll MFA, and go to ZeroTier&rsquo;s site directly, not through email links. Check controllers reachable over ZeroTier for unexpected connections or logic changes since 18&nbsp;December.</span>
+            <span class="ops-cc"><b>Action:</b> Ask every site, integrator and machine builder whether ZeroTier runs on a cellular router, gateway, engineering laptop or HMI that can reach OT. Open the member list of each network and remove any device, administrator or route you cannot match to a real owner. Block the ZeroTier path into OT until that is done. Before moving a remote site, confirm a second way in, test on a bench router, then create the new network, migrate in small batches and delete the old one. Reset the account password, remove and re-enroll MFA, and go to ZeroTier&rsquo;s site directly, not through email links. On MikroTik routers, also compare the peer list on the device itself, because users on MikroTik&rsquo;s forum doubt the portal would show a rogue member. Check controllers reachable over ZeroTier for unexpected connections or logic changes since 18&nbsp;December.</span>
           </div>
           <div class="ops-row ops-assign">
             <span class="ops-sla"><b>Suggested SLA:</b> Find ZeroTier use and check members &mdash; 24 hours; new networks for OT sites &mdash; 7 days; controller connection and logic review back to 18&nbsp;December &mdash; 7 days</span>
@@ -907,7 +907,7 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>CyberInsider (25 Dec 2026); ForeThreat (25 Dec 2026, notice time and recovery steps); ZeroTier customer notice as posted on the Node-RED and Privacy Guides forums (25 Dec 2026) and status.zerotier.com; pwn.watch (25 Dec 2026, timeline); IoT Portal (25 Dec 2026, router use and migration steps); ZeroTier documentation (Teltonika and MikroTik support); Advantech support page (ICR-44xx routers); Forest Rock knowledge base (building controllers over ZeroTier); CVE.report (CVE-2026-155976, 20 Dec 2026)</span>
+          <span>CyberInsider (25 Dec 2026); ForeThreat (25 Dec 2026, notice time and recovery steps); ZeroTier customer notice as posted on the Node-RED and Privacy Guides forums (25 Dec 2026) and status.zerotier.com; pwn.watch (25 Dec 2026, timeline); IoT Portal (25 Dec 2026, router use and migration steps); Rescana (25 Dec 2026, affected services); MikroTik community forum (25 Dec 2026, user reports); ZeroTier documentation (Teltonika and MikroTik support); Advantech support page (ICR-44xx routers); Forest Rock knowledge base (building controllers over ZeroTier); CVE.report (CVE-2026-155976, 20 Dec 2026)</span>
           <span class="dot">&bull;</span>
           <span>Disclosed 24 Dec 2026, 8:00 PM ET (25 Dec UTC); detected 21 Dec 2026; intruder access 18&ndash;22 Dec 2026</span>
         </div>
@@ -951,10 +951,10 @@
         <a href="#story-cisco-asa-ftd-131524"><circle class="blip crit" cx="96.2" cy="165.5" r="9.20"/><text class="blip-num" style="font-size:8.7px" x="96.2" y="168.5">9</text></a>
         <a href="#story-f5-fortimanager-exploited"><circle class="blip crit" cx="117.4" cy="122.5" r="9.00"/><text class="blip-num" style="font-size:8.5px" x="117.4" y="125.4">10</text></a>
         <a href="#story-siemens-sicam-grid"><circle class="blip crit" cx="158.4" cy="97.8" r="8.80"/><text class="blip-num" style="font-size:8.3px" x="158.4" y="100.6">11</text></a>
-        <a href="#story-lg-battery-plants"><circle class="blip high" cx="275.5" cy="84.5" r="8.50"/><text class="blip-num" style="font-size:8.0px" x="275.5" y="87.3">12</text></a>
-        <a href="#story-transnet-navis"><circle class="blip high" cx="275.5" cy="275.5" r="8.00"/><text class="blip-num" style="font-size:7.6px" x="275.5" y="278.0">13</text></a>
-        <a href="#story-peninsula-lance-uranium"><circle class="blip high" cx="84.5" cy="275.5" r="7.50"/><text class="blip-num" style="font-size:7.1px" x="84.5" y="277.9">14</text></a>
-        <a href="#story-sector16-revenskii-sentenced"><circle class="blip high" cx="84.5" cy="84.5" r="7.00"/><text class="blip-num" style="font-size:6.6px" x="84.5" y="86.8">15</text></a>
+        <a href="#story-french-water-suez-rese"><circle class="blip high" cx="275.5" cy="84.5" r="8.50"/><text class="blip-num" style="font-size:8.0px" x="275.5" y="87.3">12</text></a>
+        <a href="#story-lg-battery-plants"><circle class="blip high" cx="275.5" cy="275.5" r="8.00"/><text class="blip-num" style="font-size:7.6px" x="275.5" y="278.0">13</text></a>
+        <a href="#story-teltonika-exploit-lab"><circle class="blip high" cx="84.5" cy="275.5" r="7.50"/><text class="blip-num" style="font-size:7.1px" x="84.5" y="277.9">14</text></a>
+        <a href="#story-peninsula-lance-uranium"><circle class="blip high" cx="84.5" cy="84.5" r="7.00"/><text class="blip-num" style="font-size:6.6px" x="84.5" y="86.8">15</text></a>
       </svg>
 
       <div class="radar-legend">
@@ -969,10 +969,10 @@
         <a href="#story-cisco-asa-ftd-131524"><span class="ld crit"></span><b>9</b> Cisco ASA/FTD CVSS 10 flaw exploited</a>
         <a href="#story-f5-fortimanager-exploited"><span class="ld crit"></span><b>10</b> F5, Fortinet, PAN-OS edge flaws exploited</a>
         <a href="#story-siemens-sicam-grid"><span class="ld crit"></span><b>11</b> Siemens grid-sensor tools: one unpatched</a>
-        <a href="#story-lg-battery-plants"><span class="ld high"></span><b>12</b> LG battery plants back, offices still down</a>
-        <a href="#story-transnet-navis"><span class="ld high"></span><b>13</b> Transnet: ports back, entry unknown</a>
-        <a href="#story-peninsula-lance-uranium"><span class="ld high"></span><b>14</b> Peninsula: uranium plant restarting</a>
-        <a href="#story-sector16-revenskii-sentenced"><span class="ld high"></span><b>15</b> Sector16 member jailed for SCADA hacks</a>
+        <a href="#story-french-water-suez-rese"><span class="ld high"></span><b>12</b> French water: SUEZ, RESE attacked</a>
+        <a href="#story-lg-battery-plants"><span class="ld high"></span><b>13</b> LG battery plants back, offices still down</a>
+        <a href="#story-teltonika-exploit-lab"><span class="ld high"></span><b>14</b> Teltonika routers: attack lab found</a>
+        <a href="#story-peninsula-lance-uranium"><span class="ld high"></span><b>15</b> Peninsula: uranium plant restarting</a>
       </div>
     </div>
   </div>
@@ -997,9 +997,9 @@
       </div>
       <div class="trend">
         <span class="trend-tag">Resilience</span>
-        <b class="trend-head">The disruption keeps coming through business IT and suppliers: utility billing, smart-meter production, sugar</b>
-        <p>US billing provider CSG said late on 24&nbsp;December that customers will keep coming back online through the holiday weekend, a week after a cyberattack stalled utility, rent and town payments. Some are already back, including Orange County Utilities in Florida. Japanese smart-meter maker Osaki Electric lost about ten days of production in November to ransomware that probably came in through a VPN account without MFA. On 18&nbsp;December it confirmed a data leak, and grid company Chubu Electric Power Grid said 86,565 customer records may be exposed. Indian sugar producer Shree Renuka Sugars has not said whether ransomware on 21&nbsp;December slowed its mills. Takeaway: list the business systems your site cannot ship, bill or schedule without, and find out what customer or plant data your equipment suppliers hold (editorial assessment).</p>
-        <a href="https://pymnts.com/cybersecurity/2026/csg-forte-works-restore-payments-platform-after-weeklong-cyberattack-outage" class="source-link" target="_blank" rel="noopener">PYMNTS (CSG recovery status, 24 Dec)</a>
+        <b class="trend-head">The disruption keeps coming through business systems: utility portals, billing and shipping</b>
+        <p>TotalEnergies shut its Belgian power and gas customer portal after finding an intruder on 23&nbsp;December, a day before SUEZ suspended its French water sites (see Incidents &amp; Attacks). US billing provider CSG said on 24&nbsp;December it would keep bringing customers back through the holiday weekend, a week after an attack stalled utility, rent and town payments. Drinks maker Suntory lost a day of shipments in Japan on 11&nbsp;December while its factories kept running, and said on 23&nbsp;December that contact details of about 3,000 transport workers had leaked. South Africa&rsquo;s port operator, back to normal since 17&nbsp;December, still does not know how malware reached its terminal planning system. Takeaway: list the business systems your site cannot ship, bill or schedule without, and practise a few days without them (editorial assessment).</p>
+        <a href="https://www.pymnts.com/cybersecurity/2026/csg-forte-works-restore-payments-platform-after-weeklong-cyberattack-outage/" class="source-link" target="_blank" rel="noopener">PYMNTS (CSG recovery status, 24 Dec)</a>
       </div>
       <div class="trend">
         <span class="trend-tag">AI Attacks</span>
@@ -1009,8 +1009,8 @@
       </div>
       <div class="trend">
         <span class="trend-tag">Stolen Plans</span>
-        <b class="trend-head">South Korea&rsquo;s power company admits restricted site drawings were stolen through its bidding system, and a ransomware group claims plant documents from DC Water</b>
-        <p>KEPCO said on 23&nbsp;December that a November break-in exposed six restricted drawings of power equipment at air force sites, a month after it said the hacker&rsquo;s military files were already public. The files went through its online bidding system. Water utility K-water has confirmed leaks from its own bidding and staff systems, with about 100 facility drawings also reported taken, and broadcaster KBS says one hacker was behind both. Neither reports harm to control networks. In Washington, the Brain Cipher group claims network maps, passwords and control-system readings from DC Water. That claim is unverified, and no public reply from the utility was found. Takeaway: check what drawings, network maps and passwords sit on your bidding and supplier portals, and move out anything that would help an attacker find their way around a site (editorial assessment).</p>
+        <b class="trend-head">Attackers go after the drawings and suppliers behind the plant: KEPCO, Advantech and a claim against DC Water</b>
+        <p>South Korean power company KEPCO said on 23&nbsp;December that a November break-in through its online bidding system exposed six restricted drawings of power equipment at air force sites. Water utility K-water has also confirmed leaks, with about 100 facility drawings reported taken. In Taiwan, industrial-computer maker Advantech disclosed a cyberattack the same day. It says it removed malware, disabled accounts and saw no effect on operations; a ransomware group had earlier claimed 1&nbsp;TB of its data, which Advantech has not confirmed. In Washington, the Brain Cipher group claims network maps, passwords and control-system readings from DC Water. That claim is unverified, and no public reply was found. Takeaway: check what drawings, network maps and passwords sit on bidding portals and with your equipment suppliers, and move out anything that would help an intruder (editorial assessment).</p>
         <a href="https://en.nocutnews.co.kr/news/6626608" class="source-link" target="_blank" rel="noopener">NoCut News (KEPCO statement, 24 Dec)</a>
       </div>
 
@@ -1028,11 +1028,11 @@
           <span class="severity sev-critical">Critical</span>
           <span class="category">Energy sector attacks &mdash; Poland: Orlen (ransomware, per the government) and Tauron (customer data theft), both 17 Dec 2026; grid operator PSE&rsquo;s website, 21 Dec; Tauron notices 23&ndash;24 Dec; no OT impact reported; no CVE</span>
         </div>
-        <h3>Poland&rsquo;s energy firms are still recovering a year to the day after intruders reached a power plant&rsquo;s controllers</h3>
+        <h3>Poland&rsquo;s energy firms are still recovering, a year after intruders reached a power plant&rsquo;s controllers</h3>
         <p>Poland&rsquo;s energy companies are spending Christmas short of full strength after the 17&nbsp;December cyberattacks. Orlen&rsquo;s chief executive expects at least several more weeks of work. The attack cut the P&#322;ock refinery off from central IT, halted gas trading and closed stations abroad, but refineries kept running. Utility Tauron is telling customers that ID numbers, addresses and billing details were exposed, but not how many people are affected. No control system is reported touched, and nobody has been formally blamed. On 25&nbsp;December last year an intruder quietly connected to three Siemens controllers at a smaller Polish heat and power plant; four days later its turbine was shut down. No repeat is reported, but look for unexplained controller connections now (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed attacks on three Polish energy companies; no OT impact reported at any of them &mdash; <b>Confirmed vs claimed:</b> the affected data types, the start of individual notices and the reports to the data-protection office, police and the national response team are from Tauron&rsquo;s own 23&nbsp;December statement, which gives no customer count or entry route; the full data list, including national ID (PESEL) numbers, meter readings and the content of correspondence, is from the notices as reported by Money.pl on 24&nbsp;December, and some items apply only to customers who had supplied them; Tauron is still watching for signs that the data has been published; deputy energy minister Piotr Mas&#322;owski told RMF FM on 22&nbsp;December that the Orlen attack was not carried out directly by a state but may have been state-directed, which no agency has confirmed; Motyka&rsquo;s 23&nbsp;December assurance on power supply is a minister&rsquo;s statement in a Super Express interview, and he said the origin of the attacks is for the security services to establish; the recovery status and the several-week estimate are F&#261;fara&rsquo;s statements at a 22&nbsp;December briefing (PAP, Energetyka24); reports differ on whether the weeks refer to full recovery or to finishing the new safeguards; a day earlier Orlen&rsquo;s press office had said the problems were fixed except for possible effects in Slovakia, so customer-facing service and full internal recovery are two different things; on 22&nbsp;December F&#261;fara could not say whether every Slovak station was open again (Energetyka24); searches on the morning of 25&nbsp;December found no newer recovery statement from Orlen; the account of last year&rsquo;s attack on the smaller plant comes from CERT Polska&rsquo;s follow-up report of 8&nbsp;August 2026, which says the 25&nbsp;December 2025 controller connections were most likely reconnaissance and that heat and electricity supplies to customers were not interrupted; no source links that attack to this month&rsquo;s; the PGE rumor came from unnamed readers of the local outlet Rzesz&oacute;w News, concerns 17&nbsp;December and is not confirmed by anyone, and PGE&rsquo;s reply says only that nothing happened that had to be reported to authorities or customers; the 19 recommendations and the holiday plan come from the Ministry of State Assets (21&nbsp;December), which has not published their text or deadlines; ransomware at Orlen was confirmed by Digital Affairs Minister Krzysztof Gawkowski on 18&nbsp;December, while Orlen has not confirmed the type of attack; &ldquo;meant to destroy&rdquo; and the ransom demand at Tauron are deputy minister Dariusz Standerski&rsquo;s statements on TVN24 on 19&nbsp;December; Orlen has said the attack likely came from the east and he said the method could point to Russian services, but attribution is left to the investigating agencies; press reports naming the Akira group, and one of data-wiping malware, are unconfirmed; the government says there is no evidence linking the Orlen and Tauron attacks; that Tauron kept some customer services offline as a precaution was reported by Rzeczpospolita on 22&nbsp;December; PSE says only its corporate website was hit, not grid-management or market-data systems, and the site was back late on 21&nbsp;December; the attacker and method there are not disclosed</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed attacks on three Polish energy companies; no OT impact reported at any of them &mdash; <b>Confirmed vs claimed:</b> the affected data types, the start of individual notices and the reports to the data-protection office, police and the national response team are from Tauron&rsquo;s own 23&nbsp;December statement, which gives no customer count or entry route; the full data list, including national ID (PESEL) numbers, meter readings and the content of correspondence, is from the notices as reported by Money.pl on 24&nbsp;December, and some items apply only to customers who had supplied them; Tauron is still watching for signs that the data has been published; deputy energy minister Piotr Mas&#322;owski told RMF FM on 22&nbsp;December that the Orlen attack was not carried out directly by a state but may have been state-directed, which no agency has confirmed; Motyka&rsquo;s 23&nbsp;December assurance on power supply is a minister&rsquo;s statement in a Super Express interview, and he said the origin of the attacks is for the security services to establish; the recovery status and the several-week estimate are F&#261;fara&rsquo;s statements at a 22&nbsp;December briefing (PAP, Energetyka24); reports differ on whether the weeks refer to full recovery or to finishing the new safeguards; a day earlier Orlen&rsquo;s press office had said the problems were fixed except for possible effects in Slovakia, so customer-facing service and full internal recovery are two different things; on 22&nbsp;December F&#261;fara could not say whether every Slovak station was open again (Energetyka24); searches on the evening of 25&nbsp;December found no newer recovery statement from Orlen; the account of last year&rsquo;s attack on the smaller plant comes from CERT Polska&rsquo;s follow-up report of 8&nbsp;August 2026, which says the 25&nbsp;December 2025 controller connections were most likely reconnaissance and that heat and electricity supplies to customers were not interrupted; no source links that attack to this month&rsquo;s; the PGE rumor came from unnamed readers of the local outlet Rzesz&oacute;w News, concerns 17&nbsp;December and is not confirmed by anyone, and PGE&rsquo;s reply says only that nothing happened that had to be reported to authorities or customers; the 19 recommendations and the holiday plan come from the Ministry of State Assets (21&nbsp;December), which has not published their text or deadlines; ransomware at Orlen was confirmed by Digital Affairs Minister Krzysztof Gawkowski on 18&nbsp;December, while Orlen has not confirmed the type of attack; &ldquo;meant to destroy&rdquo; and the ransom demand at Tauron are deputy minister Dariusz Standerski&rsquo;s statements on TVN24 on 19&nbsp;December; Orlen has said the attack likely came from the east and he said the method could point to Russian services, but attribution is left to the investigating agencies; press reports naming the Akira group, and one of data-wiping malware, are unconfirmed; the government says there is no evidence linking the Orlen and Tauron attacks; that Tauron kept some customer services offline as a precaution was reported by Rzeczpospolita on 22&nbsp;December; PSE says only its corporate website was hit, not grid-management or market-data systems, and the site was back late on 21&nbsp;December; the attacker and method there are not disclosed</span>
             <span class="ops-tag kev-off">No CVE disclosed &mdash; the method of attack has not been published</span>
           </div>
           <div class="ops-row">
@@ -1051,6 +1051,36 @@
           <span>PGE statement 24 Dec 2026; Tauron customer notices and energy minister&rsquo;s statement 23 Dec 2026; Orlen recovery statement 22 Dec 2026; government recommendations and PSE attack 21 Dec 2026; Orlen and Tauron attacks 17 Dec 2026</span>
         </div>
         <a href="https://www.pap.pl/aktualnosci/prezes-orlenu-nie-doszlismy-do-stuprocentowej-sprawnosci-dzialania-po-ataku-cyberataku" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+      <div class="card" id="story-french-water-suez-rese" data-published="2026-12-25">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Incidents &mdash; French water operators: SUEZ customer portals suspended after a cyberattack (from 24 Dec 2026, count updated 25 Dec); RESE (Charente-Maritime) ransomware, detected 3 Dec, claimed 14 Dec; no effect on water supply reported; no CVE</span>
+        </div>
+        <h3>Two French water operators hit: SUEZ takes customer sites offline, while ransomware at RESE cut the data feed from its water sites</h3>
+        <p>SUEZ has suspended its national customer portal in France since 24&nbsp;December after a cyberattack. By the evening of 25&nbsp;December, the tracking site FrenchBreaches counted 26 water-service websites showing the suspension notice. No theft of customer data and no effect on drinking water has been confirmed. A separate attack on RESE, which serves 361 towns in Charente-Maritime, reached further. Ransomware detected on 3&nbsp;December led it to shut down all its IT systems, and data from its sites stopped reaching the network manager. Staff were sent into the field to watch over installations. RESE says water production, distribution and wastewater treatment were not affected, and it is still rebuilding. Nothing links the two attacks. Losing sight of remote sites is an operations problem even when no controller is touched (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed attacks on two water operators; no controller tampering or supply effect reported &mdash; <b>Confirmed vs claimed:</b> the SUEZ cyberattack and precautionary suspension are from the notice on its own portal, as reported by CyberSIXT and Cyberattaque.org (25&nbsp;December); the 26-site count is FrenchBreaches&rsquo; own testing, and a 27th site returned an error not tied to the attack; users reported problems from 22&nbsp;December; SUEZ has not disclosed the entry route, attacker or restoration date; the RESE ransomware (&ldquo;Booba&rdquo;), data theft, full IT shutdown and unaffected plants are RESE&rsquo;s own statement; the loss of site data and the staff sent into the field were reported by ICI La Rochelle and My Angers (11&nbsp;December), RESE&rsquo;s statement does not say whether its remote-monitoring system was itself hit, and no source gives the duration; My Angers reports the intruders did not gain control of installations; a group calling itself Booba Project claimed the attack on 14&nbsp;December and says it holds 10&nbsp;GB, which RESE has not confirmed</span>
+            <span class="ops-tag kev-off">No CVE disclosed for either attack</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; IT/OT separation, backup telemetry and manual rounds</span>
+            <span class="ops-cc"><b>Action:</b> Water and wastewater utilities: check which IT servers, accounts and links your remote-site data depends on, and what operators can still see if corporate IT is switched off. Keep a path for critical levels, pressures, chlorine readings and alarms that does not cross the office network. Write a manual-rounds plan with named staff, vehicles and site priorities, and practise it. Confirm that customer portals and billing cannot reach SCADA. Warn customers about fake bills and callers.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Map of telemetry dependence on IT &mdash; 14 days; portal-to-SCADA separation check &mdash; 14 days; manual-rounds drill &mdash; 60 days; independent path for critical alarms &mdash; 90 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="french-water-suez-rese" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="french-water-suez-rese">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>FrenchBreaches (25 Dec 2026, SUEZ site count, in French); CyberSIXT (25 Dec 2026, SUEZ notice); Cyberattaque.org (25 Dec 2026, in French); RESE statement (checked 25 Dec 2026, in French); ICI La Rochelle and My Angers (11 Dec 2026, lost site data and field staff, in French); FrenchBreaches (17 Dec 2026, ransomware claim)</span>
+          <span class="dot">&bull;</span>
+          <span>SUEZ site count updated 25 Dec 2026; SUEZ portals suspended 24 Dec 2026; RESE attack detected 3 Dec 2026, announced 11 Dec 2026</span>
+        </div>
+        <a href="https://cybersixt.com/originals/suez-water-cyberattack" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.rese.fr/actualites/cyberattaque" class="source-link" target="_blank" rel="noopener">RESE statement (in French)</a>
       </div>
       <div class="card" id="story-lg-battery-plants" data-published="2026-12-23">
         <div class="card-header">
@@ -1080,35 +1110,6 @@
           <span>Recovery status and government meeting 23 Dec 2026; production restored 9 Dec 2026; attack 6 Dec 2026</span>
         </div>
         <a href="https://www.kmib.co.kr/article/20261223501238" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-      <div class="card" id="story-transnet-navis" data-published="2026-12-18">
-        <div class="card-header">
-          <span class="severity sev-high">High</span>
-          <span class="category">Incident &mdash; Transnet Port Terminals, South Africa: malware found 4 Dec 2026, force majeure 6 Dec, lifted 17 Dec; Navis terminal operating system; five container terminals; no attacker named; no CVE</span>
-        </div>
-        <h3>South Africa&rsquo;s port operator lifts force majeure after malware stopped its container terminals, but still does not know how it got in</h3>
-        <p>Transnet Port Terminals lifted force majeure on 17&nbsp;December, 13 days after it found malware that ended up disrupting all five of its container terminals. It had isolated Navis, the system that plans vessel, yard and container moves, as a precaution. Terminals fell back on manual processes, with refrigerated containers given priority. By 8&nbsp;December all were loading and unloading again at about 70% of capacity. The company now says every terminal is fully operational and no customer data was compromised, while outside specialists still look for the entry point and root cause. Nothing published shows that cranes or other equipment controls were touched. A separately run terminal in Durban with its own systems kept working. Losing the planning system stopped the port without anyone touching a crane (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed malware and operational disruption, now restored; no compromise of equipment controls reported &mdash; <b>Confirmed vs claimed:</b> the dates, the precautionary isolation of Navis, the restoration and the absence of data compromise are Transnet&rsquo;s own statements, as reported by ITWeb (18&nbsp;December), SAnews and Moneyweb; the 70% figure comes from Transnet&rsquo;s 8&nbsp;December update, as reported by Food Business MEA; Transnet has not said whether ransomware was involved or named the malware, and no claim of responsibility was found; that the evidence points to the business-operations layer and not to crane controllers is OT Ecosystem&rsquo;s reading (8&nbsp;December); some outlets date the lifting to 18&nbsp;December; the 2021 ransomware attack on Transnet is a separate event, and nothing published links the two</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; entry route still under investigation</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; terminal operating system resilience and manual fallback</span>
-            <span class="ops-cc"><b>Action:</b> Ports, terminals, rail yards and warehouses: treat the terminal or yard operating system as part of operations, not office IT. Keep offline, tested backups of its servers and database, and time a full rebuild. Practise moving priority cargo, such as refrigerated and hazardous containers, by hand for several days. Separate the operating system from email, office accounts and customer data links, and plan to reconnect customers last. Check which crane, gate and automation systems stop or lose safeguards when it is offline.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Backup and restore test &mdash; 30 days; manual cargo drill &mdash; 60 days; separation from office accounts and customer links &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="transnet-navis" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="transnet-navis">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>ITWeb (18 Dec 2026, force majeure lifted, investigation open); Moneyweb (18 Dec 2026); Maritime Professional (17 Dec 2026); SAnews (10 Dec 2026, resumption); Food Business MEA (Dec 2026, 70% capacity); OT Ecosystem (8 Dec 2026, Navis and equipment status)</span>
-          <span class="dot">&bull;</span>
-          <span>Force majeure lifted 17 Dec 2026, reported 18 Dec; terminals working again 8 Dec 2026; malware detected 4 Dec 2026</span>
-        </div>
-        <a href="https://www.itweb.co.za/article/transnet-clears-the-ports-but-cyber-mystery-lingers/Gb3Bw7WaZNZq2k6V" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
       <div class="card" id="story-uk-fsb-centre16-energy" data-published="2026-12-14">
         <div class="card-header">
@@ -1168,35 +1169,6 @@
         </div>
         <a href="https://therecord.media/iran-cyberattacks-france-eu" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
-      <div class="card" id="story-turntag-struvite" data-published="2026-12-16">
-        <div class="card-header">
-          <span class="severity sev-critical">Critical</span>
-          <span class="category">Incident &mdash; Updated 16 Dec 2026: Censys matches the attacker&rsquo;s target logs to internet-visible PLCs; Dragos TURNTAG disclosure and UK ministerial attribution (both 9 Dec 2026); attack waves 26&ndash;31 Jul 2026; no CVE</span>
-        </div>
-        <h3>Dragos details TURNTAG tampering on exposed Rockwell PLCs as the UK blames Iran for a July attack on industrial devices</h3>
-        <p>On 9&nbsp;December Dragos disclosed TURNTAG, the tenth known ICS malware, used by a group it tracks as STRUVITE against internet-exposed Rockwell controllers in two July waves: about 1,800 MicroLogix PLCs were halted, wiped and re-passworded at more than 100 US water utilities, then about 300 CompactLogix controllers at water, oil and gas and manufacturing sites kept running with altered alarms, bypass bits and limits. It needs no exploit or stolen credentials. The UK the same day blamed Iranian state actors for a July attack on industrial devices; Dragos makes no state attribution. On 16&nbsp;December Censys said it had matched the attacker&rsquo;s target logs to internet-visible controllers, 300 of 305 second-wave targets being CompactLogix, and that some are still online. Exposure, not attacker skill, is the limiting factor (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed controller tampering in July 2026; UK attributes a July attack to Iran &mdash; <b>Confirmed vs claimed:</b> the UK attribution is a ministerial statement (9&nbsp;December, reported by Reuters and The National) that names neither the malware, the devices nor the disrupted company and comes with no published technical evidence; a Telegraph report, noted by The Guardian, that a small British power plant was shut for four days in July has not been confirmed by the government; the link to TURNTAG is a press inference, not confirmed by the UK or Dragos; the malware, the two waves and the controller counts (about 1,800 MicroLogix and about 300 CompactLogix, more than 2,000 in over two dozen countries) come from Dragos research as reported by SecurityWeek (10&nbsp;December) and The Hacker News (9&nbsp;December); Dragos says about 97% of targeted CompactLogix had at least one value changed, and that it found the tool in November after a hacktivist persona, &ldquo;The American Reckoning&rdquo;, leaked material Dragos verified as authentic; Dragos has not confirmed a link to CyberAv3ngers or its BAUXITE group, and that AI helped build the tooling is a low-confidence Dragos assessment; the Censys matching (&ldquo;TURNTAG by the Numbers&rdquo;, 16&nbsp;December, as summarised by Industrial Cyber and the Security Boulevard OT digest) shows exposure seen in scans, not proof that every listed device was compromised; the number of affected US states varies by report (NPR: at least nine; SecurityWeek cites public reporting of at least 12); boil-water notices and one plant taken offline are reported, no harm to drinking-water quality has been reported, and the extent of process disruption in the second wave is not public</span>
-            <span class="ops-tag kev-off">No CVE &mdash; abuses exposed EtherNet/IP/CIP access, not a product flaw</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; remove exposure; CIP Security blocks TURNTAG, but the most-affected CompactLogix 5370 does not support it</span>
-            <span class="ops-cc"><b>Action:</b> Every sector with Rockwell MicroLogix, CompactLogix or ControlLogix in the field: find any controller reachable from the internet or a carrier network (check port 44818 and cellular routers) and close it off behind a VPN with MFA. Put controllers in run mode with the key switch or enable CIP Security where supported. Compare live tag values, alarm timers, limits and bypass bits against documented setpoints, not just program files, and reload from known-good backups where they differ. Alert on CIP write traffic from outside the plant network.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Internet and carrier-network exposure removal &mdash; 72 hours; setpoint, alarm and bypass verification &mdash; 7 days; CIP Security / run-mode hardening plan &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="turntag-struvite" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="turntag-struvite">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Industrial Cyber and Security Boulevard OT digest (16 Dec 2026, Censys analysis); UK Security Minister Dan Jarvis, written statement to Parliament (Hansard, 9 Dec 2026) and National Cyber Action Plan speech (via Reuters, The National and The Guardian); Dragos research via SecurityWeek (10 Dec 2026) and The Hacker News (9 Dec 2026, incl. Forescout exposure data); NPR (9 Dec 2026); Wired (9 Dec 2026, paywalled &mdash; lead only)</span>
-          <span class="dot">&bull;</span>
-          <span>Censys exposure analysis 16 Dec 2026; UK attribution and Dragos disclosure 9 Dec 2026; attack waves 26&ndash;31 Jul 2026</span>
-        </div>
-        <a href="https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
       <div class="card" id="story-peninsula-lance-uranium" data-published="2026-12-02">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1234,63 +1206,64 @@
   <div class="section">
     <div class="section-title">Threat Intelligence &amp; Research</div>
     <div class="card-grid">
-<div class="card" id="story-sector16-revenskii-sentenced" data-published="2026-12-17">
+      <div class="card" id="story-turntag-struvite" data-published="2026-12-16">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Threat research and incident &mdash; Updated 16 Dec 2026: Censys matches the attacker&rsquo;s target logs to internet-visible PLCs; Dragos TURNTAG disclosure and UK ministerial attribution (both 9 Dec 2026); attack waves 26&ndash;31 Jul 2026; no CVE</span>
+        </div>
+        <h3>Dragos details TURNTAG tampering on exposed Rockwell PLCs as the UK blames Iran for a July attack on industrial devices</h3>
+        <p>On 9&nbsp;December Dragos disclosed TURNTAG, the tenth known ICS malware, used by a group it tracks as STRUVITE against internet-exposed Rockwell controllers in two July waves: about 1,800 MicroLogix PLCs were halted, wiped and re-passworded at more than 100 US water utilities, then about 300 CompactLogix controllers at water, oil and gas and manufacturing sites kept running with altered alarms, bypass bits and limits. It needs no exploit or stolen credentials. The UK the same day blamed Iranian state actors for a July attack on industrial devices; Dragos makes no state attribution. On 16&nbsp;December Censys said it had matched the attacker&rsquo;s target logs to internet-visible controllers, 300 of 305 second-wave targets being CompactLogix, and that some are still online. Exposure, not attacker skill, is the limiting factor (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed controller tampering in July 2026; UK attributes a July attack to Iran &mdash; <b>Confirmed vs claimed:</b> the UK attribution is a ministerial statement (9&nbsp;December, reported by Reuters and The National) that names neither the malware, the devices nor the disrupted company and comes with no published technical evidence; a Telegraph report, noted by The Guardian, that a small British power plant was shut for four days in July has not been confirmed by the government; the link to TURNTAG is a press inference, not confirmed by the UK or Dragos; the malware, the two waves and the controller counts (about 1,800 MicroLogix and about 300 CompactLogix, more than 2,000 in over two dozen countries) come from Dragos research as reported by SecurityWeek (10&nbsp;December) and The Hacker News (9&nbsp;December); Dragos says about 97% of targeted CompactLogix had at least one value changed, and that it found the tool in November after a hacktivist persona, &ldquo;The American Reckoning&rdquo;, leaked material Dragos verified as authentic; Dragos has not confirmed a link to CyberAv3ngers or its BAUXITE group, and that AI helped build the tooling is a low-confidence Dragos assessment; the Censys matching (&ldquo;TURNTAG by the Numbers&rdquo;, 16&nbsp;December, as summarised by Industrial Cyber and the Security Boulevard OT digest) shows exposure seen in scans, not proof that every listed device was compromised; the number of affected US states varies by report (NPR: at least nine; SecurityWeek cites public reporting of at least 12); boil-water notices and one plant taken offline are reported, no harm to drinking-water quality has been reported, and the extent of process disruption in the second wave is not public</span>
+            <span class="ops-tag kev-off">No CVE &mdash; abuses exposed EtherNet/IP/CIP access, not a product flaw</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; remove exposure; CIP Security blocks TURNTAG, but the most-affected CompactLogix 5370 does not support it</span>
+            <span class="ops-cc"><b>Action:</b> Every sector with Rockwell MicroLogix, CompactLogix or ControlLogix in the field: find any controller reachable from the internet or a carrier network (check port 44818 and cellular routers) and close it off behind a VPN with MFA. Put controllers in run mode with the key switch or enable CIP Security where supported. Compare live tag values, alarm timers, limits and bypass bits against documented setpoints, not just program files, and reload from known-good backups where they differ. Alert on CIP write traffic from outside the plant network.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Internet and carrier-network exposure removal &mdash; 72 hours; setpoint, alarm and bypass verification &mdash; 7 days; CIP Security / run-mode hardening plan &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="turntag-struvite" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="turntag-struvite">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Industrial Cyber and Security Boulevard OT digest (16 Dec 2026, Censys analysis); UK Security Minister Dan Jarvis, written statement to Parliament (Hansard, 9 Dec 2026) and National Cyber Action Plan speech (via Reuters, The National and The Guardian); Dragos research via SecurityWeek (10 Dec 2026) and The Hacker News (9 Dec 2026, incl. Forescout exposure data); NPR (9 Dec 2026); Wired (9 Dec 2026, paywalled &mdash; lead only)</span>
+          <span class="dot">&bull;</span>
+          <span>Censys exposure analysis 16 Dec 2026; UK attribution and Dragos disclosure 9 Dec 2026; attack waves 26&ndash;31 Jul 2026</span>
+        </div>
+        <a href="https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/" class="source-link" target="_blank" rel="noopener">Read source</a>
+      </div>
+      <div class="card" id="story-teltonika-exploit-lab" data-published="2026-12-21">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Law enforcement &amp; threat actor &mdash; US Department of Justice sentencing of a Sector16 member (17 Dec 2026); oil and gas SCADA intrusions in the US, Ukraine and Europe in 2025; no CVE</span>
+          <span class="category">Threat research &mdash; Lupovis on an attacker&rsquo;s workshop aimed at Teltonika RutOS industrial cellular routers (21 Dec 2026; activity 12&ndash;13 Dec); separate critical flaw CVE-2026-82104 (CVSS 9.4), fixed in RutOS 7.24.3, now has public exploit code; not in CISA KEV</span>
         </div>
-        <h3>US court jails a Sector16 member for 100 months; court papers say the Russia-backed group reached SCADA at US oil sites and tripped a Ukrainian gas facility</h3>
-        <p>A US federal court in California sentenced Moscow resident Artem Revenskii, 31, to 100 months in prison on 17&nbsp;December for conspiring with Sector16, which the Justice Department calls a Russian government-sponsored hacking group. According to court documents, Sector16 compromised four to seven US SCADA systems between March and October 2025, including oil-pump and storage-tank controls in Texas and equipment controls at a North Dakota oil and gas site, and in October 2025 changed settings at a gas facility in Poltava, Ukraine, triggering a critical error. Targets also included sites in Latvia, France and Germany. Revenskii also pleaded guilty to hotel-booking fraud. Hacktivist-branded groups are reaching real controllers through exposed access, not just posting videos (editorial assessment).</p>
+        <h3>Researchers find an attacker&rsquo;s lab built to break into Teltonika industrial routers, with a list of 17,775 of them on the internet</h3>
+        <p>Security firm Lupovis said on 21&nbsp;December that it had copied the working files of an unknown attacker who was preparing to break into Teltonika routers, which connect remote pumps, cabinets, meters and machines over cellular networks. In one night, 12&ndash;13&nbsp;December, the attacker checked about 44&nbsp;million internet addresses and listed 17,775 Teltonika routers. The server also held router firmware running in an emulator, tools for testing the login page, a password guesser and a script meant to survive a reboot. Lupovis found no confirmed break-in. Separately, exploit code is public for CVE-2026-82104, a critical flaw in RutOS 7.22 to 7.24.2 that needs no login. Some of these routers also run ZeroTier (see top story), so check both at once (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed conviction for intrusions into oil and gas control systems (2025 activity) &mdash; <b>Confirmed vs claimed:</b> the sentence, the 14&nbsp;May guilty plea and the charges (wire-fraud conspiracy, conspiracy to damage a protected computer, aggravated identity theft) are confirmed by the Justice Department; the description of Sector16 as government-sponsored and the list of intrusions, including the Texas, North Dakota and Poltava systems, are the government&rsquo;s account of the plea and court documents; the group&rsquo;s own Telegram claims are unverified; the report that one member briefly reached what was described as the largest oil rig in the US is an allegation; no vendor product, CVE or entry route is named</span>
-            <span class="ops-tag kev-off">No CVE &mdash; access method not disclosed</span>
+            <span class="ops-tag ex-poc"><span class="d"></span>Active targeting seen; no confirmed compromise &mdash; <b>Confirmed vs claimed:</b> the scan, the 17,775 count, the tools and the lack of any confirmed login or callback are Lupovis&rsquo;s findings from the attacker&rsquo;s files and its own sensors, and have not been independently confirmed; the count covers one web port only, so more routers may be exposed; the files name no CVE, so nothing shows the attacker was using CVE-2026-82104; that flaw, the affected versions and the fix are from Teltonika&rsquo;s Security Centre (30&nbsp;October), and the 9.4 score and public exploit code are as listed by vulnerability trackers and GitHub; Teltonika warned on 6&nbsp;November of more malware aimed at OpenWrt-based devices, which include RutOS; no Teltonika response to the Lupovis report was found; the attacker is not identified</span>
+            <span class="ops-tag kev-off">CVE-2026-82104 &mdash; not in CISA KEV; no exploitation reported</span>
           </div>
           <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; exposure, remote access and change monitoring at oil and gas sites</span>
-            <span class="ops-cc"><b>Action:</b> Oil, gas and pipeline operators: confirm no HMI, SCADA server or controller is reachable from the internet, put vendor and field remote access behind MFA, and change default and shared passwords on pump, tank and wellsite controllers. Alert on setpoint and configuration changes made outside work orders, and check whether any of your sites match images or claims posted on hacktivist Telegram channels.</span>
+            <span class="ops-tag patch-now">Patch now &mdash; RutOS 7.24.3 or later; TswOS 1.10.1 or later</span>
+            <span class="ops-cc"><b>Action:</b> List every Teltonika router, including those installed by integrators, machine builders and solar or pump contractors. Take the web page and remote login off the cellular and internet side and manage routers through a VPN or Teltonika&rsquo;s own management service. Update to RutOS 7.24.3 or later. Replace the default password and any that were ever used while the page was exposed. Check the custom startup script, scheduled tasks and host name for changes you did not make, and look for connections to 85.155.14[.]58. Before updating a remote site, confirm you have a second way in.</span>
           </div>
           <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Internet-exposure check &mdash; 14 days; MFA on remote access &mdash; 30 days; setpoint-change alerting &mdash; 60 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="sector16-revenskii-sentenced" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="sector16-revenskii-sentenced">Open</button>
+            <span class="ops-sla"><b>Suggested SLA:</b> Remove internet exposure &mdash; 72 hours; firmware update &mdash; 14 days; startup-script and password check &mdash; 14 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="teltonika-exploit-lab" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="teltonika-exploit-lab">Open</button>
           </div>
         </div>
         <div class="card-meta">
-          <span>US Department of Justice, Office of Public Affairs (17 Dec 2026); The Record (18 Dec 2026); Meduza (18 Dec 2026)</span>
+          <span>Lupovis (21 Dec 2026); Teltonika Networks Security Centre (30 Oct 2026, CVE-2026-82104; 6 Nov 2026, malware warning); SOLAS Intel (24 Dec 2026, exploit-code and KEV status); IoT Portal (disclosure timeline)</span>
           <span class="dot">&bull;</span>
-          <span>Sentenced 17 Dec 2026</span>
+          <span>Lupovis report 21 Dec 2026; attacker activity 12&ndash;13 Dec 2026</span>
         </div>
-        <a href="https://www.justice.gov/opa/pr/russian-national-sentenced-over-8-years-federal-prison-cyberattacks-oil-and-gas" class="source-link" target="_blank" rel="noopener">Read source</a>
-      </div>
-<div class="card" id="story-dragos-four-eras" data-published="2026-12-22">
-        <div class="card-header">
-          <span class="severity sev-info">Info</span>
-          <span class="category">Threat research &mdash; Updated 22 Dec 2026: Dragos review of nine OT incidents and asset inventories; Dragos whitepaper on the eras of OT threats (reported 21 Dec 2026); Robert M. Lee&rsquo;s testimony to a US House subcommittee (10 Dec 2026); no CVE</span>
-        </div>
-        <h3>Dragos: in six of nine major OT incidents, the fact that mattered most sat in a vendor&rsquo;s or integrator&rsquo;s records</h3>
-        <p>Dragos looked back at nine OT incidents, from Havex in 2014 to this year&rsquo;s counterfeit PLC warning for New Hampshire water systems, and asked which asset record held the deciding fact. In a 22&nbsp;December post it says the vendor or integrator copy did in six cases, more than any other; the security team&rsquo;s inventory did in five. No single list would have changed all nine. A Dragos whitepaper covered a day earlier says OT attacks entered an AI-assisted era in 2026. In testimony to Congress, chief executive Robert M. Lee said none of this year&rsquo;s attacks on more than 100 US water utilities used a software vulnerability, and that fewer than 10% of OT networks are monitored. Ask your integrators what they hold about you (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Vendor research and testimony, not a new incident &mdash; <b>Confirmed vs claimed:</b> the scoring of the nine incidents is the author&rsquo;s own reading of the public record, and one incident can count for several inventories; the eras and the monitoring figure are Dragos&rsquo;s own analysis and estimates, and Dragos sells OT monitoring and assessments; signs of AI help in the TURNTAG malware are a separate Dragos assessment (see the TURNTAG card)</span>
-            <span class="ops-tag kev-off">No CVE &mdash; research item</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">No patch applies &mdash; asset records, integrator contracts and OT network monitoring</span>
-            <span class="ops-cc"><b>Action:</b> All OT operators: pick one site and match the security, maintenance, controls and vendor asset lists against each other by tag number. Ask each integrator what drawings, configurations and passwords it holds for you, and write that duty into the contract. Save known-good configurations for the most critical controllers and safety systems first, and control the laptops, handheld communicators and USB media used on them. Turn on monitoring first at the IT/OT boundary and on engineering workstations.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> IT-to-OT reachability check &mdash; 14 days; default-password sweep &mdash; 30 days; boundary monitoring in place &mdash; 90 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="dragos-four-eras" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="dragos-four-eras">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Dragos blog (22 Dec 2026, nine incidents); Industrial Cyber (21 Dec 2026, whitepaper); SANS Institute (14 Dec 2026, testimony); Security Boulevard daily OT digest (21 Dec 2026)</span>
-          <span class="dot">&bull;</span>
-          <span>Nine-incident review 22 Dec 2026; whitepaper reported 21 Dec 2026; testimony 10 Dec 2026</span>
-        </div>
-        <a href="https://www.dragos.com/blog/ot-incidents-asset-inventory-lessons" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.lupovis.io/blog/teltonika-rutos-router-exploit-lab" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.teltonika-networks.com/support/security-centre" class="source-link" target="_blank" rel="noopener">Teltonika Security Centre</a>
       </div>
 </div>
   </div>
@@ -1483,7 +1456,37 @@
   <div class="section">
     <div class="section-title">Regulation &amp; Policy</div>
     <div class="card-grid">
-<div class="card" id="story-wrda-2026-water-cyber" data-published="2026-12-23">
+      <div class="card" id="story-france-nis2-law" data-published="2026-12-24">
+        <div class="card-header">
+          <span class="severity sev-info">Info</span>
+          <span class="category">Regulation &mdash; France: Law No. 2026-1234 of 23 Dec 2026 on critical-infrastructure resilience and cybersecurity, published 24 Dec 2026; puts the EU&rsquo;s NIS2 and critical-entities directives into French law; no CVE</span>
+        </div>
+        <h3>France&rsquo;s NIS2 law takes effect: energy, water, transport and other operators face 24-hour incident reporting and fines</h3>
+        <p>France published its long-delayed law putting the EU&rsquo;s NIS2 directive into force on 24&nbsp;December. The cybersecurity rules applied from the next day, except where they still need a decree. Law firm Hogan Lovells Cadwalader puts the number of organizations covered at close to 15,000, in 18 sectors, including energy, transport, drinking water and wastewater. They must register with the national cyber agency ANSSI, manage their risks with management&rsquo;s approval, and report serious incidents within 24&nbsp;hours, with a fuller report at 72&nbsp;hours and a final one a month later. Fines reach &euro;10&nbsp;million or 2% of worldwide turnover for the most critical operators, though local authorities are generally exempt. The detailed list of sectors and technical requirements is still to come. Plant teams should agree now who decides that an outage is reportable (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-info"><span class="d"></span>In force since 25 December, with decrees pending &mdash; <b>Confirmed vs claimed:</b> the law, its number and its publication are confirmed by the Official Journal text; the scope, deadlines, fines and exemptions are as set out in Landot &amp; Associ&eacute;s&rsquo; article-by-article analysis (25&nbsp;December) and Hogan Lovells Cadwalader&rsquo;s summary; the law itself was not read in full for this edition, so check your status against the text; whether publicly run water services are exempt from fines is unclear, according to Landot; the critical-entities part starts on a date to be set by decree, within a year</span>
+            <span class="ops-tag kev-off">No CVE &mdash; policy item</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">No patch applies &mdash; scoping, governance and incident reporting</span>
+            <span class="ops-cc"><b>Action:</b> Operators with sites in France: work out for each legal entity whether it counts as essential or important, using staff, turnover and sector. Add control-system outages to your incident procedure with a named person who can start the 24-hour report at any time of day. Check that contracts with integrators and remote-access providers require them to tell you about incidents in time. After an attack, file a police complaint within 72 hours, which French insurance law requires before a claim can be paid.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Entity scoping and on-call reporting contact &mdash; 30 days; supplier notification clauses &mdash; 90 days; gap assessment &mdash; when the technical requirements are published</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="france-nis2-law" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="france-nis2-law">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>Official Journal of the French Republic, Law No. 2026-1234 (24 Dec 2026, via Pappers); Landot &amp; Associ&eacute;s (25 Dec 2026, analysis, in French); Hogan Lovells Cadwalader (24 Dec 2026, in French)</span>
+          <span class="dot">&bull;</span>
+          <span>Law dated 23 Dec 2026; published 24 Dec 2026; cybersecurity provisions in force 25 Dec 2026</span>
+        </div>
+        <a href="https://blog.landot-avocats.net/2026/12/25/cybersecurite-des-collectivites-et-autres-administrations-la-loi-du-23-decembre-2026-ou-lart-de-prevenir-et-de-prevenir-vite/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.hlc.com/fr/publications/loi-resilience-ce-que-la-transposition-de-nis2-change-pour-15-000-entites" class="source-link" target="_blank" rel="noopener">Hogan Lovells Cadwalader (in French)</a>
+      </div>
+      <div class="card" id="story-wrda-2026-water-cyber" data-published="2026-12-23">
         <div class="card-header">
           <span class="severity sev-info">Info</span>
           <span class="category">Legislation &mdash; Updated 23 Dec 2026: US Farm, Food, and National Security Act of 2026 signed into law 23 Dec, with a water-sector cybersecurity program; Water Resources Development Act of 2026 (H.R. 11424) passed by Congress 19 Dec, no signing reported as of 25 Dec; EPA inspector general report 27-E-0011 (10 Dec 2026); no CVE</span>
@@ -1548,7 +1551,7 @@
 <!-- FOOTER -->  <div class="footer">
     <p class="byline">Curated by <span>Mike Holcomb, OT/ICS Cybersecurity</span> &mdash; in partnership with UtilSec.</p>
     <p><strong>How to read the indicators.</strong> Exploitation and CISA&nbsp;KEV tags reflect status at generation time &mdash; &ldquo;No confirmed exploitation reported / Not in CISA KEV&rdquo; means none was reported as of this edition, not that risk is absent. Suggested SLAs are starting points (Critical &asymp; 7 days, High &asymp; 30 days) to adapt to your own risk tolerance. Owner and status notes you enter are saved only in your local browser and are not transmitted anywhere.</p>
-<p><strong>Methodology.</strong> Rebuilt at about 4:14 PM ET on Friday 25&nbsp;December 2026 after new searches of vendor advisories, CISA notices, and the trade and general press. Sources new or re-checked in this edition: CAREL, CSIRT Italia, CERT-FR, SecurityOnline, ForeThreat, NoCut News, Sulat, DigitalToday, Limes Security, WaterISAC, SecurityWeek, Security Boulevard, OTASEC, World Nuclear News, GovInfo, PYMNTS and CISA. Some pages, including CISA&rsquo;s advisory list, ZeroTier&rsquo;s status page and the Italian and French notices on CAREL, were checked through search results, press reports or reposted copies. Searches showed no CISA ICS advisories newer than 17&nbsp;December, and the flaws CISA added to KEV on 22 and 23&nbsp;December are not in OT products. Added: the exploited CAREL supervisor flaw and the Stolen Plans trend, which also covers the DC Water claim. Updated: the ZeroTier top story. Removed to stay within the page&rsquo;s size limit: the 17&nbsp;December CISA batch (DPS Telecom, Tycon), which has no reported exploitation, and the Fact Check trend. Cards carried forward keep the sources listed on them. No newer recovery statement was found from Orlen, Tauron or Peninsula Energy. The Threat Level was re-scored and stays at 5.5, the standard level for one confirmed single-sector incident on this page; the CAREL exploitation does not raise it because no disruption has been disclosed. The oldest card is dated 2&nbsp;December.</p>
+<p><strong>Methodology.</strong> Rebuilt at about 10:19 PM ET on Friday 25&nbsp;December 2026 after new searches of vendor advisories, CISA notices, and the trade and general press. Sources new or re-checked in this edition: Rescana, MikroTik community forum, FrenchBreaches, CyberSIXT, Cyberattaque.org, RESE, My Angers, Lupovis, Teltonika Networks, Landot &amp; Associ&eacute;s, Hogan Lovells Cadwalader, Central News Agency (Taiwan), Le Monde Informatique, PYMNTS, SecurityWeek, Security Boulevard, OTASEC and CISA. ZeroTier&rsquo;s status page and the ICI La Rochelle report were read through press reports, reposted copies or search results. No CISA ICS advisories newer than 17&nbsp;December and no KEV additions after 23&nbsp;December were found. Added: the attacks on French water operators, the Teltonika router research and France&rsquo;s NIS2 law. Updated: the ZeroTier top story and the Resilience and Stolen Plans trends. Removed to stay within the page&rsquo;s size limit: the Sector16 sentencing, the Dragos asset-inventory review and the Transnet card, now a line in Trends. Cards carried forward keep the sources listed on them. No newer recovery statement was found from Orlen, Tauron or Peninsula Energy. The Threat Level was re-scored and stays at 5.5, the standard level for one confirmed single-sector incident on this page; the French water attacks do not raise it because no source reports tampering with control systems or an effect on supply. The oldest card is dated 2&nbsp;December.</p>
 <p><strong>Not a replacement for official feeds.</strong> This page is generated on a schedule by searching the sources above. For time-critical advisories, subscribe directly to CISA&rsquo;s ICS advisory and KEV notifications and to your vendors&rsquo; PSIRT feeds.</p>
   </div>
 
