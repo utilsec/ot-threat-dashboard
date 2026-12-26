@@ -807,7 +807,7 @@
       <h1>Free OT/ICS Cybersecurity Threat Intel You Can Use</h1>
       <div class="header-sub">What could impact your environment? And how would you prevent it?</div>
       <div class="header-meta">
-        <span>Generated Friday, 25 Dec 2026, 3:06 AM ET</span>
+        <span>Generated Saturday, 26 Dec 2026, 3:08 AM ET</span>
         <span class="dot">&bull;</span>
         <span class="sector-badge">Sector: Food &amp; Agriculture</span>
       </div>
@@ -846,7 +846,7 @@
         <span class="tl-band">Medium</span>
       </div>
       <div class="tl-meter"><span class="tl-marker" style="left:66.0%;"></span></div>
-      <div class="tl-why"><b>Why 6.6 (Medium):</b> Confirmed state sabotage of supermarket refrigeration still holds upper Medium; this month&rsquo;s food incidents stopped shipping and ordering systems, not plant controls.<br><b>Top threat:</b> Attacks on order, shipping and supplier systems that stop food moving: Woolworths, Suntory, Aldi Australia.<br><b>Confirmed OT attack:</b> Yes &mdash; Iran&rsquo;s Shahid Kaveh unit tampered with refrigeration at about 700 French supermarkets (EU sanctions 14 Dec).<br><b>Also watching:</b> ServiceNow zero-day in KEV; Nestl&eacute; leak deadline 26 Dec; Yodeck signage code push; NemesIIS in plant servers.<br><b>What would raise it:</b> Confirmed tampering with plant, cold-store or warehouse controls at a grocer or processor, or a new multi-site cooling-controller wave.</div>
+      <div class="tl-why"><b>Why 6.6 (Medium):</b> Confirmed state sabotage of supermarket refrigeration still holds upper Medium; CAREL&rsquo;s exploited flaw widens the same cold-chain risk but has no named victim.<br><b>Top threat:</b> Exploited CAREL boss refrigeration supervisors that let attackers change set points, schedules and alarms.<br><b>Confirmed OT attack:</b> Yes &mdash; Iran&rsquo;s Shahid Kaveh unit tampered with refrigeration at about 700 French supermarkets (EU sanctions 14 Dec).<br><b>Also watching:</b> Shree Renuka Sugars ransomware; Woolworths and Suntory supply disruption; Ivanti credential abuse; Nestl&eacute; leak deadline.<br><b>What would raise it:</b> Confirmed tampering with cold-store or plant controls at more than one grocer or processor, or a new multi-site refrigeration wave.</div>
     </div>
   </div>
   <!-- /THREAT LEVEL -->
@@ -904,9 +904,143 @@
     <!-- HERO: TOP STORY + RADAR -->
   <div class="hero">
 
-    <div class="top-story" id="story-woolworths-supply-chain-food" data-published="2026-12-22">
+    <div class="top-story" id="story-carel-boss-cve-2026-149358-food" data-published="2026-12-22">
         <span class="top-story-pill">Top Story</span>
-        <h2>Australia&rsquo;s cyber agency blames offshore criminal gangs, not states, as Woolworths restocks shelves but keeps online shopping offline into 2027</h2>
+        <h2>Attackers are exploiting a predictable-password flaw in CAREL boss refrigeration supervisors that lets them change set points and alarms</h2>
+        <p>CAREL, a leading maker of refrigeration and HVAC controls, warned on 21&nbsp;December that CVE-2026-149358 (CVSS&nbsp;4.0 9.3) has been exploited in some cases, with attacks seen in November. Its boss, boss one and boss micro supervisors before Service Pack 1.15.0, and boss mini before hotfix 20260501, carry a privileged built-in service account with predictable credentials, so anyone who reaches the web interface on TCP 8443 can log in as administrator, read supervision data and change set points, schedules and alarms. Fixes have been out since April and May; release 2.x is unaffected. CSIRT Italia calls it actively exploited; it is not in CISA&rsquo;s KEV catalog. No victims are named. These units watch supermarket cases, cold stores and plant chillers, the same spoilage risk France&rsquo;s supermarkets faced, though no link to those attacks is established (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Exploited in the wild (vendor-confirmed, limited) &mdash; <b>Confirmed vs claimed:</b> the flaw, its score, the affected and fixed versions, the TCP&nbsp;8443 web interface and CAREL&rsquo;s statement that the flaw has been exploited in some cases, with exploitation observed in November 2026, come from CAREL advisory 26073 (published 21&nbsp;December, version 1.1 on 22&nbsp;December); CSIRT Italia alert AL09/261221/CSIRT-ITA (21&nbsp;December) describes it as actively exploited, as reported in Security Boulevard&rsquo;s 25&nbsp;December roundup (the alert page could not be reached for this edition); CAREL names no victims, sectors or attackers; no link to the French supermarket refrigeration attacks has been established; the spoilage-risk comparison is editorial assessment</span>
+            <span class="ops-tag kev-off">CVE-2026-149358 &mdash; not in CISA KEV as of 25 Dec 2026</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-now">Patch now &mdash; boss, boss one, boss micro: Service Pack 1.15.0 (10 Apr 2026); boss mini: SP 1.15.0 hotfix 20260501 (26 May 2026); release 2.x not affected</span>
+            <span class="ops-cc"><b>Action:</b> Supermarkets, cold stores and food plants: find every CAREL boss unit, including ones run by refrigeration contractors, reached through cellular routers or exposed by port forwards, and take them off the internet. Allow remote access only through a VPN, limit the TCP&nbsp;8443 web interface to named administrators, keep the embedded firewall on and put the supervisor on its own segment. Before updating, preserve device logs and check for unexpected privileged logins, then verify set points, schedules and alarm recipients against known-good values; update through CAREL&rsquo;s KSA portal. As ISACA advises, monitor product temperatures through a channel independent of the refrigeration controller.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> Remove internet exposure &mdash; 24 hours; log preservation and set-point and alarm-recipient check &mdash; 72 hours; update to a fixed release &mdash; 7 days; independent temperature monitoring &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="fd-carel-boss-cve-2026-149358-food" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="fd-carel-boss-cve-2026-149358-food">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>CAREL security advisory 26073 (21 Dec 2026; v1.1 22 Dec 2026); CSIRT Italia AL09/261221/CSIRT-ITA (21 Dec 2026), via Security Boulevard (25 Dec 2026); Infosecurity Magazine, ISACA opinion (24 Dec 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Exploitation observed November 2026; advisory published 21 Dec 2026, updated 22 Dec 2026; fixes released 10 Apr and 26 May 2026</span>
+        </div>
+        <a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel" class="source-link" target="_blank" rel="noopener">CSIRT Italia</a>
+        <a href="https://securityboulevard.com/2026/12/daily-ot-security-news-december-25-2026/" class="source-link" target="_blank" rel="noopener">Security Boulevard</a>
+        <a href="https://www.infosecurity-magazine.com/opinions/temperature-settings-business-iot/" class="source-link" target="_blank" rel="noopener">Infosecurity Magazine</a>
+      </div>
+
+    <!-- RADAR -->
+    <div class="radar-panel">
+      <div class="radar-head">Threat Radar</div>
+      <div class="radar-sub">Critical &amp; high items across all sections &mdash; larger blips = higher severity/priority. Click a blip to jump to the story.</div>
+      <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Threat radar of critical and high severity stories">
+        <defs>
+          <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(78,157,168,0.10)"/>
+            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
+          </radialGradient>
+          <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="40%">
+            <stop offset="0%" stop-color="rgba(78,157,168,0.25)"/>
+            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="180" cy="180" r="160" fill="url(#rg)" stroke="#d0d7de"/>
+        <circle cx="180" cy="180" r="110" fill="none" stroke="#d0d7de"/>
+        <circle cx="180" cy="180" r="60" fill="none" stroke="#d0d7de"/>
+        <line x1="20" y1="180" x2="340" y2="180" stroke="#e5e8eb"/>
+        <line x1="180" y1="20" x2="180" y2="340" stroke="#e5e8eb"/>
+        <g class="radar-sweep">
+          <path d="M180 180 L340 180 A160 160 0 0 1 318.6 260 Z" fill="url(#sweep)"/>
+        </g>
+        <circle cx="180" cy="180" r="3" fill="#8b949e"/>
+        <text class="ring-label" x="180" y="127">Critical</text>
+        <text class="ring-label" x="180" y="77">High</text>
+        <a href="#story-carel-boss-cve-2026-149358-food"><circle class="blip crit" cx="222.5" cy="106.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="222.5" y="111.1">1</text></a>
+        <a href="#story-iran-physical-sabotage-food"><circle class="blip crit" cx="265.0" cy="180.0" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="265.0" y="184.2">2</text></a>
+        <a href="#story-woolworths-supply-chain-food"><circle class="blip crit" cx="222.5" cy="253.6" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="222.5" y="257.4">3</text></a>
+        <a href="#story-agco-ptx-intrusion-food"><circle class="blip crit" cx="137.5" cy="253.6" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="137.5" y="256.9">4</text></a>
+        <a href="#story-nemesiis-cve-2026-142748-food"><circle class="blip crit" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">5</text></a>
+        <a href="#story-servicenow-cve-2026-138442-food"><circle class="blip crit" cx="254.8" cy="67.6" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="254.8" y="70.3">6</text></a>
+        <a href="#story-codesys-plc2shell-food"><circle class="blip crit" cx="291.0" cy="103.2" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="291.0" y="105.8">7</text></a>
+        <a href="#story-shree-renuka-ransomware-food"><circle class="blip high" cx="311.5" cy="149.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="311.5" y="152.1">8</text></a>
+        <a href="#story-suntory-shipping-systems-food"><circle class="blip high" cx="313.5" cy="200.3" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="313.5" y="202.7">9</text></a>
+        <a href="#story-ivanti-itsm-cloud-food"><circle class="blip high" cx="296.5" cy="248.2" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="296.5" y="250.4">10</text></a>
+      </svg>
+
+      <div class="radar-legend">
+        <a href="#story-carel-boss-cve-2026-149358-food"><span class="ld crit"></span><b>1</b> CAREL boss: exploited refrigeration flaw</a>
+        <a href="#story-iran-physical-sabotage-food"><span class="ld crit"></span><b>2</b> EU sanctions Iran unit over fridge sabotage</a>
+        <a href="#story-woolworths-supply-chain-food"><span class="ld crit"></span><b>3</b> Woolworths: ACSC blames criminal gangs</a>
+        <a href="#story-agco-ptx-intrusion-food"><span class="ld crit"></span><b>4</b> AGCO PTx intrusion idles precision-ag sites</a>
+        <a href="#story-nemesiis-cve-2026-142748-food"><span class="ld crit"></span><b>5</b> NemesIIS: Omaha claim, FactoryTalk in scope</a>
+        <a href="#story-servicenow-cve-2026-138442-food"><span class="ld crit"></span><b>6</b> ServiceNow zero-day added to KEV</a>
+        <a href="#story-codesys-plc2shell-food"><span class="ld crit"></span><b>7</b> PLC2Shell: first exploit attempt (honeypot)</a>
+        <a href="#story-shree-renuka-ransomware-food"><span class="ld high"></span><b>8</b> Shree Renuka Sugars hit by ransomware</a>
+        <a href="#story-suntory-shipping-systems-food"><span class="ld high"></span><b>9</b> Suntory: unknown flaw in shipping software</a>
+        <a href="#story-ivanti-itsm-cloud-food"><span class="ld high"></span><b>10</b> Ivanti: treat shared passwords as compromised</a>
+      </div>
+    </div>
+
+  </div>
+
+<!-- SECTION: Trends -->
+  <div class="section" id="trends">
+    <div class="section-title">Trends</div>
+    <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
+    <div class="trends-strip">
+      <div class="trend">
+        <span class="trend-tag">Cold chain</span>
+        <b class="trend-head">Refrigeration controllers are now an exploited attack surface, from CAREL supervisors to France&rsquo;s sabotaged supermarkets</b>
+        <p>CAREL says attackers have exploited a predictable-credential flaw in its boss refrigeration and HVAC supervisors since November, letting them change set points, schedules and alarms (see top story). It lands weeks after the EU sanctioned Iran&rsquo;s Shahid Kaveh unit on 14&nbsp;December for sabotaging refrigeration at about 700 French supermarkets (see Incidents &amp; Attacks), and after Dragos counted more than 1,000 refrigeration systems reached at grocery chains, blood banks and military bases. No link between CAREL and the French attacks is established. In Infosecurity Magazine, an ISACA author urges monitoring temperatures through a separate channel, because a compromised controller&rsquo;s readings cannot be trusted. Take supervisors off the internet, check set points and alarm recipients, and add independent temperature alarms (editorial assessment).</p>
+        <a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" class="source-link" target="_blank" rel="noopener">CAREL</a>
+        <a href="https://www.infosecurity-magazine.com/opinions/temperature-settings-business-iot/" class="source-link" target="_blank" rel="noopener">Infosecurity Magazine</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Grocery supply chain</span>
+        <b class="trend-head">Australia blames criminal gangs, not states, for its attack wave as Woolworths restocks and Aldi recovers</b>
+        <p>Australia&rsquo;s Cyber Security Centre said on 22&nbsp;December that the wave of attacks on Woolworths, Australia Post, Bunnings and dozens of others is the work of offshore criminal syndicates after data to sell, not state actors, and looks opportunistic rather than a campaign against the country. Woolworths&rsquo; shelves were returning to normal by 21&nbsp;December, but online shopping stays offline into 2027, and Aldi Australia has confirmed disruption to supplier systems (see Incidents &amp; Attacks). CI-ISAC expects the wave to run through the New Year. None touched plant controls: the damage came through ordering, distribution and supplier systems. Producers that rely on one or two retail buyers should agree manual order and delivery fallbacks now (editorial assessment).</p>
+        <a href="https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
+        <a href="https://industrialcyber.co/ai/australias-ci-isac-raises-critical-infrastructure-cyber-threat-level-to-high-amid-six-week-attack-wave/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Processors</span>
+        <b class="trend-head">Sugar, drinks and confectionery makers hit in the same fortnight, with dispatch and IT the weak points</b>
+        <p>India&rsquo;s Shree Renuka Sugars disclosed a ransomware attack on 21&nbsp;December in the middle of cane-crushing season, without saying whether production was affected. Suntory says an unknown flaw in its shipping software stopped product leaving its Japanese plants for a day while factories kept running, and the Emperador group&rsquo;s claimed deadline to publish Nestl&eacute; data falls on 26&nbsp;December (see Incidents &amp; Attacks). None has reported plant-control compromise. The pattern is consistent: product stops when order, dispatch or corporate systems fail. Treat those systems as production dependencies, make sure plants can run and ship with corporate IT cut off, and keep offline backups of control-system projects (editorial assessment).</p>
+        <a href="https://otecosystem.com/shree-renuka-sugars-ransomware-attack" class="source-link" target="_blank" rel="noopener">OT Ecosystem</a>
+        <a href="https://www.just-drinks.com/news/cyberattack-hits-suntorys-shipments-japan/" class="source-link" target="_blank" rel="noopener">Just Drinks</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">ITSM &amp; device consoles</span>
+        <b class="trend-head">Ivanti says every password shared with its cloud service desk is compromised, as ServiceNow&rsquo;s zero-day sits in KEV</b>
+        <p>Ivanti now tells all cloud ITSM customers to treat credentials they shared with the platform as compromised; hundreds report attempted attacks using them, and the service is still offline (see Incidents &amp; Attacks). CISA added ServiceNow&rsquo;s exploited AI Platform flaw CVE-2026-138442 to its KEV catalog on 22&nbsp;December (see Critical Advisories), and an intruder in Yodeck&rsquo;s signage cloud pushed rogue code to customers&rsquo; screens on 19&nbsp;December. The common thread: platforms that hold credentials or push code to many devices give an attacker reach no single plant system does. Rotate secrets stored in service desks, add MFA to device consoles and keep both away from OT (editorial assessment).</p>
+        <a href="https://computing.net/ivanti-tells-all-cloud-itsm-customers-to-treat-shared-passwords-as-compromised/" class="source-link" target="_blank" rel="noopener">Computing.net</a>
+        <a href="https://bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+      <div class="trend">
+        <span class="trend-tag">Controllers</span>
+        <b class="trend-head">New TURNTAG detail and PLC2Shell&rsquo;s first probe keep internet-exposed controllers in focus</b>
+        <p>A 23&nbsp;December summary of Dragos&rsquo; analysis says the TURNTAG wave of 28&ndash;31&nbsp;July altered values on more than 300 Rockwell CompactLogix controllers at at least 21 water, oil and gas and manufacturing operations, with settings that disable alarms (see Threat Intelligence &amp; Research). Limes Security saw the first PLC2Shell exploit attempt against a honeypot on 16&nbsp;December, while Schneider Modicon and PacDrive controllers common on packaging lines still have no fix, and NemesIIS fixes are needed on FactoryTalk, WinCC and Foxboro servers (see Critical Advisories). Neither campaign needed sophistication, only reachable devices. Take controllers off the internet, turn on controller passwords and keep offline program backups (editorial assessment).</p>
+        <a href="https://smartwatermagazine.com/news/smart-water-magazine/dragos-identifies-simple-malware-that-interfered-with-over-300-controllers-at-water-and-industrial-sites" class="source-link" target="_blank" rel="noopener">Smart Water Magazine</a>
+        <a href="https://plc2shell.com/en/plc2shell-vulnerability/changelog/" class="source-link" target="_blank" rel="noopener">Limes Security</a>
+      </div>
+    </div>
+  </div>
+
+<!-- SECTION: Incidents &amp; Attacks -->
+  <div class="section">
+    <div class="section-title">Incidents &amp; Attacks</div>
+    <div class="card-grid">
+      <div class="card" id="story-woolworths-supply-chain-food" data-published="2026-12-22">
+        <div class="card-header">
+          <span class="severity sev-critical">Critical</span>
+          <span class="category">Incident (confirmed IT intrusions with physical supply-chain disruption) &mdash; Woolworths, Australia: intrusions 4 and 8 Dec 2026; online shopping offline into 2027; ACSC says offshore criminal syndicates, not states, are behind the attack wave (22 Dec 2026); no OT compromise reported; no CVE</span>
+        </div>
+        <h3>Australia&rsquo;s cyber agency blames offshore criminal gangs, not states, as Woolworths restocks shelves but keeps online shopping offline into 2027</h3>
         <p>Woolworths, Australia&rsquo;s largest grocer, was hacked on 4&nbsp;December, when about 14 million customer records were taken, and again on 8&nbsp;December, when attackers reached further systems including distribution centres and supplier ordering. Group sales fell about A$180&nbsp;million from 8 to 13&nbsp;December. Manual systems left some shelves empty for days, but supplies were returning to normal by 21&nbsp;December; online shopping stays offline into 2027, and Woolworths New Zealand also halted online services. Tilba Dairy dumped about 10,000 litres of milk and Inghams withdrew its profit outlook. On 22&nbsp;December the head of the Australian Cyber Security Centre said the wave of attacks is the work of offshore criminal syndicates after data for profit, not state actors. One buyer&rsquo;s IT breach is costing farms real product (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
@@ -936,108 +1070,6 @@
         <a href="https://www.sbs.com.au/news/article/woolworths-online-shopping-stopped-until-2027/qx3os8veh" class="source-link" target="_blank" rel="noopener">SBS</a>
         <a href="https://this.weekinsecurity.com/this-week-in-security-december-20-2026-edition/" class="source-link" target="_blank" rel="noopener">This Week in Security</a>
       </div>
-
-    <!-- RADAR -->
-    <div class="radar-panel">
-      <div class="radar-head">Threat Radar</div>
-      <div class="radar-sub">Critical &amp; high items across all sections &mdash; larger blips = higher severity/priority. Click a blip to jump to the story.</div>
-      <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Threat radar of critical and high severity stories">
-        <defs>
-          <radialGradient id="rg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(78,157,168,0.10)"/>
-            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
-          </radialGradient>
-          <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="40%">
-            <stop offset="0%" stop-color="rgba(78,157,168,0.25)"/>
-            <stop offset="100%" stop-color="rgba(78,157,168,0)"/>
-          </linearGradient>
-        </defs>
-        <circle cx="180" cy="180" r="160" fill="url(#rg)" stroke="#d0d7de"/>
-        <circle cx="180" cy="180" r="110" fill="none" stroke="#d0d7de"/>
-        <circle cx="180" cy="180" r="60" fill="none" stroke="#d0d7de"/>
-        <line x1="20" y1="180" x2="340" y2="180" stroke="#e5e8eb"/>
-        <line x1="180" y1="20" x2="180" y2="340" stroke="#e5e8eb"/>
-        <g class="radar-sweep">
-          <path d="M180 180 L340 180 A160 160 0 0 1 318.6 260 Z" fill="url(#sweep)"/>
-        </g>
-        <circle cx="180" cy="180" r="3" fill="#8b949e"/>
-        <text class="ring-label" x="180" y="127">Critical</text>
-        <text class="ring-label" x="180" y="77">High</text>
-        <a href="#story-woolworths-supply-chain-food"><circle class="blip crit" cx="222.5" cy="106.4" r="15.0"/><text class="blip-num" style="font-size:14.2px" x="222.5" y="111.1">1</text></a>
-        <a href="#story-iran-physical-sabotage-food"><circle class="blip crit" cx="265.0" cy="180.0" r="13.5"/><text class="blip-num" style="font-size:12.8px" x="265.0" y="184.2">2</text></a>
-        <a href="#story-agco-ptx-intrusion-food"><circle class="blip crit" cx="222.5" cy="253.6" r="12.0"/><text class="blip-num" style="font-size:11.4px" x="222.5" y="257.4">3</text></a>
-        <a href="#story-nemesiis-cve-2026-142748-food"><circle class="blip crit" cx="137.5" cy="253.6" r="10.5"/><text class="blip-num" style="font-size:9.9px" x="137.5" y="256.9">4</text></a>
-        <a href="#story-servicenow-cve-2026-138442-food"><circle class="blip crit" cx="208.1" cy="48.0" r="9.0"/><text class="blip-num" style="font-size:8.5px" x="208.1" y="50.8">5</text></a>
-        <a href="#story-codesys-plc2shell-food"><circle class="blip high" cx="254.8" cy="67.6" r="8.6"/><text class="blip-num" style="font-size:8.1px" x="254.8" y="70.3">6</text></a>
-        <a href="#story-suntory-shipping-systems-food"><circle class="blip high" cx="291.0" cy="103.2" r="8.2"/><text class="blip-num" style="font-size:7.8px" x="291.0" y="105.8">7</text></a>
-        <a href="#story-ivanti-itsm-cloud-food"><circle class="blip high" cx="311.5" cy="149.6" r="7.8"/><text class="blip-num" style="font-size:7.4px" x="311.5" y="152.1">8</text></a>
-        <a href="#story-dragos-eras-refrigeration-food"><circle class="blip high" cx="313.5" cy="200.3" r="7.4"/><text class="blip-num" style="font-size:7.0px" x="313.5" y="202.7">9</text></a>
-        <a href="#story-nestle-extortion-claim-food"><circle class="blip high" cx="296.5" cy="248.2" r="7.0"/><text class="blip-num" style="font-size:6.6px" x="296.5" y="250.4">10</text></a>
-      </svg>
-
-      <div class="radar-legend">
-        <a href="#story-woolworths-supply-chain-food"><span class="ld crit"></span><b>1</b> Woolworths: ACSC blames criminal gangs</a>
-        <a href="#story-iran-physical-sabotage-food"><span class="ld crit"></span><b>2</b> EU sanctions Iran unit over fridge sabotage</a>
-        <a href="#story-agco-ptx-intrusion-food"><span class="ld crit"></span><b>3</b> AGCO PTx intrusion idles precision-ag sites</a>
-        <a href="#story-nemesiis-cve-2026-142748-food"><span class="ld crit"></span><b>4</b> NemesIIS: Omaha claim, FactoryTalk in scope</a>
-        <a href="#story-servicenow-cve-2026-138442-food"><span class="ld crit"></span><b>5</b> ServiceNow zero-day added to KEV</a>
-        <a href="#story-codesys-plc2shell-food"><span class="ld high"></span><b>6</b> PLC2Shell: first exploit attempt (honeypot)</a>
-        <a href="#story-suntory-shipping-systems-food"><span class="ld high"></span><b>7</b> Suntory: unknown flaw in shipping software</a>
-        <a href="#story-ivanti-itsm-cloud-food"><span class="ld high"></span><b>8</b> Ivanti halts cloud ITSM after credential abuse</a>
-        <a href="#story-dragos-eras-refrigeration-food"><span class="ld high"></span><b>9</b> Dragos: 1,000+ refrigeration systems hit</a>
-        <a href="#story-nestle-extortion-claim-food"><span class="ld high"></span><b>10</b> Nestl&eacute;: 1M emails exposed, deadline 26 Dec</a>
-      </div>
-    </div>
-
-  </div>
-
-<!-- SECTION: Trends -->
-  <div class="section" id="trends">
-    <div class="section-title">Trends</div>
-    <div class="trends-sub">What the OT/ICS community has been talking about over the last 7&ndash;10 days.</div>
-    <div class="trends-strip">
-      <div class="trend">
-        <span class="trend-tag">Grocery supply chain</span>
-        <b class="trend-head">Australia blames criminal gangs, not states, for its attack wave as Woolworths restocks and Aldi recovers</b>
-        <p>Australia&rsquo;s Cyber Security Centre said on 22&nbsp;December that the wave of attacks on Woolworths, Australia Post, Bunnings and dozens of others is the work of offshore criminal syndicates after data to sell, not state actors, and looks opportunistic rather than a campaign against the country (see top story). Woolworths&rsquo; shelves were returning to normal by 21&nbsp;December, but online shopping stays offline into 2027; Aldi Australia has confirmed disruption to supplier systems, and the UK&rsquo;s Sainsbury&rsquo;s reports a Food to Order breach (see Incidents &amp; Attacks). None touched plant controls: the damage came through ordering, distribution and supplier systems. Producers that rely on one or two retail buyers should agree manual order and delivery fallbacks now (editorial assessment).</p>
-        <a href="https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
-        <a href="https://industrialcyber.co/ai/australias-ci-isac-raises-critical-infrastructure-cyber-threat-level-to-high-amid-six-week-attack-wave/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Shipping systems</span>
-        <b class="trend-head">Suntory&rsquo;s unknown-flaw break-in shows dispatch software can stop a plant that is running normally</b>
-        <p>Suntory said on 23&nbsp;December that attackers used a previously unknown flaw in its shipping-management software, stopping drinks and food leaving its plants across Japan for a day while factories kept producing (see Incidents &amp; Attacks). It follows Woolworths, where attackers reached distribution and supplier ordering, and AGCO, whose PTx intrusion idled some manufacturing sites. The pattern this month is consistent: plant controls untouched, product stuck because order, warehouse or dispatch systems failed. Treat those systems as production dependencies: limit who can reach them from the internet and from haulage partners, require MFA, and test picking, labelling and dispatch by hand (editorial assessment).</p>
-        <a href="https://www.nikkei.com/article/DGXZQOUC236IR0T21C26A2000000/" class="source-link" target="_blank" rel="noopener">Nikkei</a>
-        <a href="https://www.just-drinks.com/news/cyberattack-hits-suntorys-shipments-japan/" class="source-link" target="_blank" rel="noopener">Just Drinks</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">Cold chain</span>
-        <b class="trend-head">Dragos counts 1,000+ refrigeration systems hit, and sanctions name France&rsquo;s fridge saboteurs</b>
-        <p>Dragos&rsquo; new whitepaper says attackers have reached more than 1,000 refrigeration systems across grocery chains, blood banks and military bases (see Threat Intelligence &amp; Research). The EU Council sanctioned Iran&rsquo;s Shahid Kaveh unit on 14&nbsp;December for sabotaging refrigeration at about 700 French supermarkets (see Incidents &amp; Attacks), and the University of Pegaso&rsquo;s exposure study reviews Danfoss refrigeration-controller flaws. Sanctions do not remove the capability. Take web-managed refrigeration supervisors off the internet, change default passwords, and keep temperature alarms that do not depend on the controller (editorial assessment).</p>
-        <a href="https://industrialcyber.co/industrial-cyber-attacks/dragos-outlines-four-eras-of-ot-cyber-threats-as-ai-is-lowering-barriers-for-attackers-raising-critical-infrastructure-exposure/" class="source-link" target="_blank" rel="noopener">Industrial Cyber</a>
-        <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/" class="source-link" target="_blank" rel="noopener">Council of the EU</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">ITSM &amp; device consoles</span>
-        <b class="trend-head">A ServiceNow zero-day and Yodeck&rsquo;s signage push show the tools that manage IT can be the way in</b>
-        <p>CISA added ServiceNow&rsquo;s exploited AI Platform flaw CVE-2026-138442 to its KEV catalog on 22&nbsp;December (see Critical Advisories), days after Ivanti took its cloud service desk offline because an attacker abused credentials customers had stored there. On 19&nbsp;December an intruder in Yodeck&rsquo;s signage cloud pushed rogue code to customers&rsquo; screens (see Incidents &amp; Attacks). Meanwhile Schneider, Siemens and Rockwell list FactoryTalk, WinCC and Foxboro software that needs the NemesIIS fixes, and PLC2Shell has seen its first exploit attempt. The common thread: platforms that hold credentials or push code to many devices give an attacker reach no single plant system does. Rotate secrets stored in service desks, add MFA to device consoles and keep both away from OT (editorial assessment).</p>
-        <a href="https://bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
-        <a href="https://helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed" class="source-link" target="_blank" rel="noopener">Help Net Security</a>
-      </div>
-      <div class="trend">
-        <span class="trend-tag">AI-driven attacks</span>
-        <b class="trend-head">AI-assisted attacks surge into the holidays as Nestl&eacute;&rsquo;s claimed leak deadline arrives</b>
-        <p>Cloudflare says calls to its incident-response unit are up 3,000% since 1&nbsp;December, which it links to attackers, including nation-states, using agentic offensive tools (TechCrunch, 23&nbsp;December). Eclypsium&rsquo;s InfraTrust count found 141 advisories covering 4,499 flaws from 18 network and infrastructure vendors between 20&nbsp;November and 15&nbsp;December, and notes that CSIRT Italia tied 15 of the 22 KEV additions on 16&nbsp;December to AI-agent campaigns. Poland reports about 900 cyber incidents a day this month. For food companies the near date is 26&nbsp;December, when the Emperador group says it will publish Nestl&eacute; data (see Incidents &amp; Attacks). Pull admin panels off the internet, patch edge devices and confirm who watches plant and cold-chain alarms over the break (editorial assessment).</p>
-        <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off" class="source-link" target="_blank" rel="noopener">TechCrunch</a>
-        <a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
-      </div>
-    </div>
-  </div>
-
-<!-- SECTION: Incidents &amp; Attacks -->
-  <div class="section">
-    <div class="section-title">Incidents &amp; Attacks</div>
-    <div class="card-grid">
       <div class="card" id="story-iran-physical-sabotage-food" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-critical">Critical</span>
@@ -1160,6 +1192,36 @@
         <a href="https://www.just-drinks.com/news/cyberattack-hits-suntorys-shipments-japan/" class="source-link" target="_blank" rel="noopener">Just Drinks</a>
         <a href="https://www.foodmanufacture.co.uk/Article/2026/12/15/lucozade-and-ribena-owner-hit-by-cyber-attack/" class="source-link" target="_blank" rel="noopener">Food Manufacture</a>
       </div>
+      <div class="card" id="story-shree-renuka-ransomware-food" data-published="2026-12-21">
+        <div class="card-header">
+          <span class="severity sev-high">High</span>
+          <span class="category">Incident (company-disclosed ransomware; operational impact not disclosed) &mdash; Shree Renuka Sugars, India (sugar, ethanol, refining and power co-generation; Wilmar group); stock-exchange filing 21 Dec 2026; no group has claimed it; no CVE</span>
+        </div>
+        <h3>India&rsquo;s Shree Renuka Sugars reports a ransomware attack in the middle of the cane-crushing season</h3>
+        <p>Shree Renuka Sugars, one of India&rsquo;s largest sugar producers and part of the Wilmar group, told the BSE and NSE on 21&nbsp;December that it had suffered a cyber security incident involving a ransomware attack and that it is assessing the situation and taking measures in response. The filing did not say which systems were hit, whether production was affected, who was behind it or whether a ransom was demanded, and no group has claimed it. The company runs eight sugar mills in Karnataka, Maharashtra and Uttar Pradesh, port refineries at Kandla and Haldia, about 1,250 kilolitres a day of distillery capacity and about 280&nbsp;MW of co-generation. Mills run around the clock in crushing season and cut cane cannot wait long, so even an IT outage can strain intake scheduling and farmer payments (editorial assessment).</p>
+        <div class="ops-strip">
+          <div class="ops-row">
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed ransomware attack, impact undisclosed &mdash; <b>Confirmed vs claimed:</b> the ransomware attack and the company&rsquo;s response are its own stock-exchange disclosure of 21&nbsp;December under SEBI Regulation&nbsp;30, as reported by OT Ecosystem (24&nbsp;December) and Ventura Securities; the mill, refinery, distillery and co-generation figures are as reported by OT Ecosystem; no production impact, OT compromise, attacker or ransom demand has been confirmed or reported; the crushing-season point is editorial assessment</span>
+            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
+          </div>
+          <div class="ops-row">
+            <span class="ops-tag patch-na">Not a patch issue &mdash; ransomware readiness for seasonal processing</span>
+            <span class="ops-cc"><b>Action:</b> Sugar mills, distilleries and other seasonal processors: before and during peak season, confirm that mill, boiler, distillery and co-generation controls can run with corporate IT cut off, and that cane or crop intake, weighbridge and grower-payment records have an offline fallback. Keep offline backups of PLC, DCS and HMI projects, remove shared accounts between IT and plant networks, and put MFA on remote access used by contractors.</span>
+          </div>
+          <div class="ops-row ops-assign">
+            <span class="ops-sla"><b>Suggested SLA:</b> IT-isolation and manual-intake check &mdash; 14 days; offline control-system backups verified &mdash; 14 days; MFA on contractor remote access &mdash; 30 days</span>
+            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="fd-shree-renuka-ransomware-food" data-placeholder="Assign&hellip;"></span></span>
+            <button class="status-pill st-open" data-key="fd-shree-renuka-ransomware-food">Open</button>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>OT Ecosystem (24 Dec 2026, citing the company&rsquo;s BSE/NSE filing); Ventura Securities (Dec 2026)</span>
+          <span class="dot">&bull;</span>
+          <span>Attack and stock-exchange disclosure 21 Dec 2026; assessment ongoing</span>
+        </div>
+        <a href="https://otecosystem.com/shree-renuka-sugars-ransomware-attack" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.venturasecurities.com/news/stocks/why-are-welspun-and-renuka-sugars-shares-in-focus-after-cyber-attacks/" class="source-link" target="_blank" rel="noopener">Ventura Securities</a>
+      </div>
       <div class="card" id="story-deutz-serdia-supply-chain-food" data-published="2026-12-14">
         <div class="card-header">
           <span class="severity sev-high">High</span>
@@ -1190,21 +1252,21 @@
         <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz" class="source-link" target="_blank" rel="noopener">Field Effect</a>
       </div>
-      <div class="card" id="story-ivanti-itsm-cloud-food" data-published="2026-12-22">
+      <div class="card" id="story-ivanti-itsm-cloud-food" data-published="2026-12-23">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Incident (supply chain) &mdash; Ivanti Neurons for ITSM cloud: automated, likely AI-assisted attack detected 18 Dec 2026 (WAZ region); all cloud ITSM environments suspended 21 Dec 2026, no restoration timeline; customer-stored credentials used against customers; Microsoft tracks the activity as Storm-3429; cross-sector, carried for food and agriculture as editorial assessment</span>
+          <span class="category">Incident (supply chain) &mdash; Updated 23 Dec 2026: Ivanti tells all commercial cloud ITSM customers to treat credentials shared with the platform as compromised; hundreds report attempted attacks with them; all cloud ITSM environments suspended since 21 Dec 2026, no restoration date; Microsoft tracks the activity as Storm-3429; cross-sector, carried for food and agriculture as editorial assessment</span>
         </div>
-        <h3>Ivanti takes all cloud service-desk environments offline after an attacker used credentials customers had stored in it</h3>
-        <p>Ivanti detected an automated attack on its cloud-hosted Neurons for ITSM service in its WAZ region on 18&nbsp;December. It first suspended VPN, BIDS and Anonymous User services, then on 21&nbsp;December took every cloud ITSM environment offline, with no restoration timeline. SecurityWeek reports the attacker reached a database of credentials that customers had shared with Ivanti ITSM and used them against those customers; at least one customer environment was compromised, and Ivanti says &ldquo;a handful&rdquo; of customers may have data affected. Ivanti believes no zero-day was used. Microsoft tracks the activity as Storm-3429 and has seen a campaign against Ivanti service principals in Entra ID tenants since 19&nbsp;December. Service-desk tickets at food plants often hold vendor, remote-access and OT passwords (editorial assessment).</p>
+        <h3>Ivanti tells every cloud service-desk customer to treat the passwords they shared with it as compromised, with the service still offline</h3>
+        <p>Ivanti detected an automated attack on its cloud-hosted Neurons for ITSM service on 17&ndash;18&nbsp;December and on 21&nbsp;December suspended every commercial cloud ITSM environment, along with ITAM on the same platform; as of 23&nbsp;December there was still no restoration date. Attackers reached credentials that customers had shared with the platform, and Ivanti now tells all cloud ITSM customers to treat those credentials as compromised and change them, starting with email and identity systems. Hundreds of customers report attempted attacks using them, and one is known to have had ticket data compromised. Microsoft tracks the activity as Storm-3429, which used stolen app secrets to reach Microsoft Graph and search mailboxes, with logins from Hong Kong, mainland China and Singapore. Service-desk tickets at food plants often hold vendor, remote-access and OT passwords (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed vendor-platform compromise with customer impact &mdash; <b>Confirmed vs claimed:</b> the 18&nbsp;December detection, the service suspensions, the credential database access, the compromised customer environment and the &ldquo;handful&rdquo; of affected customers are Ivanti&rsquo;s statements as reported by SecurityWeek (22&nbsp;December); Storm-3429 and the Entra ID campaign since 19&nbsp;December are Microsoft&rsquo;s findings; AI involvement and the agentic offensive framework are Ivanti&rsquo;s and Microsoft&rsquo;s assessments; no food or agriculture victim has been named; the OT-credential risk is editorial assessment</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed vendor-platform compromise with customer impact &mdash; <b>Confirmed vs claimed:</b> the detection, the suspensions, the instruction to treat all shared credentials as compromised, the hundreds of attempted attacks and the single customer with ticket data compromised are Ivanti&rsquo;s statements as reported by Computing.net (22&nbsp;December update) and CyberScoop; the continued outage with no restoration date is Ivanti&rsquo;s status as of 23&nbsp;December; Storm-3429, the Graph and mailbox access and the login locations are Microsoft&rsquo;s findings as reported; the earlier credential-database detail is as reported by SecurityWeek (22&nbsp;December); no food or agriculture victim has been named; the OT-credential risk is editorial assessment</span>
             <span class="ops-tag kev-off">No CVE disclosed &mdash; Ivanti believes no zero-day was used</span>
           </div>
           <div class="ops-row">
             <span class="ops-tag patch-na">Not a patch issue &mdash; credential rotation and log review</span>
-            <span class="ops-cc"><b>Action:</b> Any organisation that used Ivanti Neurons for ITSM in the cloud: rotate every credential stored in or shared with ITSM, including vendor, remote-access, OT jump-host and service accounts; review Entra ID and Microsoft Graph sign-in and audit logs from about 20&nbsp;December for activity by Ivanti service principals; keep Anonymous User disabled. Everyone: move OT and vendor remote-access passwords out of IT ticketing and into a vault the OT team controls.</span>
+            <span class="ops-cc"><b>Action:</b> Any organisation that used Ivanti Neurons for ITSM in the cloud: change every credential stored in or shared with ITSM now, starting with email and identity systems, then vendor, remote-access, OT jump-host and service accounts, using Ivanti&rsquo;s checklist; block traffic that appears to come from ITSM and the Tencent-hosted addresses Ivanti lists; review Entra ID and Microsoft Graph sign-in and audit logs since 17&nbsp;December for activity by Ivanti service principals. Everyone: move OT and vendor remote-access passwords out of IT ticketing and into a vault the OT team controls.</span>
           </div>
           <div class="ops-row ops-assign">
             <span class="ops-sla"><b>Suggested SLA:</b> Rotate ITSM-stored credentials &mdash; 48 hours; Entra ID and Graph log review &mdash; 7 days; move OT credentials out of ticketing &mdash; 30 days</span>
@@ -1213,18 +1275,20 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>SecurityWeek (22 Dec 2026, citing Ivanti and Microsoft)</span>
+          <span>Computing.net (22 Dec 2026 update, citing Ivanti); CyberScoop (Dec 2026, Storm-3429); SecurityWeek (22 Dec 2026, citing Ivanti and Microsoft)</span>
           <span class="dot">&bull;</span>
-          <span>Attack detected 18 Dec 2026; Entra ID campaign since 19 Dec 2026; all cloud ITSM suspended 21 Dec 2026; no restoration timeline</span>
+          <span>First activity 17 Dec 2026; Entra ID campaign since 19 Dec 2026; all cloud ITSM suspended 21 Dec 2026; credential guidance 22 Dec 2026; still offline as of 23 Dec 2026</span>
         </div>
-        <a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://computing.net/ivanti-tells-all-cloud-itsm-customers-to-treat-shared-passwords-as-compromised/" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/" class="source-link" target="_blank" rel="noopener">CyberScoop</a>
+        <a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" class="source-link" target="_blank" rel="noopener">SecurityWeek</a>
       </div>
       <div class="card" id="story-nestle-extortion-claim-food" data-published="2026-12-22">
         <div class="card-header">
           <span class="severity sev-medium">Medium</span>
           <span class="category">Incident (breach confirmed; extortion claims unverified) &mdash; Nestl&eacute; confirms unauthorised access to employee, consumer and partner data (10 Dec 2026); Have I Been Pwned counts about 1 million email addresses in a leaked copy of its Entra ID directory (SecurityWeek, 22 Dec 2026); Emperador claims 51 GB and sets a 26 Dec 2026 deadline; operations unaffected; no CVE</span>
         </div>
-        <h3>A leaked copy of Nestl&eacute;&rsquo;s staff directory exposes about 1 million email addresses as the Emperador group&rsquo;s claimed 26 December deadline nears</h3>
+        <h3>A leaked copy of Nestl&eacute;&rsquo;s staff directory exposes about 1 million email addresses as the Emperador group&rsquo;s claimed 26 December deadline arrives</h3>
         <p>Breach-notification service Have I Been Pwned says more than 1 million email addresses, with names, phone numbers, job titles, employers and locations, were exposed in a copy of Nestl&eacute;&rsquo;s Entra ID directory that the extortion group The CABAL published online, SecurityWeek reported on 22&nbsp;December. Nestl&eacute; confirmed on 10&nbsp;December that unauthorised parties accessed employee, consumer and business-partner information and says operations are unaffected. A second group, Emperador, claims about 360,000 files (51&nbsp;GB), is demanding US$80&nbsp;million and has set a 26&nbsp;December deadline; samples on both groups&rsquo; leak sites contain identical records. Nestl&eacute; has not named an attacker or entry route, and nothing points to plant systems. Expect the directory data to fuel convincing phishing against plant staff and suppliers (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
@@ -1250,35 +1314,6 @@
         <a href="https://www.foodnavigator.com/Article/2026/12/17/nestle-cyberattack-what-happened-when-and-why-it-matters/" class="source-link" target="_blank" rel="noopener">FoodNavigator</a>
         <a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/" class="source-link" target="_blank" rel="noopener">BleepingComputer</a>
         <a href="https://therecord.media/nestle-data-breach-two-groups-claim-hack" class="source-link" target="_blank" rel="noopener">The Record</a>
-      </div>
-      <div class="card" id="story-sainsburys-food-to-order-food" data-published="2026-12-16">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Incident (company-confirmed data exposure; no operational impact reported) &mdash; Sainsbury&rsquo;s Food to Order website, UK; reported 16 Dec 2026; cause, attacker and number of affected customers undisclosed</span>
-        </div>
-        <h3>Sainsbury&rsquo;s says customer data on its Food to Order website may have been accessed, while stores, the main site and Christmas orders were unaffected</h3>
-        <p>Sainsbury&rsquo;s has told customers that personal data entered on its Food to Order website, which takes orders for party and event food, may have been accessed by an unauthorised party, Industrial Cyber reported on 16&nbsp;December. Names, phone numbers, email addresses and home addresses may be affected; Nectar loyalty details and payment card numbers were not, and the main website, supermarkets and Argos were not affected. Sainsbury&rsquo;s says it has contained and resolved the incident and that orders placed for Christmas are unaffected. The retailer has not named a cause or attacker, and it is not known whether the breach is linked to the separate Apexx payment-provider breach that hit several airlines. A side ordering site is a small but real way into a grocer (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed data incident, no operational impact &mdash; <b>Confirmed vs claimed:</b> the possible access to Food to Order customer data, the data types, the exclusion of Nectar and card data, and containment are Sainsbury&rsquo;s own statements to customers as reported by Industrial Cyber (16&nbsp;December); no attacker, entry route or number of affected customers has been disclosed; any link to the Apexx payment-provider breach is unknown</span>
-            <span class="ops-tag kev-off">No CVE disclosed &mdash; not in CISA KEV</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a patch issue &mdash; third-party and side-site hygiene</span>
-            <span class="ops-cc"><b>Action:</b> Grocers and food retailers: inventory secondary ordering, catering and promotional sites and the agencies or platforms that run them, give them the same monitoring and MFA as the main site, and confirm they hold no credentials or network paths into store, distribution or supplier systems. Warn customers about follow-on phishing that quotes recent orders.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Inventory of side sites and third-party platforms &mdash; 14 days; MFA and monitoring on their admin accounts &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="fd-sainsburys-food-to-order-food" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="fd-sainsburys-food-to-order-food">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Industrial Cyber (16 Dec 2026, citing Sainsbury&rsquo;s customer email)</span>
-          <span class="dot">&bull;</span>
-          <span>Incident reported 16 Dec 2026; contained and resolved according to Sainsbury&rsquo;s</span>
-        </div>
-        <a href="https://industrialcyber.co/threat-landscape/sainsburys-data-breach-adds-to-uk-cyber-threat-concerns-as-government-warns-of-rising-state-backed-attacks/" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
       <div class="card" id="story-yodeck-signage-push-food" data-published="2026-12-22">
         <div class="card-header">
@@ -1346,16 +1381,16 @@
         <a href="https://industrialcyber.co/industrial-cyber-attacks/dragos-outlines-four-eras-of-ot-cyber-threats-as-ai-is-lowering-barriers-for-attackers-raising-critical-infrastructure-exposure/" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://hub.dragos.com/whitepaper/the-eras-of-the-ot-threat-landscape" class="source-link" target="_blank" rel="noopener">Dragos whitepaper</a>
       </div>
-      <div class="card" id="story-turntag-struvite-food" data-published="2026-12-16">
+      <div class="card" id="story-turntag-struvite-food" data-published="2026-12-23">
         <div class="card-header">
           <span class="severity sev-high">High</span>
-          <span class="category">Threat intelligence &mdash; Dragos discloses the STRUVITE group and its TURNTAG ICS malware (9 Dec 2026); July 2026 attacks altered more than 2,000 PLCs at over 100 US water utilities; targeting also in oil and gas and electric in more than two dozen countries; unattributed; cross-sector, carried for food and agriculture as editorial assessment; no CVE</span>
+          <span class="category">Threat intelligence &mdash; Updated 23 Dec 2026: Dragos&rsquo; analysis of the STRUVITE group&rsquo;s TURNTAG ICS malware puts its 28&ndash;31 Jul 2026 wave at 300+ Rockwell CompactLogix controllers across at least 21 water, wastewater, oil and gas and manufacturing operations (Smart Water Magazine); disclosed 9 Dec 2026; unattributed; cross-sector, carried for food and agriculture as editorial assessment; no CVE</span>
         </div>
-        <h3>Dragos: TURNTAG malware needed no exploits or passwords to change settings and lock operators out of 2,000+ internet-exposed PLCs</h3>
-        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE, which it has watched target PLCs since March 2026. In a second wave in late July, STRUVITE used TURNTAG, an automated, low-sophistication tool that changes internet-connected controllers without exploits or credentials, to alter configurations and lock operators out of more than 2,000 PLCs at over 100 local US water utilities. Dragos separates STRUVITE from the IRGC-linked CyberAv3ngers persona and links it to no nation. On 16&nbsp;December Industrial Cyber reported that Censys had matched 1,551 PLC serial numbers to leaked TURNTAG target data and counts about 2,300 exposed Rockwell controllers still online. Food plants, dairies and irrigation systems run the same kinds of controllers, often reachable online, so a low-skill actor could disrupt them at scale (editorial assessment).</p>
+        <h3>Dragos: TURNTAG malware needed no exploits or passwords to alter hundreds of internet-exposed PLCs and disable their alarms</h3>
+        <p>Dragos disclosed on 9&nbsp;December a previously untracked group it calls STRUVITE, which has targeted PLCs since March 2026 with TURNTAG, a low-sophistication tool that changes internet-connected controllers without exploits or credentials. Reuters&rsquo; 9&nbsp;December report put the summer attacks at more than 2,000 PLCs at over 100 US water utilities. A 23&nbsp;December Smart Water Magazine summary of Dragos&rsquo; analysis says the 28&ndash;31&nbsp;July wave hit more than 300 Rockwell CompactLogix controllers at at least 21 water, wastewater, oil and gas and manufacturing operations; about 97% showed at least one altered value, and the values set disable alarms. Dragos ties STRUVITE to no state, and Censys counts about 2,300 exposed Rockwell controllers still online. Food plants, dairies and irrigation systems run the same controllers, so a low-skill actor could disrupt them at scale (editorial assessment).</p>
         <div class="ops-strip">
           <div class="ops-row">
-            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (water) &mdash; <b>Confirmed vs claimed:</b> the group, malware, timeline, PLC and utility counts and sector targeting are Dragos findings as reported by Reuters (9 Dec); Dragos does not attribute STRUVITE to any nation; the Censys serial matches and Rockwell exposure count are Censys findings as reported by Industrial Cyber (16&nbsp;December); no food or agriculture victims are reported; the food-sector relevance is editorial assessment</span>
+            <span class="ops-tag ex-active"><span class="d"></span>Confirmed OT disruption (water) &mdash; <b>Confirmed vs claimed:</b> the group, malware, timeline and the 2,000-plus PLC and 100-plus utility figures are Dragos findings as reported by Reuters (9&nbsp;December); the 28&ndash;31&nbsp;July wave figures (300-plus CompactLogix controllers, at least 21 operations, about 97% altered, alarm-disabling values) are Dragos&rsquo; analysis as summarised by Smart Water Magazine (23&nbsp;December), and the two reports count differently; Dragos does not attribute STRUVITE to any state, and links to the CyberAv3ngers persona are uncorroborated by Dragos; the Censys exposure count is as reported by Industrial Cyber (16&nbsp;December); no food or agriculture victims are reported; the food-sector relevance is editorial assessment</span>
             <span class="ops-tag kev-off">No CVE &mdash; TURNTAG abuses exposed, unauthenticated access, not a vulnerability</span>
           </div>
           <div class="ops-row">
@@ -1369,11 +1404,12 @@
           </div>
         </div>
         <div class="card-meta">
-          <span>Reuters, via Yahoo News (9 Dec 2026, Dragos disclosure); Industrial Cyber (16 Dec 2026, Censys follow-up)</span>
+          <span>Smart Water Magazine (23 Dec 2026, Dragos wave-2 analysis); Reuters, via Yahoo News (9 Dec 2026, Dragos disclosure); Industrial Cyber (16 Dec 2026, Censys follow-up)</span>
           <span class="dot">&bull;</span>
-          <span>Tracked since Mar 2026; July 2026 wave; disclosed 9 Dec 2026; Censys follow-up 16 Dec 2026</span>
+          <span>Tracked since Mar 2026; wave 28&ndash;31 Jul 2026; disclosed 9 Dec 2026; Censys follow-up 16 Dec 2026; wave-2 detail 23 Dec 2026</span>
         </div>
-        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://smartwatermagazine.com/news/smart-water-magazine/dragos-identifies-simple-malware-that-interfered-with-over-300-controllers-at-water-and-industrial-sites" class="source-link" target="_blank" rel="noopener">Read source</a>
+        <a href="https://www.yahoo.com/news/articles/hackers-behind-summer-water-utility-162842605.html" class="source-link" target="_blank" rel="noopener">Reuters</a>
         <a href="https://www.cybersecurityinstitute.com/blog/?p=6509" class="source-link" target="_blank" rel="noopener">Industrial Cyber summary</a>
       </div>
       <div class="card" id="story-ci-isac-australia-high-food" data-published="2026-12-18">
@@ -1405,35 +1441,6 @@
         </div>
         <a href="https://industrialcyber.co/ai/australias-ci-isac-raises-critical-infrastructure-cyber-threat-level-to-high-amid-six-week-attack-wave/" class="source-link" target="_blank" rel="noopener">Read source</a>
         <a href="https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high" class="source-link" target="_blank" rel="noopener">CI-ISAC</a>
-      </div>
-      <div class="card" id="story-pegaso-iot-ot-exposure-food" data-published="2026-12-21">
-        <div class="card-header">
-          <span class="severity sev-medium">Medium</span>
-          <span class="category">Research &mdash; University of Pegaso Cybersecurity Observatory report on internet-exposed IoT/OT in Europe and Italy (Shodan data Nov 2026; Security Affairs 21 Dec 2026): Danfoss refrigeration, Tridium Niagara, Siemens S7; exposure, not compromise</span>
-        </div>
-        <h3>A European exposure study counts thousands of internet-facing PLCs and reviews Danfoss refrigeration-controller flaws that matter to food plants</h3>
-        <p>The University of Pegaso&rsquo;s Cybersecurity Observatory has published a report on internet-exposed IoT and OT in Europe, with a focus on Italy, summarised by Security Affairs on 21&nbsp;December. Using passive Shodan data from November 2026, it counts 168 exposed Tridium Niagara building-management instances worldwide, 14 of them in Italy, and about 2,003 Siemens SIMATIC S7 PLCs, about 63 in Italy. It also reviews vulnerabilities in Danfoss industrial refrigeration controllers, SMA solar inverters and EV chargers, and names food processing among the industries facing ransomware risk. The authors stress that exposure is not compromise and that results can include honeypots. Refrigeration and PLC exposure at food sites can still be measured from outside (editorial assessment).</p>
-        <div class="ops-strip">
-          <div class="ops-row">
-            <span class="ops-tag ex-info"><span class="d"></span>Exposure research, no incident &mdash; <b>Confirmed vs claimed:</b> the counts come from passive Shodan data gathered in November 2026 by the report&rsquo;s authors, as summarised by Security Affairs (21&nbsp;December); the authors say results can include honeypots, false positives and gateways; no compromise of any listed device is claimed; the food-sector relevance is editorial assessment</span>
-            <span class="ops-tag kev-off">No new CVE &mdash; reviews previously disclosed flaws</span>
-          </div>
-          <div class="ops-row">
-            <span class="ops-tag patch-na">Not a single patch &mdash; remove internet exposure</span>
-            <span class="ops-cc"><b>Action:</b> Search exposure data for your own public IP ranges, then take refrigeration controllers, Niagara supervisors and PLCs off the internet or behind a VPN with MFA. Separate IT from OT, review supplier remote-access permissions and add passive OT traffic monitoring; where a controller cannot be patched quickly, use firewall rules or virtual patching to limit who can reach it.</span>
-          </div>
-          <div class="ops-row ops-assign">
-            <span class="ops-sla"><b>Suggested SLA:</b> Exposure check of public IP ranges &mdash; 7 days; removal or VPN-gating of exposed controllers &mdash; 30 days</span>
-            <span class="ops-owner">Owner: <span class="owner-edit" contenteditable="true" data-key="fd-pegaso-iot-ot-exposure-food" data-placeholder="Assign&hellip;"></span></span>
-            <button class="status-pill st-open" data-key="fd-pegaso-iot-ot-exposure-food">Open</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span>Security Affairs (21 Dec 2026), summarising the University of Pegaso Cybersecurity Observatory report</span>
-          <span class="dot">&bull;</span>
-          <span>Shodan data November 2026; coverage 21 Dec 2026</span>
-        </div>
-        <a href="https://securityaffairs.com/206106/ics-scada/iot-and-ot-systems-europes-critical-infrastructure-faces-growing-cyber-threats.html" class="source-link" target="_blank" rel="noopener">Read source</a>
       </div>
     </div>
   </div>
